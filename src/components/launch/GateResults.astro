@@ -1,49 +1,81 @@
 ---
-import { arenaRoot } from "@/editorial";
-import { measures } from "@/gate-study";
+import report from "@/data/hami-detector-results.json";
+import roundTrip from "../../../launches/hami/round-trip.json";
+
+const protectedCount = ({ positive, miss }: { positive: number; miss: number }) =>
+  positive - miss;
+const score = (result: { positive: number; miss: number }) =>
+  new Intl.NumberFormat("en", {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(protectedCount(result) / result.positive);
+
+const restored = roundTrip.examples.map(({ values, reply, steps }) =>
+  values.every(([, original, alias]) =>
+    reply.includes(alias) &&
+    steps.restore.output.includes(original) &&
+    !steps.restore.output.includes(alias),
+  ),
+);
+const enterprise = report.rows.slice(0, 2);
+const cleanAlarms = enterprise.reduce((total, { hami }) => total + hami.alarm, 0);
+const cleanMessages = enterprise.reduce((total, { hami }) => total + hami.clean, 0);
 ---
 
 <section class="block" id="results" aria-labelledby="gate-results">
-  <small class="section-number">Najd Arena · Unranked study</small>
-  <h2 id="gate-results">Benchmark results</h2>
-  <p>
-    Hami Gate restored most required details. The assistant sometimes used the
-    right name but gave the wrong instructions.
+  <small class="section-number">Detector evaluation</small>
+  <h2 id="gate-results">How often does Hami cover every private detail?</h2>
+  <p id="detector-metric">
+    A message counts as fully protected when Hami covers every labeled private
+    detail. The table counts messages that contained labeled PII.
   </p>
-  <p><a href={arenaRoot + "benchmarks/pii"}>Explore the study on Najd Arena ↗</a></p>
-  <div class="measures">
-    {
-      measures.map(({ label, hits, total }) => (
-        <div class="measure">
-          <h3>{label}</h3>
-          <div class="score">
-            <>
-              <strong>{((100 * hits) / total).toFixed(1)}%</strong>
-              <span>
-                {hits} of {total}
-              </span>
-            </>
-          </div>
-          <div class="strip" aria-hidden="true">
-            {Array.from({ length: total }, (_, i) => (
-              <i class:list={{ hit: i < hits }} />
-            ))}
-          </div>
-        </div>
-      ))
-    }
-  </div>
+
+  <table aria-label="Messages fully protected" aria-describedby="detector-metric">
+    <thead>
+      <tr>
+        <th scope="col">Test set</th>
+        <th scope="col">Hami Model</th>
+        <th scope="col">Comparison detector</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        report.rows.map(({ label, hami, comparison }) => (
+          <tr>
+            <th scope="row">{label}</th>
+            <td class="hami">
+              <strong>{score(hami)}</strong>
+              <span>{protectedCount(hami)} / {hami.positive} messages</span>
+            </td>
+            <td>
+              <strong>{score(comparison)}</strong>
+              <span>{protectedCount(comparison)} / {comparison.positive} messages</span>
+              <span>{comparison.name}</span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <p class="note">
+    The enterprise sets use paired examples. Hami flagged {cleanAlarms} of
+    {cleanMessages} separately labeled clean enterprise messages. The fresh
+    test spans six public data slices. The benchmark measures detection
+    coverage before alias replacement.
+  </p>
   <div class="study">
-    <p>
-      Najd Arena tested realistic aliases in six fictional Arabic and English
-      workflows with two local Qwen models. The study covered Hami Gate only and
-      excluded the Chrome extension.
-    </p>
-    <a href="/hami/gate-enterprise-v1.json" download
-      >Download results (JSON) ↓</a
-    >
+    {restored.every(Boolean) && (
+      <p>
+        In the <a href="#chrome">contract email walkthrough</a>, Hami restored
+        the original name and email address in both saved replies.
+      </p>
+    )}
+    <a href="/hami/detector-results.json" download>Download benchmark counts ↓</a>
+    <a href="/hami/gate-enterprise-v1.json" download>Earlier Gate study ↓</a>
   </div>
 </section>
+
 <style>
   #results h2 {
     margin: 1.1rem 0 1rem;
@@ -51,75 +83,54 @@ import { measures } from "@/gate-study";
   #results > p {
     max-width: 68ch;
   }
-  .measures {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 6rem);
-    margin-block: 2rem;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 2rem 1rem;
+    text-align: left;
   }
-  .measure {
+  th, td {
+    padding: 1rem clamp(0.5rem, 2vw, 1.5rem);
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  thead th {
     border-top: 1px solid var(--rule);
-    padding-top: 1.5rem;
-    --series: var(--green);
+    font: 500 0.85rem/1.35 var(--font-mono);
   }
-  .measure:last-child {
-    --series: var(--nr-color-clay);
+  tbody th {
+    font-weight: 500;
   }
-  #results h3 {
-    font-size: clamp(1.45rem, 2vw, 1.9rem);
-  }
-  .score {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin: 1rem 0 0.65rem;
-  }
-  strong {
-    font: 450 clamp(3.2rem, 5vw, 5rem)/1 var(--font-serif);
+  td strong {
+    display: block;
+    font: 450 clamp(1.55rem, 4vw, 3rem)/1 var(--font-serif);
     letter-spacing: -0.045em;
-    color: var(--series);
   }
-  span,
-  a {
-    font: 500 0.85rem/1.5 var(--font-mono);
+  td span {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
   }
-  .strip {
-    display: flex;
-    gap: clamp(2px, 0.26vw, 5px);
+  .hami {
+    color: var(--green);
   }
-  i {
-    height: 1.7rem;
-    flex: 1;
-    border: 1px solid var(--nr-color-silk);
-  }
-  .hit {
-    background: var(--series);
-    border-color: var(--series);
-  }
-  .study {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    border-top: 1px solid var(--rule);
-    padding-top: 1rem;
-  }
-  #results .study p {
-    margin: 0;
-    max-width: 76ch;
+  .note, .study {
     font-size: 0.93rem;
     line-height: 1.5;
   }
-  a {
-    flex-shrink: 0;
+  .study {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.4rem;
+    row-gap: 0.5rem;
+    align-items: baseline;
+    border-top: 1px solid var(--rule);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
   }
-  @media (max-width: 760px) {
-    .measures {
-      grid-template-columns: 1fr;
-    }
-    .study {
-      align-items: start;
-      flex-direction: column;
-    }
+  .study p {
+    margin: 0;
+    flex-basis: 100%;
   }
 </style>

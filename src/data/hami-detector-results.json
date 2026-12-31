@@ -1,0 +1,76 @@
+{
+  "source": {
+    "repository": "najdresearch/benchmark",
+    "revision": "2def9509c849cd3a936d2eeb8474695b011708cd",
+    "path": "examples/pii/hami_v1/rc94/results.json",
+    "candidate": "rc94"
+  },
+  "metric": "A message is fully protected when the detector covers every labeled PII character, excluding whitespace. Only messages with labeled PII are counted.",
+  "rows": [
+    {
+      "label": "Arabic enterprise",
+      "slices": [
+        "enterprise/paired/ar"
+      ],
+      "hami": {
+        "positive": 184,
+        "miss": 0,
+        "clean": 92,
+        "alarm": 1
+      },
+      "comparison": {
+        "name": "PII Filter Small",
+        "system": "pii-filter-small",
+        "positive": 184,
+        "miss": 40,
+        "clean": 92,
+        "alarm": 0
+      }
+    },
+    {
+      "label": "English enterprise",
+      "slices": [
+        "enterprise/paired/en"
+      ],
+      "hami": {
+        "positive": 184,
+        "miss": 0,
+        "clean": 92,
+        "alarm": 0
+      },
+      "comparison": {
+        "name": "PII Filter Small",
+        "system": "pii-filter-small",
+        "positive": 184,
+        "miss": 26,
+        "clean": 92,
+        "alarm": 0
+      }
+    },
+    {
+      "label": "Fresh public test",
+      "slices": [
+        "test/ai4privacy/en",
+        "test/bisher/ar",
+        "test/gretel/en",
+        "test/gretel_piimb/en",
+        "test/nemotron/en",
+        "test/sitr/ar"
+      ],
+      "hami": {
+        "positive": 1152,
+        "miss": 228,
+        "clean": 0,
+        "alarm": 0
+      },
+      "comparison": {
+        "name": "PII Redactor Base",
+        "system": "pii-redactor-base",
+        "positive": 1152,
+        "miss": 379,
+        "clean": 0,
+        "alarm": 0
+      }
+    }
+  ]
+}
