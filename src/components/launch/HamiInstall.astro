@@ -3,17 +3,17 @@ import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 ---
 <section id="install" class="block" aria-labelledby="install-heading">
   <PermalinkHeading level={2} id="install-heading" target="install">Install Hami</PermalinkHeading>
-  <p>Use Hami Model in Python or Node.js. Both SDKs default to Hami Sans.</p>
+  <p>These packages include their own detectors. To use the published research preview, follow the <a href="#model">Python example above</a>.</p>
   <dl>
     <dt>Python</dt>
     <dd>
       <pre><code>python -m pip install najd-hami</code></pre>
-      <p>Use <code>Hami(model="hami")</code> for Hami Model or <code>Hami()</code> for Hami Sans. <a href="https://pypi.org/project/najd-hami/">PyPI</a></p>
+      <p>Use <code>Hami(model="hami")</code> for the bundled model or <code>Hami(model="sans")</code> for Najd Hami PII Sans. <a href="https://pypi.org/project/najd-hami/">PyPI</a></p>
     </dd>
     <dt>Node.js</dt>
     <dd>
       <pre><code>npm install @najdresearch/hami</code></pre>
-      <p>Use <code>Hami.load(&#123; model: "hami" &#125;)</code> for Hami Model or <code>Hami.load()</code> for Hami Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
+      <p>Use <code>Hami.load(&#123; model: "hami" &#125;)</code> for the bundled model or <code>Hami.load(&#123; model: "sans" &#125;)</code> for Najd Hami PII Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
     </dd>
     <dt>Hami Gate</dt>
     <dd>
@@ -21,8 +21,8 @@ import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
       <p>Linux AMD64 and ARM64. <a href="https://github.com/orgs/najdresearch/packages/container/package/hami-gate">GitHub Container Registry</a></p>
     </dd>
   </dl>
-  <p><a href="https://huggingface.co/najdresearch/hami/tree/main">Hami Model and weights ↗</a> · Apache 2.0, like the SDKs and compiler.</p>
-  <p><a href="https://huggingface.co/najdresearch/hami-sans">Hami Sans ↗</a> · Rule-based OpenType font under SIL OFL 1.1.</p>
+  <p><a href="https://huggingface.co/najdresearch/hami-pii">Najd Hami PII research preview ↗</a> · Apache 2.0, like the SDKs and compiler.</p>
+  <p><a href="https://huggingface.co/najdresearch/hami-sans">Najd Hami PII Sans ↗</a> · Rule-based OpenType font under SIL OFL 1.1.</p>
 </section>
 
 <style>

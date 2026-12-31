@@ -1,0 +1,43 @@
+/* Both the interactive demo and the recorded example travel behind the logo. */
+.hami-page .travellers {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.hami-page .travellers > bdi {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: max-content;
+  white-space: nowrap;
+  padding: 0.1em 0.42em;
+  border-radius: 0.22em;
+  font: var(--hami-message);
+  font-weight: 580;
+  color: var(--nr-original);
+  background: var(--nr-original-bg);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 3px 12px #11251e15;
+  opacity: 0;
+  translate: -50% -50%;
+  --at-text: translate(var(--x), var(--y)) scale(var(--fit));
+  --midway: translate(
+      calc((var(--x) + var(--gate-x)) / 2),
+      calc((var(--y) + var(--gate-y)) / 2)
+    )
+    scale(calc(0.88 * var(--fit)));
+  --at-logo: translate(var(--gate-x), var(--gate-y))
+    scale(calc(0.06 * var(--fit)));
+}
+.hami-page
+  .travellers
+  > :is([data-traveller="masked"], [data-detail="masked"]) {
+  color: var(--nr-alias);
+  background: var(--nr-alias-bg);
+  box-shadow:
+    0 0 0 3px var(--paper-deep),
+    0 3px 12px #11251e15;
+}

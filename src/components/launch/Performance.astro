@@ -1,0 +1,42 @@
+---
+import PermalinkHeading from "./PermalinkHeading.astro";
+import {profiles, measures, cells, metrics, method} from "./performance";
+import "./performance.css";
+interface Props { scores: {id:string;bytes:number;hits:number;messages:number}[] }
+const rows=profiles.map(p=>{
+  const result=Astro.props.scores.find(s=>s.id===p.id);
+  if (!result) throw Error("Missing coverage for "+p.id);
+  return {...p, values:measures(p.id,result.bytes,100*result.hits/result.messages)};
+}).sort((a,b)=>b.values.score-a.values.score);
+const hami=rows.find(r=>r.id==='rc93')!;
+const peer=rows.find(r=>r.id==='pii-redactor-base')!;
+const highlights=[
+  ['1/'+Math.round(peer.bytes/hami.bytes),'of the file size'],
+  [(peer.latency/hami.latency).toFixed(1)+'×','faster per message'],
+  [((1-hami.memory/peer.memory)*100).toFixed(1)+'%','less peak memory']
+];
+---
+<section id="performance" aria-labelledby="performance-title">
+  <PermalinkHeading level={3} id="performance-title" target="performance">How much does it take to run Hami?</PermalinkHeading>
+  <p>{hami.name} compared with {peer.name}, the runner-up in full coverage</p>
+  <div class="highlights">
+    {highlights.map(([n,label])=><div><strong>{n}</strong>{label}</div>)}
+  </div>
+  <div class="pii-grid" role="table" aria-label="Performance of five detectors">
+    <div class="pii-row pii-head" role="row"><span role="columnheader">Detector</span>{metrics.map(m=><span role="columnheader">{m.label}</span>)}</div>
+    {rows.map(row=><div class="pii-row" role="row" data-primary={row===hami?'true':'false'}>
+      <div class="pii-name" role="rowheader">{row.name}</div>
+      {cells(row.values).map(m=><span class="pii-cell" role="cell" aria-label={m.label+' '+m.value}><small>{m.label}</small>{m.value}<span aria-hidden="true" class="pii-track"><i style={{width:m.width}}></i></span></span>)}
+    </div>)}
+  </div>
+  <div class="pii-info">Coverage uses 1,152 messages. We measured time and memory on a 192-message subset. Lower is better for file size, time and memory.</div>
+  <details class="pii-info"><summary>How we measured performance</summary>
+    <p>{method}</p><a href="/hami/performance.json" download>Download measurements (JSON) ↓</a>
+  </details>
+</section>
+<style>
+ #performance {padding-top:1.6rem;margin-top:2rem;border-top:1px solid var(--rule)}
+ .highlights {display:flex;justify-content:space-between;gap:1.1rem;margin:1.8rem 0;font-size:.97rem}
+ .highlights strong {display:block;font:450 clamp(2.2rem,4.6vw,4rem)/1.2 var(--font-serif);color:#005c43;letter-spacing:-.04em}
+ @media(max-width:600px){.highlights{display:grid;gap:.5rem}.highlights div{display:flex;align-items:center;gap:1rem}.highlights strong{min-width:7rem;font-size:2rem}}
+</style>

@@ -1,0 +1,51 @@
+---
+import { readFileSync } from "node:fs";
+import PermalinkHeading from "./PermalinkHeading.astro";
+type Summary = { name:string; covered:number; total:number; previous:number };
+type Timing = { runtime:string; medianMs:number; binaryBytes:number };
+const {summary, timing}: {summary:Summary[]; timing:Timing[]} = JSON.parse(
+  readFileSync("public/hami/candidate.json", "utf8")
+);
+const pct = (n:number,d:number) => (100*n/d).toFixed(1)+"%";
+---
+<section class="candidate" aria-labelledby="local-candidate">
+  <small class="section-number">Local candidate · Six public tests</small>
+  <PermalinkHeading level={3} id="local-candidate">43 more messages fully covered</PermalinkHeading>
+  <p>Najd Hami PII found every labeled detail in 969 of 1,152 messages. Compared with the earlier detector, it covered 70 more English messages and 27 fewer Arabic messages.</p>
+  <div class="breakdown">
+    {summary.map(row => (
+      <div>
+        <span>{row.name}</span>
+        <strong>{pct(row.covered,row.total)}</strong>
+        <div class="track" aria-hidden="true">
+          <i style={`width:${pct(row.covered,row.total)}`}></i>
+          <b style={`left:${pct(row.previous,row.total)}`}></b>
+        </div>
+        <span>{row.covered.toLocaleString("en-US")} of {row.total.toLocaleString("en-US")} · Earlier {pct(row.previous,row.total)}</span>
+      </div>
+    ))}
+  </div>
+  <p>The largest decline was on Bisher, where coverage fell from 184 to 155 of 192 messages. In a separate check of clean messages, Hami flagged 398 of 1,884.</p>
+  <details>
+    <summary>How did the three runtimes compare?</summary>
+    <p>All three matched the reference on 14,786 development messages. They made the same mistakes, too.</p>
+    <table>
+      <thead><tr><th>Runtime</th><th>Binary</th><th>Median</th></tr></thead>
+      <tbody>{timing.map(t => <tr><th>{t.runtime}</th><td>{(t.binaryBytes/1048576).toFixed(2)} MiB</td><td>{t.medianMs.toFixed(2)} ms</td></tr>)}</tbody>
+    </table>
+    <p>Apple M4 Pro · 192 messages · Three warm passes. These measurements cover detection only. <a href="/hami/candidate.json" download>Download counts and timings ↓</a></p>
+  </details>
+</section>
+<style>
+.candidate{margin-block:2rem 3rem;border-block:1px solid var(--rule);padding:1.6rem 0;font-variant-numeric:tabular-nums}
+.candidate h3{margin-block:.8rem}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,4vw,3rem);margin-block:1.6rem}
+.breakdown span{font-size:.93rem}
+.breakdown strong{display:block;font:450 clamp(2.3rem,4vw,3.7rem)/1.22 var(--font-serif);color:#005c43}
+.track{height:.57rem;margin:.55rem 0 .85rem;position:relative;background:#d5e2db}
+.track i{display:block;height:100%;background:#006449}
+.track b{position:absolute;width:3px;background:#141d19;box-shadow:0 0 0 1px var(--paper,#fff);inset-block:-4px}
+summary{cursor:pointer;color:#005c43;padding:.8rem 0}table{width:min(100%,38rem);font-size:.93rem;text-align:left}
+td,th{padding:.55rem .15rem;border-bottom:1px solid var(--rule)}
+@media(max-width:680px){.breakdown{grid-template-columns:1fr}.breakdown strong{float:right;font-size:1.4rem;line-height:1}.track{margin-top:1rem}}
+</style>

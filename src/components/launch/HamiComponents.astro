@@ -12,14 +12,14 @@ const routes = [
   [
     "Developers",
     "Hami SDK",
-    "Detect and replace personal details in Python or JavaScript.",
+    "Detect and mask personal details in Python or JavaScript.",
     docsUrl + "#quickstart",
     "M10 8l-8 8 8 8M22 8l8 8-8 8M19 4l-6 24",
   ],
   [
     "AI applications",
     "Hami Gate",
-    "Route an OpenAI-compatible client through a local gateway.",
+    "Send a masked prompt through a local gateway.",
     docsUrl + "gate/",
     "M2 10h25l-5-5m5 5-5 5M30 22H5l5-5m-5 5 5 5",
   ],
@@ -34,7 +34,7 @@ const routes = [
 ---
 
 <section class="block" id="components">
-  <PermalinkHeading level={2} id="hami-components" target="components">Where can you use Hami?</PermalinkHeading>
+  <PermalinkHeading level={2} id="hami-components" target="components">Where can you use <em>Hami?</em></PermalinkHeading>
   <div class="routes">
     {
       routes.map(([use, name, description, href, path]) => (
@@ -65,7 +65,7 @@ const routes = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(1.2rem, 2.5vw, 3rem);
-    margin-top: 2rem;
+    margin-top: clamp(1.6rem, 3vw, 3rem);
   }
   #components article {
     border-top: 1px solid var(--rule);
@@ -76,20 +76,19 @@ const routes = [
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    font: 500 0.76rem var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font: var(--hami-label);
     color: var(--green);
   }
   svg {
     width: 1.55rem;
   }
-  #components h3 {
+  #components :global(h3) {
     margin: 1.2rem 0 0.65rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: clamp(1.55rem, 2.15vw, 2.1rem);
+    font-size: clamp(1.75rem, 2.3vw, 2.35rem);
+    font-weight: 430;
   }
   #components p {
     margin: 0;
@@ -113,7 +112,7 @@ const routes = [
     .routes {
       grid-template-columns: 1fr;
     }
-    #components h3 {
+    #components :global(h3) {
       margin: 0.65rem 0 0.3rem;
     }
   }

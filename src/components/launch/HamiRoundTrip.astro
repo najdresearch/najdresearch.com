@@ -1,32 +1,34 @@
 ---
 interface Props {
   data: {
-    version: string;
     examples: {
       lang: string;
       prompt: string;
+      masked: string;
       reply: string;
+      restored: string;
       values: string[][];
-      steps: { replace: { output: string }; restore: { output: string } };
     }[];
   };
   logo: string;
 }
 const { data, logo } = Astro.props;
 const labels = [
-  "Your prompt",
-  "AI assistant receives",
-  "AI assistant replies",
+  "Detected in your prompt",
+  "What the AI receives",
+  "Example AI reply",
   "Restored on your device",
 ];
-function parts(text: string, values: string[][], alias: boolean) {
-  const fields = values.map((row) => row[alias ? 2 : 1]);
+function parts(text: string, values: string[][], masked: boolean) {
+  const fields = values.map(([type, original]) =>
+    masked ? "[" + type + "]" : original
+  );
   const pattern = fields
-    .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     .join("|");
   return text
     .split(new RegExp("(" + pattern + ")", "g"))
-    .map((word) => ({ word, field: fields.indexOf(word) }));
+    .map(word => ({ word, field: fields.indexOf(word) }));
 }
 ---
 
@@ -34,7 +36,7 @@ function parts(text: string, values: string[][], alias: boolean) {
   class="roundtrip"
   data-trip
   role="group"
-  aria-label="How Hami protects a contract email"
+  aria-label="Detect and mask personal details before sending a contract email prompt to AI"
 >
   <div class="toolbar">
     <div class="languages" role="group" aria-label="Example language">
@@ -49,31 +51,27 @@ function parts(text: string, values: string[][], alias: boolean) {
   </div>
   <div aria-live="polite">
     {
-      data.examples.map((x) => (
+      data.examples.map(x => (
         <div class="flow" data-language-panel={x.lang} hidden={x.lang !== "en"}>
-          {[
-            x.prompt,
-            x.steps.replace.output,
-            x.reply,
-            x.steps.restore.output,
-          ].map((text, i) => {
-            const alias = i === 1 || i === 2;
+          {[x.prompt, x.masked, x.reply, x.restored].map((text, i) => {
+            const masked = i === 1 || i === 2;
             return (
               <Fragment>
-                <div class:list={["stage", { assistant: alias }]}>
+                <div class:list={["stage", { masked }]}>
                   <div class="caption">
                     <span>0{i + 1}</span>
                     {labels[i]}
                   </div>
-                  {/* Keep inline spans adjacent to preserve exact SDK whitespace. */}
-                  <div class="text sample" lang={x.lang} dir="auto">{parts(text, x.values, alias).map(({word, field}) => field < 0 ? word : <mark><bdi>{word}</bdi></mark>)}</div>
+                  {/* Keep inline spans adjacent to preserve the original whitespace. */}
+                  {/* prettier-ignore */}
+                  <div class="text sample" lang={x.lang} dir="auto">{parts(text, x.values, masked).map(({word, field}) => field < 0 ? word : <mark><bdi dir={masked ? "ltr" : "auto"}>{word}</bdi></mark>)}</div>
                 </div>
                 {(i === 0 || i === 2) && (
                   <div class:list={["bridge", { back: i === 2 }]}>
                     <img src={logo} alt="Hami" width="24" height="24" />
-                    {i === 0 ? "Replace" : "Restore"}
+                    {i === 0 ? "Mask" : "Restore"}
                     <svg viewBox="0 0 180 58" aria-hidden="true" fill="none">
-                      {[0, 1].map((k) =>
+                      {[0, 1].map(k =>
                         Array.from({ length: 12 }, (_, j) => {
                           const y = 6 + k * 25 + j * 1.9;
                           return (
@@ -83,7 +81,7 @@ function parts(text: string, values: string[][], alias: boolean) {
                               stroke-width=".95"
                             />
                           );
-                        }),
+                        })
                       )}
                       <path
                         d="M163 21L173 29 163 37"
@@ -104,19 +102,22 @@ function parts(text: string, values: string[][], alias: boolean) {
     }
   </div>
   <div class="legend">
-    Saved AI reply · The mapping stays on your device.
+    The AI sees placeholders. Hami restores matching details on your device.
   </div>
 </div>
 <script>
-  document.querySelectorAll("[data-trip]").forEach((root) => {
-    const buttons = root.querySelectorAll<HTMLButtonElement>("button[data-language]");
+  document.querySelectorAll("[data-trip]").forEach(root => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>(
+      "button[data-language]"
+    );
     const panels = root.querySelectorAll<HTMLElement>("[data-language-panel]");
     for (const button of buttons) {
       button.onclick = () => {
         for (const option of buttons)
           option.setAttribute("aria-pressed", String(option === button));
         for (const panel of panels)
-          panel.hidden = panel.dataset.languagePanel !== button.dataset.language;
+          panel.hidden =
+            panel.dataset.languagePanel !== button.dataset.language;
       };
     }
   });
@@ -197,7 +198,7 @@ function parts(text: string, values: string[][], alias: boolean) {
     --ink: #00634b;
     --tint: #d2ebde;
   }
-  .assistant {
+  .masked {
     --ink: #913f1c;
     --tint: #f7dfc5;
   }

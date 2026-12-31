@@ -1,156 +1,491 @@
 ---
-import trip from "../../launches/hami/round-trip.json";
-const examples = trip.examples[0].values.slice(0, 2);
-const stages = ["YOUR PROMPT", "AI SEES", "RESTORED"];
-type Curve = (t: number) => string;
-const strands = (n: number, curve: Curve) =>
-  Array.from({ length: n }, (_, i) => curve((2 * i) / (n - 1) - 1));
-const sections = [
-  strands(61, t => `M${300 + t * 198} 0 C${300 + t * 198} 98 300 62 300 133`),
-  strands(
-    61,
-    t =>
-      `M300 133 C300 176 ${300 + t * 222} 154 ${300 + t * 222} 220 S300 264 300 307`
-  ),
-  strands(
-    61,
-    t => `M300 307 C300 378 ${300 + t * 198} 342 ${300 + t * 198} 440`
-  ),
+const strands = Array.from({ length: 61 }, (_, i) => {
+  const t = i / 30 - 1;
+  const x = 35 + 5.5 * i;
+  const a = (200 - 177 * t).toFixed(2);
+  const b = (200 + 37 * Math.sin(t * Math.PI)).toFixed(2);
+  return `M${x} -3 C${x} 97 ${b} 107 200 158 S${a} 212 ${a} 270 S200 331 200 382 C${b} 433 ${x} 443 ${x} 543`;
+});
+const original = { ar: "خالد العتيبي", en: "Khaled Alotaibi" };
+const placeholder = "[PERSON]";
+const steps = [
+  { stage: "draft", label: "Detected name" },
+  { stage: "assistant", label: "AI receives" },
+  { stage: "reply", label: "Restored on your device" },
 ];
+// Each crossing starts and ends with the same text as its fixed stations.
+const travellers = [steps[0], steps[1], steps[1], steps[2]];
 ---
 
-<button
-  type="button"
-  class="loom"
+<figure
   data-loom
-  aria-label="Switch between name and email examples"
-  aria-describedby="swap-description"
+  data-language="ar"
+  translate="no"
+  aria-label="Hami detects a name and masks it as [PERSON] before sending. When the AI replies with [PERSON], Hami restores the name on your device."
 >
-  <svg viewBox="0 0 600 440" aria-hidden="true">
+  <div class="weave">
+    <svg
+      class="strands"
+      viewBox="0 0 400 540"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="hami-ink"
+          x2="0"
+          y2="540"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="29.26%" stop-color="var(--nr-original)"></stop>
+          <stop offset="29.26%" stop-color="var(--nr-alias)"></stop>
+          <stop offset="70.74%" stop-color="var(--nr-alias)"></stop>
+          <stop offset="70.74%" stop-color="var(--nr-original)"></stop>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#hami-ink)" stroke-width="1.05">
+        {strands.map(d => <path d={d} />)}
+      </g>
+    </svg>
     {
-      sections.map((paths, k) => (
-        <g class:list={["threads", { gold: k === 1 }]}>
-          {paths.map(d => (
-            <path d={d} />
-          ))}
-        </g>
-      ))
+      [...steps, ...travellers].map(({ stage, label }, index) => {
+        const moving = index >= steps.length;
+        return (
+          <div
+            class:list={[
+              moving ? "traveller" : "station",
+              { masked: stage === "assistant" },
+            ]}
+            data-stage={moving ? undefined : stage}
+            aria-hidden={moving ? "true" : undefined}
+          >
+            {!moving && (
+              <div class="label">
+                <span>{label}</span>
+                {stage === "assistant" && (
+                  <span class="reply" aria-hidden="true">
+                    AI replies
+                  </span>
+                )}
+              </div>
+            )}
+            {stage === "assistant" ? (
+              <bdi class="value" dir="ltr" set:text={placeholder} />
+            ) : (
+              <>
+                <bdi class="value" lang="ar" dir="rtl" set:text={original.ar} />
+                <bdi class="value" lang="en" dir="ltr" set:text={original.en} />
+              </>
+            )}
+          </div>
+        );
+      })
     }
-    {
-      [133, 307].map(y => (
-        <g transform={`translate(300 ${y})`}>
-          <circle r="30" fill="#101d19" stroke="#9ebdaf" stroke-width="1" />
-          <image
-            x="-17"
-            y="-16"
-            width="34"
-            height="32"
-            href="/brand/hami-icon-white.svg"
-          />
-        </g>
-      ))
-    }
-    {
-      examples.map(([, original, alias], i) => (
-        <g data-example style={i ? "display:none" : ""}>
-          {[original, alias, original].map((word, j) => {
-            const w = Math.max(172, word.length * 12 + 34);
-            return (
-              <g transform={`translate(300 ${48 + 172 * j})`}>
-                <rect x={-w / 2} y="-34" width={w} height="64" fill="#101d19" />
-                <text class="stage" text-anchor="middle" y="-10">
-                  {stages[j]}
-                </text>
-                <text text-anchor="middle" y="16">
-                  {word}
-                </text>
-              </g>
-            );
-          })}
-        </g>
-      ))
-    }
-  </svg>
-</button>
-<span id="swap-description" class="sr-only">
-  {
-    examples
-      .map(
-        ([, a, b]) =>
-          `Hami replaces ${a} with ${b} and restores it in the reply.`
-      )
-      .join(" ")
-  }
-</span>
+    <img class="gate mask" src="/hami/mark-white.svg" alt="" />
+    <img class="gate response" src="/hami/mark-white.svg" alt="" />
+  </div>
+  <figcaption>
+    <div class="sample">
+      <span class="label">Mask → Restore</span>
+      <div class="messages" aria-hidden="true">
+        {
+          travellers.map(({ stage }, i) => (
+            <div class:list={["message", { masked: stage === "assistant" }]}>
+              {/* prettier-ignore */}
+              <p lang="ar" dir="rtl">{i >= 2 ? "عزيزي " : "اكتب رسالة إلى "}<bdi dir={stage === "assistant" ? "ltr" : "rtl"}>{stage === "assistant" ? placeholder : original.ar}</bdi>{i >= 2 ? "،" : ""}</p>
+              {/* prettier-ignore */}
+              <p lang="en" dir="ltr">{i >= 2 ? "Dear " : "Write to "}<bdi dir="ltr">{stage === "assistant" ? placeholder : original.en}</bdi>{i >= 2 ? "," : "."}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" data-language-switch>English</button>
+      <button type="button" data-toggle-motion aria-label="Play animation">
+        <svg
+          viewBox="0 0 20 20"
+          width="18"
+          height="18"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path class="play" d="M5 3 17 10 5 17Z"></path>
+          <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"></path>
+        </svg>
+      </button>
+    </div>
+  </figcaption>
+</figure>
+
 <script>
-  for (const root of document.querySelectorAll<HTMLButtonElement>(
-    "[data-loom]"
-  )) {
-    const examples = root.querySelectorAll<SVGGElement>("[data-example]");
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let current = 0;
-    function swap() {
-      examples[current].style.display = "none";
-      current = (current + 1) % examples.length;
-      examples[current].style.display = "";
-      if (motion.matches) return;
-      root.querySelectorAll(".threads").forEach((band, i) => {
-        band.getAnimations().forEach(a => a.cancel());
-        band.animate([{ opacity: 1 }, { opacity: 0.56 }, { opacity: 1 }], {
-          duration: 490,
-          delay: i * 185,
-          easing: "ease-in-out",
-        });
-      });
-      examples[current].animate([{ opacity: 0.65 }, { opacity: 1 }], {
-        duration: 260,
-      });
+  function setup(root: HTMLElement) {
+    const weave = root.querySelector<HTMLElement>(".weave")!;
+    const toggle = root.querySelector<HTMLButtonElement>(
+      "[data-toggle-motion]"
+    )!;
+    const language = root.querySelector<HTMLButtonElement>(
+      "[data-language-switch]"
+    )!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const cycle = 12000;
+    const animations: Animation[] = [];
+    let paused = reduce.matches;
+    let visible = false;
+
+    // One clock for the names, captions and gates. Hold the draft across the seam.
+    function animate(node: Element, frames: [number, Keyframe][]) {
+      const animation = node.animate(
+        frames.map(([time, frame]) => ({ ...frame, offset: time / cycle })),
+        { duration: cycle, iterations: Infinity }
+      );
+      animations.push(animation);
     }
-    root.addEventListener("pointerenter", e => {
-      if (e.pointerType === "mouse") swap();
+
+    // Each time range toggles visibility. Hold still between ranges.
+    function fade(
+      node: Element,
+      shown: boolean,
+      ...ranges: [number, number][]
+    ) {
+      let opacity = Number(shown);
+      const frames: [number, Keyframe][] = [[0, { opacity }]];
+      for (const [start, end] of ranges) {
+        frames.push([start, { opacity, easing: "ease-in-out" }]);
+        opacity = 1 - opacity;
+        frames.push([end, { opacity }]);
+      }
+      frames.push([cycle, { opacity }]);
+      animate(node, frames);
+    }
+
+    function start() {
+      const [draft, assistant, reply] = weave.querySelectorAll(".station");
+      const [receives, replies] = assistant.querySelectorAll(".label span");
+      const [request, received, greeting, result] =
+        root.querySelectorAll(".message");
+      const names = weave.querySelectorAll(".traveller");
+      const gates = weave.querySelectorAll(".gate");
+
+      const send = { begin: 950, cross: 2180, end: 3450 };
+      const answer = { begin: 5900, cross: 7070, end: 8350 };
+      const respond = 5170;
+      const reset = 11350;
+      const lift = 120,
+        land = 140;
+
+      fade(
+        draft,
+        true,
+        [send.begin, send.begin + lift],
+        [send.cross, send.cross + 410]
+      );
+      fade(
+        assistant,
+        false,
+        [send.end - land, send.end],
+        [answer.begin, answer.begin + lift],
+        [answer.cross, answer.cross + 410],
+        [10550, reset]
+      );
+      fade(reply, false, [answer.end - land, answer.end], [10800, 11600]);
+
+      fade(receives, true, [respond - 250, respond], [reset, 11750]);
+      fade(replies, false, [respond, respond + 250], [reset, 11750]);
+      fade(request, true, [send.end - 230, send.end], [reset, 11750]);
+      fade(
+        received,
+        false,
+        [send.end, send.end + 230],
+        [respond - 230, respond]
+      );
+      fade(
+        greeting,
+        false,
+        [respond, respond + 230],
+        [answer.end - 230, answer.end]
+      );
+      fade(result, false, [answer.end, answer.end + 230], [10950, reset]);
+
+      // Each value disappears behind the logo before the next one emerges.
+      // Translations are relative to the weave, so resizing keeps the gates aligned.
+      function journey(
+        i: number,
+        from: string,
+        gate: string,
+        to: string,
+        { begin, cross, end }: typeof send
+      ) {
+        const at = (y: string, scale = 1) =>
+          `translateY(var(--${y})) scale(${scale})`;
+        const behind = at(gate, 0.18);
+        animate(names[2 * i], [
+          [0, { opacity: 0, transform: at(from) }],
+          [begin - 40, { opacity: 0 }],
+          [begin, { opacity: 1 }],
+          [begin + lift, { transform: at(from), easing: "ease-in" }],
+          [cross - 60, { opacity: 1, transform: behind }],
+          [cross, { opacity: 0, transform: behind }],
+          [cycle, { opacity: 0, transform: behind }],
+        ]);
+        animate(names[2 * i + 1], [
+          [0, { opacity: 0, transform: behind }],
+          [cross, { opacity: 0, transform: behind }],
+          [cross + 60, { opacity: 1, transform: behind, easing: "ease-out" }],
+          [end - land, { transform: at(to) }],
+          [end, { opacity: 1 }],
+          [end + 40, { opacity: 0 }],
+          [cycle, { opacity: 0, transform: at(to) }],
+        ]);
+        animate(gates[i], [
+          [0, { scale: 1 }],
+          [cross - 360, { scale: 1, easing: "ease-out" }],
+          [cross, { scale: 1.1, easing: "ease-in-out" }],
+          [cross + 410, { scale: 1 }],
+          [cycle, { scale: 1 }],
+        ]);
+      }
+      journey(0, "draft", "mask", "assistant", send);
+      journey(1, "assistant", "response", "reply", answer);
+    }
+
+    function sync() {
+      if (!paused && !animations.length) start();
+      for (const animation of animations) {
+        if (paused || !visible || document.hidden) animation.pause();
+        else animation.play();
+      }
+      toggle.setAttribute(
+        "aria-label",
+        paused ? "Play animation" : "Pause animation"
+      );
+    }
+
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      sync();
     });
-    root.addEventListener("click", swap);
+    language.addEventListener("click", () => {
+      const english = root.dataset.language === "ar";
+      root.dataset.language = english ? "en" : "ar";
+      language.textContent = english ? "العربية" : "English";
+      language.lang = english ? "ar" : "en";
+    });
+    reduce.addEventListener("change", () => {
+      paused = reduce.matches;
+      animations.splice(0).forEach(a => a.cancel());
+      sync();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(weave);
+    document.addEventListener("visibilitychange", sync);
+    root.querySelector(".controls")?.removeAttribute("hidden");
+    sync();
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-loom]")) {
+    setup(root);
   }
 </script>
+
 <style>
-  .loom:focus-visible {
-    outline: 3px solid #ffd18e;
-    outline-offset: 5px;
-  }
-  .loom {
-    display: block;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    cursor: pointer;
-    width: 100%;
-    max-width: 39rem;
-    justify-self: center;
+  figure {
+    --draft: calc(10.4% + 0.65rem);
+    --mask: 29.2593%;
+    --assistant: calc(50% + 0.65rem);
+    --response: 70.7407%;
+    --reply: calc(89.6% + 0.65rem);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    container-type: inline-size;
+    color: var(--nr-original);
+    background: var(--paper-deep);
     min-width: 0;
-    color: #fbf8ef;
-    text-align: center;
   }
-  .loom svg {
-    display: block;
-    width: 100%;
+  .weave {
+    position: relative;
     overflow: hidden;
+    isolation: isolate;
+    min-height: clamp(30rem, 41vw, 40rem);
   }
-  .threads {
-    fill: none;
-    stroke: #8eddb6;
-    stroke-width: 1.55;
+  .strands,
+  .traveller {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
-  .threads.gold {
-    stroke: #ffc681;
+  .strands {
+    opacity: 0.88;
   }
-  text {
-    fill: #fff9ea;
-    font: 500 19px var(--nr-font-mono, monospace);
-    letter-spacing: 0.025em;
+  .gate {
+    position: absolute;
+    left: 50%;
+    translate: -50% -50%;
+    width: clamp(3.5rem, 13cqw, 5.15rem);
+    aspect-ratio: 1;
+    padding: clamp(0.51rem, 2.1cqw, 0.84rem);
+    background: var(--nr-color-ink);
+    border-radius: 50%;
+    border: 0.32rem solid var(--paper-deep);
+    box-shadow: 0 2px 12px #11251e1a;
   }
-  .stage {
-    font-size: 15px;
-    fill: #b8d7c3;
-    letter-spacing: 0.1em;
+  .mask {
+    top: var(--mask);
+  }
+  .response {
+    top: var(--response);
+  }
+  .station {
+    position: absolute;
+    left: 50%;
+    translate: -50% calc(-50% - 0.65rem);
+    text-align: center;
+    padding: 0.5rem 0.85rem;
+    background: var(--paper-deep);
+  }
+  [data-stage="draft"] {
+    top: var(--draft);
+  }
+  [data-stage="assistant"] {
+    top: var(--assistant);
+  }
+  [data-stage="reply"] {
+    top: var(--reply);
+  }
+  .masked {
+    color: var(--nr-alias);
+  }
+  .label {
+    display: grid;
+    font: 500 clamp(0.675rem, 2.15cqw, 0.83rem)/1.3rem var(--nr-font-mono);
+    white-space: nowrap;
+  }
+  .label span,
+  .message {
+    grid-area: 1 / 1;
+  }
+  .reply,
+  .traveller,
+  .message:not(:last-child) {
+    opacity: 0;
+  }
+  .traveller {
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+  .traveller .value {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    translate: -50% -50%;
+    background: var(--paper-deep);
+    padding-inline: 0.6rem;
+  }
+  .weave .value {
+    display: block;
+    font: 560 clamp(1.5rem, 5.3cqw, 2.25rem)/1.38 var(--nr-font-display);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .weave .value[lang="ar"],
+  .message p[lang="ar"] {
+    font-family: "Geeza Pro", "Noto Naskh Arabic", "Times New Roman", serif;
+    letter-spacing: normal;
+    line-height: 1.5;
+  }
+  .weave .value[lang="ar"] {
+    font-weight: 700;
+    font-size: clamp(1.6rem, 5.7cqw, 2.4rem);
+  }
+  [data-language="ar"] [lang="en"]:not(button),
+  [data-language="en"] [lang="ar"]:not(button) {
+    display: none;
+  }
+  figcaption {
+    border-top: 1px solid #11251e26;
+    padding: 0.75rem clamp(1rem, 5cqw, 2rem);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .sample .label {
+    color: var(--ink-soft);
+  }
+  .messages {
+    display: grid;
+    min-height: 2.6rem;
+    align-items: center;
+  }
+  .message p {
+    font: 400 clamp(1.15rem, 4.1cqw, 1.65rem)/1.45 var(--nr-font-display);
+    color: var(--ink);
+    white-space: nowrap;
+    width: max-content;
+  }
+  .message bdi {
+    color: var(--nr-original);
+    font-weight: 650;
+  }
+  .masked bdi {
+    color: var(--nr-alias);
+  }
+  .masked bdi.value,
+  .message.masked bdi {
+    font-family: var(--nr-font-mono);
+    letter-spacing: 0;
+  }
+  .message.masked bdi {
+    font-size: 0.85em;
+  }
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+    font: 500 0.875rem var(--nr-font-body);
+  }
+  [data-language-switch] {
+    min-width: 3.5rem;
+  }
+  [data-language-switch]:hover {
+    text-decoration: underline;
+  }
+  [data-toggle-motion] {
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  [data-toggle-motion]:hover {
+    color: var(--paper);
+    background: var(--green);
+  }
+  [aria-label="Pause animation"] .play,
+  [aria-label="Play animation"] .pause {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .weave {
+      min-height: clamp(26rem, 112vw, 34rem);
+    }
+  }
+  @container (max-width: 390px) {
+    figcaption {
+      padding-inline: 0.8rem;
+    }
+    .controls:not([hidden]) {
+      gap: 0.2rem;
+    }
+    .message p {
+      font-size: clamp(1rem, 4.9cqw, 1.175rem);
+    }
   }
 </style>

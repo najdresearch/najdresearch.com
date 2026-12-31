@@ -1,0 +1,104 @@
+.pii-grid {
+  font-variant-numeric: tabular-nums;
+  margin: 1.4rem 0 1rem;
+  border-top: 1px solid var(--rule);
+}
+.pii-grid .pii-row {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 30px);
+  padding: 1rem 0.85rem;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+}
+.pii-grid .pii-head {
+  font: 500 0.81rem/1.4 var(--nr-font-mono, monospace);
+  color: #36564a;
+  padding-block: 0.75rem;
+}
+.pii-grid .pii-name {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.pii-grid .pii-name small {
+  display: block;
+  font: 400 0.78rem/1.4 var(--nr-font-mono, monospace);
+  color: #52665e;
+  margin-top: 0.28rem;
+}
+.pii-grid .pii-cell {
+  font: 500 0.94rem/1.35 var(--nr-font-mono, monospace);
+  text-align: right;
+  white-space: nowrap;
+}
+.pii-grid .pii-cell small {
+  display: none;
+}
+.pii-grid .pii-track {
+  display: block;
+  margin-top: 0.45rem;
+  background: #dce3dc;
+  height: 6px;
+}
+.pii-grid .pii-track i {
+  display: block;
+  height: 100%;
+  background: #70837b;
+}
+.pii-grid .pii-cell:first-of-type .pii-track i {
+  background: #00664a;
+}
+.pii-grid .pii-row[data-primary="true"] {
+  background: #e0f0e6;
+  color: #004934;
+}
+.pii-grid .pii-row[data-primary="true"] i {
+  background: repeating-linear-gradient(115deg, #006049 0 3px, #24825d 3px 4px);
+}
+.pii-grid .pii-head span:not(:first-child) {
+  text-align: right;
+}
+.pii-grid .pii-head button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.pii-grid .pii-head button:hover {
+  text-decoration: underline;
+}
+.pii-info {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 1rem 0;
+  color: #41594d;
+}
+.pii-info summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #00573c;
+}
+@media (max-width: 850px) {
+  .pii-grid .pii-head {
+    display: none;
+  }
+  .pii-grid .pii-row:not(.pii-head) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    padding: 1rem 0.7rem;
+  }
+  .pii-grid .pii-name {
+    grid-column: 1/-1;
+  }
+  .pii-grid .pii-cell {
+    text-align: left;
+  }
+  .pii-grid .pii-cell small {
+    display: block;
+    color: #425950;
+    font: 400 0.78rem/1.5 var(--nr-font-mono, monospace);
+  }
+}

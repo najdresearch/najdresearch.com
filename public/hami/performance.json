@@ -1,0 +1,89 @@
+{
+  "cpu": "Apple M4 Pro",
+  "os": "macOS arm64",
+  "sampling": "32 messages per RC94 public test, Python 3.13 Random(31), same shuffled order for every process",
+  "runtime": "Native library through Python SDK vs quantized ONNX CPU (2 intra-op threads), one message per call. 8 warmups. Median of three process medians and median of three peak RSS measurements. Decimal MB.",
+  "detectors": [
+    {
+      "id": "rc93",
+      "name": "Najd Hami PII",
+      "bytes": 3670480,
+      "artifact": "Native detector library",
+      "medianMs": [
+        0.6131875,
+        0.6552709999999999,
+        0.6536040000000001
+      ],
+      "peakBytes": [
+        47923200,
+        48136192,
+        48234496
+      ]
+    },
+    {
+      "id": "pii-redactor-base",
+      "name": "PII Redactor Base",
+      "bytes": 675663523,
+      "artifact": "Quantized ONNX and tokenizer",
+      "medianMs": [
+        24.4014585,
+        24.7458125,
+        24.330541500000002
+      ],
+      "peakBytes": [
+        1946189824,
+        1938587648,
+        1945436160
+      ]
+    },
+    {
+      "id": "pii-redactor-small",
+      "name": "PII Redactor Small",
+      "bytes": 302859294,
+      "artifact": "Quantized ONNX and tokenizer",
+      "medianMs": [
+        13.7584585,
+        14.0449165,
+        13.6920415
+      ],
+      "peakBytes": [
+        1170718720,
+        1243709440,
+        1292910592
+      ]
+    },
+    {
+      "id": "pii-filter-small",
+      "name": "PII Filter Small",
+      "bytes": 302546585,
+      "artifact": "Quantized ONNX and tokenizer",
+      "medianMs": [
+        14.0565,
+        14.0262915,
+        13.491917
+      ],
+      "peakBytes": [
+        1219575808,
+        1291091968,
+        1305198592
+      ]
+    },
+    {
+      "id": "opf",
+      "name": "OpenAI Privacy Filter",
+      "bytes": 945148537,
+      "artifact": "Quantized ONNX and tokenizer",
+      "medianMs": [
+        89.938896,
+        90.2975625,
+        88.1001455
+      ],
+      "peakBytes": [
+        1449115648,
+        1444413440,
+        1446690816
+      ]
+    }
+  ],
+  "inputSha256": "8aafb6ae2bb4180557991a5bc229fc4eca849ec7f8d52e194a8ddecd5c53ed5b"
+}

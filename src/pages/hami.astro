@@ -1,143 +1,204 @@
 ---
 import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
-import { docsUrl, liveDemo } from "@/hami-links";
+import { docsUrl, local, storeUrl, liveDemo } from "@/hami-links";
 import ResearchLayout from "@/layouts/ResearchLayout.astro";
 import ContractDemo from "@/components/launch/ContractDemo.astro";
-import HamiInstall from "@/components/launch/HamiInstall.astro";
 import WovenHero from "@/components/WovenHero.astro";
 import LaunchHero from "@/components/launch/LaunchHero.astro";
 import HamiFlow from "@/components/launch/HamiFlow.astro";
 import HamiComponents from "@/components/launch/HamiComponents.astro";
+import HamiInstall from "@/components/launch/HamiInstall.astro";
+import ModelQuickstart from "@/components/launch/ModelQuickstart.astro";
 import GateResults from "@/components/launch/GateResults.astro";
 import "@/styles/launch.css";
+const storeLabel = local
+  ? "Preview for Chrome →"
+  : "View in Chrome Web Store ↗";
 ---
 
 <ResearchLayout
   navigation={[
     ["/hami/", "Overview", "01"],
-    ["#install", "Install", "02"],
-    [docsUrl, "Developers", ""],
+    [docsUrl, "Developers", "02"],
     ["#chrome", "How it works", ""],
+    ["#model", "Model", ""],
     ["#results", "Benchmarks", ""],
     ["#roadmap", "What’s next", ""],
   ]}
   socialImage="/hami/preview.png"
   title="Hami · Najd Research"
-  description="Replace personal details before you send a prompt to ChatGPT or Gemini. Restore them locally in the reply."
+  description="Hami detects and masks personal information in Arabic and English. See exactly what the AI receives before you send."
 >
   <LaunchHero
-    label="PII protection for AI chat"
     title="Hami"
-    description="Keep personal details out of AI chat. Hami replaces names and contact details on your device and restores matching aliases in the reply."
-    figure="IDENTITY SWAP"
-    caption="ON DEVICE"
+    description="Hami masks personal details before you send a prompt to AI. When the assistant replies with [PERSON] or [EMAIL], Hami puts the original name or address back on your device."
   >
     <img
       slot="mark"
-      src="/brand/hami-lockup-white.svg"
+      src="/brand/hami-lockup-black.svg"
       alt="Hami"
-      style="display:block;height:1.2em;width:auto;max-width:100%;object-fit:contain;object-position:left"
+      width="6845"
+      height="2160"
     />
+    <Fragment slot="headline">Helping you communicate <em>safely.</em></Fragment
+    >
     <Fragment slot="actions">
-      <a class="nr-action" href="#install">Install Hami ↓</a>
-      <a class="text-action" href={docsUrl}>Developer guide ↗</a>
+      {
+        storeUrl ? (
+          <a class="nr-action" href={storeUrl}>
+            {storeLabel}
+          </a>
+        ) : (
+          <a class="nr-action" href="#email-demo">
+            {liveDemo ? "Try the demo ↓" : "Explore the example ↓"}
+          </a>
+        )
+      }
+      {
+        storeUrl ? (
+          <a class="text-action" href="#email-demo">
+            {liveDemo ? "Try the demo ↓" : "Explore the example ↓"}
+          </a>
+        ) : (
+          <a class="text-action" href={liveDemo ? "#chrome" : docsUrl}>
+            {liveDemo ? "How it works" : "Developer guide ↗"}
+          </a>
+        )
+      }
     </Fragment>
     <Fragment slot="limit"
       >Use fictional data. Detection can miss details.</Fragment
     >
     <WovenHero />
   </LaunchHero>
-  <div class="page-shell launch">
-    <a class="evidence" href="#results">
-      <span><strong>3.67 MB</strong> Native detector</span>
-      <span><strong>92.4%</strong> Arabic · 355/384</span>
-      <span><strong>74.3%</strong> English · 571/768</span>
-      <small>Hami Model · Full message coverage on six test slices ↓</small>
-    </a>
-    {liveDemo ? <section class="chat-block block" aria-label="Interactive demo">
-      <PermalinkHeading level={2} id="try-hami">Try Hami</PermalinkHeading>
-      <p>Edit the prompt to see what the AI assistant receives.</p>
-      <ContractDemo />
-    </section> : <div id="email-demo"></div>}
-    <section id="chrome" class="block">
-      <PermalinkHeading level={2} id="how-it-works" target="chrome">How it works</PermalinkHeading>
-      <HamiFlow />
-      <div class="links">
-        <a href="/hami/privacy/">Privacy</a><a href="/hami/support/">Support</a
-        ><a href={docsUrl}>Developer guide ↗</a>
+  <div class="launch hami-page">
+    {liveDemo ? <ContractDemo /> : <div id="email-demo" />}
+    <section id="chrome" class="block" aria-labelledby="how-it-works">
+      <div class="page-shell">
+        <HamiFlow />
+        <div class="resources">
+          <small
+            >Chrome 116+ · {
+              local
+                ? "Local preview"
+                : storeUrl
+                  ? "Available in the Chrome Web Store"
+                  : "Chrome extension coming soon"
+            }</small
+          >
+          <div class="links">
+            <a href="/hami/privacy/">Privacy</a>
+            <a href="/hami/support/">Support</a>
+            <a href={docsUrl}>Developer guide ↗</a>
+          </div>
+        </div>
       </div>
     </section>
-    <HamiInstall />
-    <HamiComponents />
-    <GateResults />
-    <section class="block">
-      <PermalinkHeading level={2} id="open-research">Reproduce the results</PermalinkHeading>
-      <p>Run both SDK detectors on 54 fictional development messages. The six test slices above are a separate study.</p>
-      <div class="links">
-        <a href="/blog/hami-message-coverage/">Research note →</a>
-        <a href="https://github.com/najdresearch/hami">Source ↗</a>
-        <a href="https://huggingface.co/najdresearch/hami">Model card ↗</a>
-        <a href="https://huggingface.co/datasets/najdresearch/pii">Dataset ↗</a>
-        <a href="https://github.com/najdresearch/evals/tree/main/examples/hami-pii">Run the benchmark ↗</a>
-      </div>
-    </section>
-    <section class="split" id="roadmap" aria-labelledby="roadmap-title">
-      <div>
-        <small class="section-number">What’s next</small>
-        <PermalinkHeading level={2} id="roadmap-title" target="roadmap">Before you hit send</PermalinkHeading>
-        <p>
-          Hami helps you keep personal information out of AI prompts. We want to give
-          you the same control when you write to another person.
-        </p>
-      </div>
-      <div class="plans">
-        <small class="section-number">Proposed for the browser</small>
-        <PermalinkHeading level={3} id="catch-a-secret">Catch a secret</PermalinkHeading>
-        <p>
-          Pause before sharing a log with an assistant or colleague so you can
-          remove an exposed API key.
-        </p>
-        <PermalinkHeading level={3} id="rethink-a-reply">Rethink a reply</PermalinkHeading>
-        <p>
-          Flag hurtful wording in a draft and let you decide what to change
-          before a customer sees it.
-        </p>
-        <a href={docsUrl + "packs/"}>Explore optional SDK filters →</a>
+    <div class="page-shell">
+      <HamiComponents />
+      <ModelQuickstart />
+      <GateResults />
+      <HamiInstall />
+    </div>
+    <section id="roadmap" aria-labelledby="roadmap-title">
+      <div class="page-shell split">
+        <div>
+          <small class="section-number">What’s next</small>
+          <PermalinkHeading level={2} id="roadmap-title" target="roadmap"
+            >Before you hit <em>send</em></PermalinkHeading
+          >
+          <p>
+            Today, the Hami demo masks personal details in AI prompts. We want to give you the same control when you write to
+            another person.
+          </p>
+        </div>
+        <div class="plans">
+          <small class="section-number">Proposed for the browser</small>
+          <PermalinkHeading level={3} id="catch-a-secret"
+            >Catch a secret</PermalinkHeading
+          >
+          <p>
+            Pause before sharing a log with an assistant or colleague so you can
+            mask an exposed API key.
+          </p>
+          <PermalinkHeading level={3} id="rethink-a-reply"
+            >Rethink a reply</PermalinkHeading
+          >
+          <p>
+            Flag hurtful wording in a draft and let you decide what to change
+            before a customer sees it.
+          </p>
+          <a href={docsUrl + "packs/"}>Explore optional SDK filters →</a>
+        </div>
       </div>
     </section>
   </div>
 </ResearchLayout>
 <style>
-  .plans h3 {
-    margin-top: 1.6rem;
+  .hami-page {
+    --space: clamp(3.25rem, 5.6vw, 5.75rem);
+    --hami-label: 500 clamp(0.75rem, 1vw, 0.875rem) / 1.5 var(--nr-font-mono);
+    --hami-message: 430 clamp(1.25rem, 1.85vw, 1.65rem) / 1.46
+      var(--nr-font-display);
+    background: var(--paper);
+    color: var(--nr-color-ink);
+  }
+  .hami-page :global(.heading-link) {
+    color: inherit;
+  }
+  .hami-page :global(h2) {
+    font-weight: 430;
+    letter-spacing: -0.045em;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+  }
+  .hami-page :global(h2 em) {
+    color: var(--green);
+  }
+  .hami-page :global(.section-number) {
+    display: block;
+    font: var(--hami-label);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  #chrome,
+  #roadmap {
+    background: var(--paper-deep);
+  }
+  #chrome {
+    border-top: 1px solid var(--rule);
+  }
+  .resources,
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+  }
+  .resources {
+    justify-content: space-between;
+    padding-top: 1.35rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .resources small {
+    font: var(--hami-label);
+  }
+  .plans :global(h3) {
+    margin-block: 1.6rem 0.45rem;
+  }
+  .plans p {
+    margin: 0;
   }
   .plans a {
     display: inline-block;
     margin-top: 1.5rem;
-    color: var(--green);
   }
-  #chrome h2 {
-    margin: 1rem 0 2rem;
+  #roadmap .split {
+    align-items: start;
+    border: none;
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.4rem;
-    margin-top: 1.25rem;
+  #roadmap .section-number {
+    border-top: 1px solid var(--green-soft);
+    padding-top: 1rem;
   }
-</style>
-
-<style>
-  .chat-block > p {
-    margin: 0.8rem 0 1.6rem;
-  }
-  .chat-block :global(#email-demo) {
-    scroll-margin-top: 6rem;
-  }
-</style>
-
-<style>
-.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-bottom:1px solid var(--line);padding:2rem 0;color:var(--green);font-size:clamp(.82rem,1.5vw,1rem)}
-.evidence strong{display:block;font:500 clamp(1.55rem,4vw,3.8rem)/1.24 var(--font-serif);letter-spacing:-.04em}
-.evidence small{grid-column:1/-1}.evidence:hover small{text-decoration:underline}
 </style>

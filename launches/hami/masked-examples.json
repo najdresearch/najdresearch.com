@@ -1,0 +1,26 @@
+{
+  "examples": [
+    {
+      "lang": "en",
+      "prompt": "I want to send an email to Khaled Alotaibi. Ask him to send the signed contract to hr@company.com by Thursday.",
+      "masked": "I want to send an email to [PERSON]. Ask him to send the signed contract to [EMAIL] by Thursday.",
+      "reply": "Dear [PERSON],\n\nPlease send the signed contract to [EMAIL] by Thursday.\n\nBest regards,\n[Your Name]",
+      "values": [
+        ["PERSON", "Khaled Alotaibi"],
+        ["EMAIL", "hr@company.com"]
+      ],
+      "restored": "Dear Khaled Alotaibi,\n\nPlease send the signed contract to hr@company.com by Thursday.\n\nBest regards,\n[Your Name]"
+    },
+    {
+      "lang": "ar",
+      "prompt": "اكتب رسالة إلى خالد العتيبي ليُرسل العقد الموقّع إلى hr@company.com قبل الخميس.",
+      "masked": "اكتب رسالة إلى [PERSON] ليُرسل العقد الموقّع إلى [EMAIL] قبل الخميس.",
+      "reply": "عزيزي [PERSON]،\n\nيرجى إرسال العقد الموقّع إلى [EMAIL] قبل الخميس.",
+      "values": [
+        ["PERSON", "خالد العتيبي"],
+        ["EMAIL", "hr@company.com"]
+      ],
+      "restored": "عزيزي خالد العتيبي،\n\nيرجى إرسال العقد الموقّع إلى hr@company.com قبل الخميس."
+    }
+  ]
+}

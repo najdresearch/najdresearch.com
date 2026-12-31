@@ -1,0 +1,228 @@
+---
+import { Code } from "astro:components";
+import PermalinkHeading from "./PermalinkHeading.astro";
+import { docsUrl } from "@/hami-links";
+import { model, size, hub } from "@/hami-results";
+
+const start = `from hami_pii import HamiPII
+
+pii = HamiPII()
+draft = "Email Khalid Alotaibi at hr@company.com."`;
+const modes = [
+  {
+    label: "Detect",
+    sdk: false,
+    code: start + '\nprint([hit["type"] for hit in pii.detect(draft)])',
+    output: "['PERSON', 'EMAIL']",
+    note: "Detect identifies the types in your draft. The text is still unchanged.",
+  },
+  {
+    label: "Mask",
+    sdk: false,
+    code: start + "\noutgoing = pii.mask(draft)\nprint(outgoing)",
+    output: "Email [PERSON] at [EMAIL].",
+    note: "Review this text before sending it to AI. This standalone call returns text only. The demo also keeps a local record for the reply.",
+  },
+  {
+    label: "Restore",
+    sdk: true,
+    code:
+      start +
+      `
+
+with pii.prepare(draft, mode="mask") as request:
+    reply = request.text.replace("Email ", "Please contact ")
+    print(request.restore(reply))`,
+    output: "Please contact Khalid Alotaibi at hr@company.com.",
+    note: "The SDK keeps a local mapping for the open request. This simulated reply preserves the placeholders so the originals can be restored.",
+  },
+];
+---
+
+<section id="model" class="split" aria-labelledby="published-model">
+  <div>
+    <small class="section-number">Python · Apache 2.0 · Research preview</small>
+    <PermalinkHeading level={2} id="published-model" target="model"
+      >{model.model}</PermalinkHeading
+    >
+    <p>
+      Find personal details in Arabic and English on your own device. Run the {
+        size(model.runtime.pythonWasm.engineBytes)
+      } detector on a CPU. Use Mask to replace each match with a type label.
+    </p>
+    <div class="model-links">
+      <a href={hub}>Hugging Face ↗</a>
+      <a href={docsUrl + "model/"}>Python guide ↗</a>
+    </div>
+    <p class="helper">
+      Download into a new folder. Review the Python helper before running it.
+      All three examples use the same detector. Only Restore needs the SDK.
+    </p>
+  </div>
+  <div data-model-example>
+    <div class="switch" role="group" aria-label="Python example" hidden>
+      {
+        modes.map(({ label }, i) => (
+          <button
+            type="button"
+            aria-pressed={i === 0 ? "true" : "false"}
+            aria-controls={"model-mode-" + i}
+          >
+            {label}
+          </button>
+        ))
+      }
+    </div>
+    {
+      modes.map(({ label, code, output, note, sdk }, i) => (
+        <div id={"model-mode-" + i} data-mode>
+          <noscript>
+            <strong>{label}</strong>
+          </noscript>
+          <div class="snippet">
+            <div class="row">
+              {sdk ? "With SDK" : "Without SDK"} · Terminal{" "}
+              <button
+                type="button"
+                hidden
+                data-copy
+                aria-label="Copy install commands"
+              >
+                Copy
+              </button>
+            </div>
+            <Code
+              code={`python -m pip install huggingface_hub wasmtime${sdk ? " najd-hami" : ""}
+hf download najdresearch/hami-pii --local-dir hami-pii
+cd hami-pii`}
+              lang="bash"
+              theme="github-dark"
+            />
+            <div class="row">
+              Python{" "}
+              <button
+                type="button"
+                hidden
+                data-copy
+                aria-label="Copy Python example"
+              >
+                Copy
+              </button>
+            </div>
+            <Code code={code} lang="python" theme="github-dark" />
+            <span class="feedback" role="status" />
+          </div>
+          <div class="output">
+            <>
+              <small>Output</small>
+              <code>{output}</code>
+            </>
+          </div>
+          <p class="helper">{note}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+<script>
+  for (const box of document.querySelectorAll("[data-model-example]")) {
+    const controls = box.querySelector<HTMLElement>(".switch")!;
+    const choices = controls.querySelectorAll("button");
+    const panels = box.querySelectorAll<HTMLElement>("[data-mode]");
+    function select(index: number) {
+      choices.forEach((el, i) =>
+        el.setAttribute("aria-pressed", String(i === index))
+      );
+      panels.forEach((panel, i) => (panel.hidden = i !== index));
+    }
+    choices.forEach((el, i) => el.addEventListener("click", () => select(i)));
+    select(0);
+    controls.hidden = false;
+    for (const copy of box.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        const code = copy.parentElement!.nextElementSibling!;
+        const status = copy
+          .closest(".snippet")!
+          .querySelector<HTMLElement>(".feedback")!;
+        try {
+          await navigator.clipboard.writeText(code.textContent || "");
+          copy.textContent = "Copied";
+          status.textContent = "Copied to clipboard.";
+          setTimeout(() => {
+            copy.textContent = "Copy";
+            status.textContent = "";
+          }, 1800);
+        } catch {
+          window.getSelection()?.selectAllChildren(code);
+          status.textContent = "Use your device’s copy command.";
+          status.classList.add("manual");
+        }
+      });
+    }
+  }
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  #model > div {
+    min-width: 0;
+  }
+  .model-links,
+  .switch {
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .model-links {
+    margin-top: 1.2rem;
+  }
+  .model-links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .switch button {
+    cursor: pointer;
+    min-height: 44px;
+    font: 500 0.89rem var(--font-mono);
+    color: var(--ink-soft);
+    border-bottom: 3px solid transparent;
+  }
+  .switch button[aria-pressed="true"] {
+    color: var(--green);
+    border-color: currentColor;
+  }
+  #model .snippet {
+    margin: 0;
+    padding: 0.6rem clamp(1rem, 2vw, 1.5rem) 1.3rem;
+  }
+  #model .row {
+    margin: 0 0 0.7rem;
+    padding: 0;
+  }
+  #model .row:nth-of-type(2) {
+    margin-top: 0.85rem;
+  }
+  .output {
+    background: #e3f0e8;
+    padding: 1rem 1.4rem;
+    overflow-wrap: anywhere;
+  }
+  .output small {
+    display: block;
+    color: var(--green);
+    margin-bottom: 0.25rem;
+  }
+  #model .helper {
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin-top: 1rem;
+  }
+  .feedback:not(.manual) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

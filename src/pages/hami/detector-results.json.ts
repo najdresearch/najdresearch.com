@@ -1,3 +1,3 @@
-import report from "@/data/hami-detector-results.json";
+import { report } from "@/hami-results";
 
 export const GET = () => Response.json(report);

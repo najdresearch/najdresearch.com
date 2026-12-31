@@ -1,22 +1,483 @@
 ---
+import PermalinkHeading from "./PermalinkHeading.astro";
 import HamiRoundTrip from "./HamiRoundTrip.astro";
-import data from "../../../launches/hami/round-trip.json";
+import data from "../../../launches/hami/masked-examples.json";
+import "@/styles/hami-motion.css";
 ---
 
-<div class="example">
+<div class="example" data-walkthrough>
+  <div class="intro">
+    <PermalinkHeading level={2} id="how-it-works" target="chrome"
+      >How it <em>works</em></PermalinkHeading
+    >
+    <p>
+      Hami detects the name and email address, then masks them before sending
+      your prompt to AI. Hami restores matching details in the reply on your
+      device.
+    </p>
+  </div>
+  <button type="button" data-playback aria-label="Play walkthrough" hidden>
+    <svg
+      viewBox="0 0 20 20"
+      width="18"
+      height="18"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path class="play" d="M5 3 17 10 5 17Z"></path>
+      <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"></path>
+    </svg>
+  </button>
   <HamiRoundTrip data={data} logo="/hami/mark-white.svg" />
 </div>
-<p class="review-note">
-  This example uses a saved reply. Hami restores matching aliases on your
-  device.
-</p>
+
+<script>
+  // Only these decorative copies travel. The originals keep their line boxes.
+  function prepareFlow(panel: HTMLElement) {
+    const layer = document.createElement("div");
+    layer.className = "travellers";
+    layer.setAttribute("aria-hidden", "true");
+    const gates = panel.querySelectorAll(".bridge img");
+    const paths: { mark: HTMLElement; actor: HTMLElement; gate: Element }[] =
+      [];
+    panel.querySelectorAll(".stage").forEach((stage, index) => {
+      const leg = Math.floor(index / 2);
+      stage.querySelectorAll("mark").forEach((mark, step) => {
+        const actor = document.createElement("bdi");
+        const masked = stage.classList.contains("masked");
+        actor.dataset.detail = masked ? "masked" : "original";
+        actor.textContent = mark.textContent;
+        actor.dir = masked ? "ltr" : "auto";
+        actor.lang = masked ? "en" : panel.dataset.languagePanel!;
+        for (const node of [actor, mark]) {
+          node.style.setProperty("--step", String(step));
+          node.style.setProperty("--leg", String(leg));
+          node.toggleAttribute("data-arriving", index % 2 === 1);
+        }
+        layer.append(actor);
+        paths.push({ mark, actor, gate: gates[leg] });
+      });
+    });
+    panel.append(layer);
+
+    function position() {
+      const bounds = layer.getBoundingClientRect();
+      if (!bounds.width) return;
+      const center = (node: Element) => {
+        const rect = node.getBoundingClientRect();
+        return [
+          rect.left + rect.width / 2 - bounds.left,
+          rect.top + rect.height / 2 - bounds.top,
+        ];
+      };
+      for (const { mark, actor, gate } of paths) {
+        const [x, y] = center(mark);
+        const [gx, gy] = center(gate);
+        const scale = Math.min(1, (bounds.width - 14) / actor.offsetWidth);
+        const inset = (actor.offsetWidth * scale) / 2 + 6;
+        actor.style.setProperty(
+          "--x",
+          Math.max(inset, Math.min(bounds.width - inset, x)) + "px"
+        );
+        actor.style.setProperty("--y", y + "px");
+        actor.style.setProperty("--gate-x", gx + "px");
+        actor.style.setProperty("--gate-y", gy + "px");
+        actor.style.setProperty("--fit", String(scale));
+      }
+    }
+    new ResizeObserver(position).observe(panel);
+    return position;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-walkthrough]"
+  )) {
+    const button = root.querySelector<HTMLButtonElement>("[data-playback]")!;
+    const trip = root.querySelector<HTMLElement>("[data-trip]")!;
+    trip.querySelector(".toolbar")!.append(button);
+    button.hidden = false;
+    const positions = Array.from(
+      trip.querySelectorAll<HTMLElement>("[data-language-panel]"),
+      prepareFlow
+    );
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let ready = false;
+    let paused = reduced.matches;
+    let visible = false;
+    function sync() {
+      // A motion preference change should leave a clean, readable diagram.
+      root.toggleAttribute("data-ready", ready && !(reduced.matches && paused));
+      button.setAttribute(
+        "aria-label",
+        paused ? "Play walkthrough" : "Pause walkthrough"
+      );
+      root.toggleAttribute(
+        "data-paused",
+        paused || !visible || document.hidden
+      );
+    }
+    button.addEventListener("click", () => {
+      paused = !paused;
+      sync();
+    });
+    reduced.addEventListener("change", () => {
+      paused = reduced.matches;
+      sync();
+    });
+    document.addEventListener("visibilitychange", sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(trip);
+    sync();
+    document.fonts.ready.then(() => {
+      positions.forEach(position => position());
+      ready = true;
+      sync();
+    });
+  }
+</script>
+
 <style>
-  .example :global(.legend) {
+  .example {
+    position: relative;
+    container-type: inline-size;
+  }
+  .intro {
+    padding-right: 16rem;
+    margin-bottom: 2rem;
+  }
+  .intro p {
+    margin: 0.75rem 0 0;
+    max-width: 55ch;
+  }
+  .example :global(.roundtrip) {
+    position: relative;
+    container-type: normal;
+    color: var(--nr-text);
+  }
+  .example :global(.toolbar) {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 1.7rem;
+    padding: 0;
+    column-gap: 0.75rem;
+    border: none;
+  }
+  .example :global(.roundtrip button) {
+    color: var(--green);
+    padding-inline: 1rem;
+    border-radius: var(--nr-radius-control);
+    font: var(--hami-label);
+  }
+  .example :global(.roundtrip button:hover) {
+    background: var(--paper);
+  }
+  .example :global(.roundtrip button[aria-pressed="true"]) {
+    background: var(--nr-color-ink);
+    color: var(--paper);
+  }
+  .example :global(.roundtrip) button[data-playback] {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .example :global(.roundtrip) button[data-playback]:hover {
+    color: var(--paper);
+    background: var(--green);
+  }
+  button[data-playback]:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  [aria-label="Play walkthrough"] .pause,
+  [aria-label="Pause walkthrough"] .play {
     display: none;
   }
-  .review-note {
-    font: 400 1rem/1.55 var(--nr-font-body);
-    color: var(--nr-color-slate);
-    margin: 0.6rem 0;
+  /* Both translations share row tracks, including in the stacked layout.
+     The inactive sample contributes its height but is never painted or read. */
+  .example :global(.roundtrip > [aria-live]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  @layer base {
+    /* Match the layer of the global [hidden] reset. */
+    .example :global(.roundtrip .flow[hidden]) {
+      display: grid !important;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Keep the two languages from overlapping during a visibility change. */
+    .example :global(.flow),
+    .example :global(.flow *) {
+      transition-property: none;
+    }
+  }
+  .example :global(.flow) {
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template-rows: subgrid;
+    isolation: isolate;
+    --line: 1px solid #11251e33;
+    border-block: var(--line);
+    grid-template-columns: minmax(0, 1fr) clamp(8rem, 17%, 14rem) minmax(
+        0,
+        1fr
+      );
+    column-gap: clamp(1rem, 2.5vw, 3rem);
+  }
+  .example :global(.stage) {
+    --ink: var(--nr-original);
+    padding-block: clamp(1.6rem, 3vw, 3rem);
+  }
+  .example :global(.masked) {
+    --ink: var(--nr-alias);
+  }
+  .example :global(.flow .stage:nth-child(1)),
+  .example :global(.flow .stage:nth-child(3)) {
+    border-bottom: var(--line);
+  }
+  .example :global(.flow::after) {
+    background: var(--paper-deep);
+    color: var(--nr-alias);
+  }
+  .example :global(.caption) {
+    color: var(--ink);
+    font: var(--hami-label);
+    text-transform: none;
+    letter-spacing: 0;
+    gap: 0.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .example :global(.caption span) {
+    border: 0;
+    border-right: 1px solid currentColor;
+    border-radius: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    padding-right: 0.8rem;
+    font: inherit;
+  }
+  .example :global(.text) {
+    font: var(--hami-message);
+    letter-spacing: 0;
+  }
+  .example :global(.text[lang="ar"]),
+  .example :global(.travellers > bdi[lang="ar"]) {
+    font:
+      400 clamp(1.35rem, 2vw, 1.8rem)/1.65 "Geeza Pro",
+      "Noto Naskh Arabic",
+      "Times New Roman",
+      serif;
+  }
+  .example :global(.travellers > bdi[lang="ar"]) {
+    font-weight: 600;
+  }
+  .example :global(.stage mark) {
+    background: transparent;
+    color: var(--ink);
+    font-weight: 620;
+    display: inline-block;
+    vertical-align: baseline;
+    overflow-wrap: anywhere;
+  }
+  .example :global(.masked mark),
+  .example :global(.travellers > bdi[data-detail="masked"]) {
+    font: 550 clamp(1rem, 1.55vw, 1.35rem)/1.4 var(--nr-font-mono);
+    letter-spacing: 0;
+  }
+  /* A crossing takes 810ms each way. Both halves of the exchange rest
+     between passes so the last frame and the first are identical. */
+  .example[data-paused] {
+    --playback: paused;
+  }
+  .example[data-ready] :global(.flow:not([hidden]) :is(mark, [data-detail])) {
+    --cycle: 8100ms;
+    --start: calc(650ms + var(--leg) * 3700ms + var(--step) * 670ms);
+    animation: lift var(--cycle) linear var(--start) infinite both;
+    animation-play-state: var(--playback, running);
+  }
+  .example[data-ready] :global(.flow:not([hidden]) mark[data-arriving]) {
+    animation-name: settle;
+  }
+  .example[data-ready] :global(.flow:not([hidden]) [data-detail]) {
+    animation-name: cross;
+  }
+  .example[data-ready]
+    :global(.flow:not([hidden]) [data-detail][data-arriving]) {
+    /* Reverse the same path, aligning its final tenth with the second tenth. */
+    animation-direction: reverse;
+    animation-delay: calc(var(--start) - 0.8 * var(--cycle));
+  }
+  @keyframes cross {
+    0%,
+    1.2% {
+      transform: var(--at-text);
+    }
+    1.2% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    5.8% {
+      transform: var(--midway);
+    }
+    9.6%,
+    10%,
+    100% {
+      transform: var(--at-logo);
+    }
+    9.6% {
+      opacity: 1;
+    }
+    0%,
+    10%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes lift {
+    0%,
+    24%,
+    100% {
+      opacity: 1;
+    }
+    2%,
+    15% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes settle {
+    0%,
+    35%,
+    100% {
+      background-color: transparent;
+      opacity: 1;
+    }
+    9%,
+    17% {
+      background-color: var(--tint);
+      opacity: 0.25;
+    }
+    20%,
+    27% {
+      background-color: var(--tint);
+      opacity: 1;
+    }
+  }
+  .example :global(.legend),
+  .example :global(.seal),
+  .example :global(.bridge svg) {
+    display: none;
+  }
+  .example :global(.flow .bridge) {
+    --height: clamp(4.25rem, 7vw, 6.5rem);
+    place-self: center;
+    width: 100%;
+    background: url("/brand/hami-threads.svg") center top / 100% var(--height)
+      no-repeat;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: var(--height) auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--green);
+    text-transform: none;
+    letter-spacing: 0;
+    font: var(--hami-label);
+  }
+  .example :global(.flow .bridge img) {
+    position: relative;
+    z-index: 2;
+    display: block;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: clamp(3.25rem, 4.6vw, 4.4rem);
+    height: auto;
+    border: 4px solid var(--paper-deep);
+    border-radius: 50%;
+    padding: 0.65rem;
+    filter: none;
+    background: var(--nr-color-ink);
+  }
+  .example :global(.flow .bridge::after) {
+    content: "→";
+    font-size: 1.1rem;
+  }
+  .example :global(.bridge.back::after) {
+    content: "←";
+    grid-area: 2 / 1;
+  }
+  @container (max-width: 772px) {
+    .intro {
+      margin-bottom: 0.85rem;
+      padding-right: 0;
+    }
+    .example :global(.toolbar) {
+      position: static;
+      margin: 0 0 1.35rem;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    .example :global(.roundtrip > [aria-live]) {
+      grid-template-rows: repeat(6, auto);
+    }
+    .example :global(.flow) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "p" "out" "a" "b" "back" "r";
+    }
+    .example :global(.flow::after) {
+      display: none;
+    }
+    .example :global(.flow .stage:nth-child(1)) {
+      border-bottom: 0;
+    }
+    .example :global(.caption) {
+      margin-bottom: 0.75rem;
+    }
+    .example :global(.flow .bridge) {
+      --height: 6rem;
+      width: 9rem;
+      background: none;
+      gap: 0.25rem 0.5rem;
+    }
+    .example :global(.flow .bridge::before) {
+      content: "";
+      position: absolute;
+      width: var(--height);
+      height: 9rem;
+      top: calc((var(--height) - 9rem) / 2);
+      left: calc(50% - var(--height) / 2);
+      background: url("/brand/hami-threads.svg") center / 100% 100% no-repeat;
+      transform: rotate(90deg);
+    }
+    .example :global(.flow .bridge),
+    .example :global(.flow .bridge img) {
+      position: relative;
+    }
+    .example :global(.flow .bridge.back::before) {
+      transform: rotate(-90deg);
+    }
+    .example :global(.flow .bridge::after) {
+      content: "↓";
+      grid-area: auto;
+      font-size: 1rem;
+    }
+  }
+  @container (max-width: 320px) {
+    .example :global(.text[lang]),
+    .example :global(.travellers > bdi[lang]) {
+      font-size: 1.125rem;
+    }
   }
 </style>

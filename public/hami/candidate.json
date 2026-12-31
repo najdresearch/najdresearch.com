@@ -1,0 +1,114 @@
+{
+  "status": "Local development candidate",
+  "model": "Najd Hami PII",
+  "coverage": "All labeled non-space characters covered per message containing PII",
+  "dataset": "RC94",
+  "inputSHA256": "8aafb6ae2bb4180557991a5bc229fc4eca849ec7f8d52e194a8ddecd5c53ed5b",
+  "summary": [
+    {
+      "name": "All six tests",
+      "covered": 969,
+      "previous": 926,
+      "total": 1152
+    },
+    {
+      "name": "Arabic",
+      "covered": 328,
+      "previous": 355,
+      "total": 384
+    },
+    {
+      "name": "English",
+      "covered": 641,
+      "previous": 571,
+      "total": 768
+    }
+  ],
+  "tests": [
+    {
+      "name": "Ai4Privacy",
+      "language": "en",
+      "previous": 131,
+      "covered": 146,
+      "total": 192
+    },
+    {
+      "name": "Bisher",
+      "language": "ar",
+      "previous": 184,
+      "covered": 155,
+      "total": 192
+    },
+    {
+      "name": "Gretel",
+      "language": "en",
+      "previous": 186,
+      "covered": 189,
+      "total": 192
+    },
+    {
+      "name": "Gretel (PIIMB)",
+      "language": "en",
+      "previous": 137,
+      "covered": 183,
+      "total": 192
+    },
+    {
+      "name": "Nemotron",
+      "language": "en",
+      "previous": 117,
+      "covered": 123,
+      "total": 192
+    },
+    {
+      "name": "Sitr",
+      "language": "ar",
+      "previous": 171,
+      "covered": 173,
+      "total": 192
+    }
+  ],
+  "comparison": "Earlier native RC93 measurement on the same RC94 inputs",
+  "development": {
+    "messages": 14786,
+    "missed": 1636,
+    "positive": 12902,
+    "alarms": 398,
+    "clean": 1884,
+    "referenceSHA256": "8c679af3db06a9ff4522458a3ea1182f6482542ff49c440387298535f96f4a1d"
+  },
+  "timing": [
+    {
+      "runtime": "Python",
+      "medianMs": 1.0013,
+      "p95Ms": 4.1806,
+      "messagesPerSecond": 710,
+      "binaryBytes": 14748080,
+      "sha256": {
+        "engine.dylib": "5c984850fa4395a55119cca091aebcc2073e5d7880e89e6898b87b08d24df27f"
+      }
+    },
+    {
+      "runtime": "Node.js",
+      "medianMs": 1.0002,
+      "p95Ms": 4.1606,
+      "messagesPerSecond": 695,
+      "binaryBytes": 14799040,
+      "sha256": {
+        "engine.dylib": "5c984850fa4395a55119cca091aebcc2073e5d7880e89e6898b87b08d24df27f",
+        "context.node": "505413fd7a7d3f91e538e0a83f6076ba48b8c8b6f559c4ece70954d6110d4c03"
+      }
+    },
+    {
+      "runtime": "Chrome",
+      "medianMs": 1.8,
+      "p95Ms": 7.9,
+      "messagesPerSecond": 383,
+      "binaryBytes": 14205291,
+      "sha256": {
+        "context.wasm": "20cc30d7ba3ac15d3f932d771836a52a7e8e29cfa89d4b6fd32b7bf0bd5fa85c"
+      }
+    }
+  ],
+  "method": "Apple M4 Pro. 32 messages per test, seed 31, eight warm-ups, three passes. Median of per-pass statistics. Detection only. Binaries exclude wrappers and the host runtime."
+}
