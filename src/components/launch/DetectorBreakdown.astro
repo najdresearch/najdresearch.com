@@ -1,0 +1,175 @@
+---
+import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
+import report from "@/data/hami-detector-results.json";
+
+const columns = [
+  [report.source.candidate, "Hami Model"],
+  ["sans", "Hami Sans"],
+  ["cloaked", "Cloaked"],
+  ["opf", "OpenAI Privacy Filter"],
+  ["pii-redactor-base", "PII Redactor Base"],
+  ["pii-redactor-small", "PII Redactor Small"],
+  ["pii-filter-small", "PII Filter Small"],
+  ["gravitee", "Gravitee"],
+  ["bayanat-ner", "Bayanat NER"],
+  ["bayanat", "Bayanat"],
+] as const;
+
+const groups = [
+  ["test", "Fresh public tests"],
+  ["enterprise", "Enterprise"],
+  ["kit", "Benchmark kit fixtures"],
+  ["legacy", "Historical"],
+  ["overlay", "Overlay"],
+] as const;
+const percentage = new Intl.NumberFormat("en", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+---
+
+<p id="slice-method">
+  The top three ranks are colored in each row. Ties share a rank. A dash means
+  the detector was not evaluated on that slice. Hami Sans scores measure
+  visual masking in an experimental font build. Supporting slices include
+  development data and can overlap.
+</p>
+  <section class="breakdown" aria-labelledby="detector-comparison">
+    <PermalinkHeading level={3} id="detector-comparison">Benchmark comparison</PermalinkHeading>
+    <div class="matrix-scroll" role="region" aria-labelledby="detector-comparison" tabindex="0">
+      <table aria-labelledby="detector-comparison" aria-describedby="detector-metric slice-method">
+        <thead>
+          <tr>
+            <th scope="col">Benchmark</th>
+            {columns.map(([, label]) => <th scope="col">{label}</th>)}
+          </tr>
+        </thead>
+        {groups.map(([group, label]) => (
+         <tbody aria-label={label}>
+          <tr class="group">
+            <th scope="rowgroup">{label}</th>
+            <td colspan={columns.length}></td>
+          </tr>
+          {report.slices.filter(slice => slice.group === group).map(slice => {
+            const systems = new Map(slice.systems.map(system => [system.id, system]));
+            return (
+              <tr>
+                <th scope="row">
+                  {slice.label}
+                  <span>{slice.language}</span>
+                </th>
+                {columns.map(([systemId]) => {
+                  const system = systems.get(systemId);
+                  if (!system) return <td class="missing" aria-label="Not evaluated">—</td>;
+                  const rank = 1 + slice.systems.filter(peer => peer.miss < system.miss).length;
+                  const count = system.positive - system.miss;
+                  return (
+                    <td class:list={[rank <= 3 && `place-${rank}`]}>
+                      <div class="matrix-score">
+                        <strong>{percentage.format(count / system.positive)}</strong>
+                        {rank <= 3 && <span class="place" aria-label={`Rank ${rank}`}>#{rank}</span>}
+                      </div>
+                      <span>{count} / {system.positive}</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+         </tbody>
+        ))}
+      </table>
+    </div>
+  </section>
+
+<style>
+  #slice-method {
+    max-width: 68ch;
+    font-size: 0.93rem;
+  }
+  .breakdown {
+    margin-top: 2rem;
+  }
+  .breakdown h3 {
+    margin: 0 0 0.75rem;
+  }
+  .matrix-scroll {
+    overflow: auto;
+    max-width: 100%;
+    border: 1px solid var(--rule);
+    background: var(--nr-color-paper, #f8f7f2);
+  }
+  .matrix-scroll:focus-visible {
+    outline: 2px solid var(--ink, #142520);
+    outline-offset: 3px;
+  }
+  table {
+    width: 100%;
+    min-width: 68rem;
+    text-align: left;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 0.65rem 0.55rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: #283530;
+  }
+  tbody:last-child tr:last-child > td, tbody:last-child tr:last-child > th {
+    border-bottom: 0;
+  }
+  thead tr:last-child > th {
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th {
+    font: 600 0.77rem/1.25 var(--font-mono);
+    background: #eeede7;
+    text-align: center;
+  }
+  tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    border-right: 1px solid var(--rule);
+    padding-inline: 0.75rem;
+    text-align: left;
+  }
+  tbody th {
+    background: var(--nr-color-paper, #f8f7f2);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .group th, .group td {
+    background: #eeede7;
+  }
+  .group th {
+    font: 600 0.73rem/1.35 var(--font-mono);
+  }
+  tbody td {
+    text-align: center;
+    white-space: nowrap;
+  }
+  tbody th span, td > span {
+    display: block;
+    color: #4d5954;
+    font-size: 0.73rem;
+    line-height: 1.45;
+  }
+  .matrix-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+  }
+  .place {
+    font: 600 0.65rem/1.3 var(--font-mono);
+  }
+  .place-1 { background: #c8ebd9; color: #123d2b; }
+  .place-2 { background: #fae4ac; color: #543600; }
+  .place-3 { background: #f2d9ec; color: #542047; }
+  .missing { color: #59615e; }
+</style>

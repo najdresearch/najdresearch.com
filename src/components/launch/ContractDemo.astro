@@ -1,4 +1,5 @@
 ---
+import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 import email from "../../../launches/hami/contract.json";
 ---
 
@@ -51,7 +52,7 @@ import email from "../../../launches/hami/contract.json";
       </div>
     </div>
     <div class="bubble">
-      <h3 id="prompt-label">AI assistant sees</h3>
+      <PermalinkHeading level={3} id="prompt-label">AI assistant sees</PermalinkHeading>
       <p id="protected-prompt" dir="auto" aria-labelledby="prompt-label"></p>
     </div>
     <div id="response" hidden>
@@ -68,7 +69,7 @@ import email from "../../../launches/hami/contract.json";
             d="M10 3Q10 14 1 14Q10 14 10 23Q10 14 20 14Q10 14 10 3ZM19 1V9M15 5H23"
           ></path></svg
         >
-        <h3>AI assistant</h3>
+        <PermalinkHeading level={3} id="assistant-reply" target="prompt-label">AI assistant</PermalinkHeading>
         <button id="stop-generation" hidden>Stop</button>
       </div>
       <p id="contract-reply" dir="auto" aria-live="polite"></p>

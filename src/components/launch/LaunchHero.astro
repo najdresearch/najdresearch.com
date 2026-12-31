@@ -1,4 +1,5 @@
 ---
+import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 interface Props {
   label: string;
   title: string;
@@ -16,7 +17,7 @@ const { label, title, description, figure, caption } = Astro.props;
 >
   <div class="hero-copy">
     <p class="kicker">{label}</p>
-    <h1 id="hero-title">
+    <PermalinkHeading level={1} id="hero-title">
       <slot name="mark">{title}</slot>{
         Astro.slots.has("accent") && (
           <Fragment>
@@ -27,7 +28,7 @@ const { label, title, description, figure, caption } = Astro.props;
           </Fragment>
         )
       }
-    </h1>
+    </PermalinkHeading>
     <p class="hero-intro">{description}</p>
     <div class="launch-actions"><slot name="actions" /></div>
     <slot name="signature" />

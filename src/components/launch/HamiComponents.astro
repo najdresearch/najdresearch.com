@@ -1,4 +1,5 @@
 ---
+import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 import { docsUrl, storeUrl, local } from "@/hami-links";
 const routes = [
   [
@@ -33,12 +34,12 @@ const routes = [
 ---
 
 <section class="block" id="components">
-  <h2>Where can you use Hami?</h2>
+  <PermalinkHeading level={2} id="hami-components" target="components">Where can you use Hami?</PermalinkHeading>
   <div class="routes">
     {
       routes.map(([use, name, description, href, path]) => (
-        <a href={href}>
-          <div class="context">
+        <article>
+          <a class="context" href={href} aria-label={`Open ${name}`}>
             <svg
               viewBox="0 0 32 32"
               aria-hidden="true"
@@ -50,13 +51,11 @@ const routes = [
             >
               <path d={path} />
             </svg>
-            {use}
-          </div>
-          <h3>
-            {name} <span aria-hidden="true">↗</span>
-          </h3>
+            {use} <span aria-hidden="true">↗</span>
+          </a>
+          <PermalinkHeading level={3} id={name.toLowerCase().replaceAll(" ", "-")}>{name}</PermalinkHeading>
           <p>{description}</p>
-        </a>
+        </article>
       ))
     }
   </div>
@@ -68,9 +67,7 @@ const routes = [
     gap: clamp(1.2rem, 2.5vw, 3rem);
     margin-top: 2rem;
   }
-  #components a {
-    display: block;
-    text-decoration: none;
+  #components article {
     border-top: 1px solid var(--rule);
     padding-top: 1.35rem;
     color: var(--ink);
@@ -103,7 +100,7 @@ const routes = [
     font: 400 1rem var(--font-mono);
     color: var(--green);
   }
-  #components a:is(:hover, :focus-visible) {
+  .context:is(:hover, :focus-visible) {
     color: var(--green);
     border-color: currentColor;
   }

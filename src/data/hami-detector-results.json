@@ -3,7 +3,8 @@
     "repository": "najdresearch/benchmark",
     "revision": "2def9509c849cd3a936d2eeb8474695b011708cd",
     "path": "examples/pii/hami_v1/rc94/results.json",
-    "candidate": "rc94"
+    "candidate": "rc93",
+    "releaseManifest": "hami/release/versions.json"
   },
   "metric": "A message is fully protected when the detector covers every labeled PII character, excluding whitespace. Only messages with labeled PII are counted.",
   "rows": [
@@ -59,7 +60,7 @@
       ],
       "hami": {
         "positive": 1152,
-        "miss": 228,
+        "miss": 226,
         "clean": 0,
         "alarm": 0
       },
@@ -71,6 +72,1912 @@
         "clean": 0,
         "alarm": 0
       }
+    }
+  ],
+  "slices": [
+    {
+      "label": "Multisource",
+      "language": "English",
+      "group": "enterprise",
+      "slices": [
+        "enterprise/multisource/en"
+      ],
+      "hami": {
+        "positive": 137,
+        "miss": 2,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 137,
+          "miss": 133,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 137,
+          "miss": 19,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 137,
+          "miss": 58,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 137,
+          "miss": 35,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 137,
+          "miss": 61,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 137,
+          "miss": 45,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 137,
+          "miss": 2,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 137,
+          "miss": 3,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Paired prompts",
+      "language": "Arabic",
+      "group": "enterprise",
+      "slices": [
+        "enterprise/paired/ar"
+      ],
+      "hami": {
+        "positive": 184,
+        "miss": 0,
+        "clean": 92,
+        "alarm": 1
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 184,
+          "miss": 136,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 184,
+          "miss": 67,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 184,
+          "miss": 137,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 184,
+          "miss": 67,
+          "clean": 92,
+          "alarm": 3
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 184,
+          "miss": 40,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 184,
+          "miss": 92,
+          "clean": 92,
+          "alarm": 23
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 184,
+          "miss": 78,
+          "clean": 92,
+          "alarm": 23
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 184,
+          "miss": 0,
+          "clean": 92,
+          "alarm": 1
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 184,
+          "miss": 0,
+          "clean": 92,
+          "alarm": 2
+        }
+      ]
+    },
+    {
+      "label": "Paired prompts",
+      "language": "English",
+      "group": "enterprise",
+      "slices": [
+        "enterprise/paired/en"
+      ],
+      "hami": {
+        "positive": 184,
+        "miss": 0,
+        "clean": 92,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 184,
+          "miss": 47,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 184,
+          "miss": 37,
+          "clean": 92,
+          "alarm": 46
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 184,
+          "miss": 63,
+          "clean": 92,
+          "alarm": 1
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 184,
+          "miss": 26,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 184,
+          "miss": 55,
+          "clean": 92,
+          "alarm": 23
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 184,
+          "miss": 56,
+          "clean": 92,
+          "alarm": 23
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 184,
+          "miss": 0,
+          "clean": 92,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 184,
+          "miss": 0,
+          "clean": 92,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Sitr",
+      "language": "Arabic",
+      "group": "enterprise",
+      "slices": [
+        "enterprise/sitr/ar"
+      ],
+      "hami": {
+        "positive": 840,
+        "miss": 64,
+        "clean": 216,
+        "alarm": 93
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 840,
+          "miss": 641,
+          "clean": 216,
+          "alarm": 2
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 840,
+          "miss": 641,
+          "clean": 216,
+          "alarm": 35
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 840,
+          "miss": 729,
+          "clean": 216,
+          "alarm": 2
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 840,
+          "miss": 273,
+          "clean": 216,
+          "alarm": 92
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 840,
+          "miss": 229,
+          "clean": 216,
+          "alarm": 66
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 840,
+          "miss": 378,
+          "clean": 216,
+          "alarm": 139
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 840,
+          "miss": 455,
+          "clean": 216,
+          "alarm": 137
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 840,
+          "miss": 64,
+          "clean": 216,
+          "alarm": 93
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 840,
+          "miss": 240,
+          "clean": 216,
+          "alarm": 132
+        }
+      ]
+    },
+    {
+      "label": "Benchmark kit fixtures",
+      "language": "Arabic",
+      "group": "kit",
+      "slices": [
+        "kit/fixture/ar"
+      ],
+      "hami": {
+        "positive": 12,
+        "miss": 0,
+        "clean": 6,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 12,
+          "miss": 11,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 12,
+          "miss": 10,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 12,
+          "miss": 9,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 12,
+          "miss": 6,
+          "clean": 6,
+          "alarm": 3
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 2
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 3
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 12,
+          "miss": 9,
+          "clean": 6,
+          "alarm": 4
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 12,
+          "miss": 0,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 12,
+          "miss": 6,
+          "clean": 6,
+          "alarm": 2
+        }
+      ]
+    },
+    {
+      "label": "Benchmark kit fixtures",
+      "language": "English",
+      "group": "kit",
+      "slices": [
+        "kit/fixture/en"
+      ],
+      "hami": {
+        "positive": 12,
+        "miss": 0,
+        "clean": 6,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 12,
+          "miss": 4,
+          "clean": 6,
+          "alarm": 4
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 2
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 12,
+          "miss": 5,
+          "clean": 6,
+          "alarm": 2
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 3
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 12,
+          "miss": 6,
+          "clean": 6,
+          "alarm": 3
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 12,
+          "miss": 0,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 2
+        }
+      ]
+    },
+    {
+      "label": "Benchmark kit fixtures",
+      "language": "Mixed",
+      "group": "kit",
+      "slices": [
+        "kit/fixture/mixed"
+      ],
+      "hami": {
+        "positive": 12,
+        "miss": 0,
+        "clean": 6,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 12,
+          "miss": 9,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 12,
+          "miss": 5,
+          "clean": 6,
+          "alarm": 2
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 2
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 12,
+          "miss": 8,
+          "clean": 6,
+          "alarm": 3
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 12,
+          "miss": 7,
+          "clean": 6,
+          "alarm": 3
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 12,
+          "miss": 0,
+          "clean": 6,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 12,
+          "miss": 6,
+          "clean": 6,
+          "alarm": 2
+        }
+      ]
+    },
+    {
+      "label": "Bayanat",
+      "language": "Arabic",
+      "group": "legacy",
+      "slices": [
+        "legacy/Bayanat/ar"
+      ],
+      "hami": {
+        "positive": 800,
+        "miss": 20,
+        "clean": 200,
+        "alarm": 7
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 800,
+          "miss": 356,
+          "clean": 200,
+          "alarm": 0
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 800,
+          "miss": 63,
+          "clean": 200,
+          "alarm": 0
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 800,
+          "miss": 696,
+          "clean": 200,
+          "alarm": 25
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 800,
+          "miss": 239,
+          "clean": 200,
+          "alarm": 170
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 800,
+          "miss": 224,
+          "clean": 200,
+          "alarm": 154
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 800,
+          "miss": 141,
+          "clean": 200,
+          "alarm": 167
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 800,
+          "miss": 176,
+          "clean": 200,
+          "alarm": 162
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 800,
+          "miss": 20,
+          "clean": 200,
+          "alarm": 7
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 800,
+          "miss": 53,
+          "clean": 200,
+          "alarm": 23
+        }
+      ]
+    },
+    {
+      "label": "Nemotron",
+      "language": "English",
+      "group": "legacy",
+      "slices": [
+        "legacy/Nemotron/en"
+      ],
+      "hami": {
+        "positive": 1160,
+        "miss": 441,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 1160,
+          "miss": 1151,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 1160,
+          "miss": 1057,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 1160,
+          "miss": 989,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 1160,
+          "miss": 1009,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 1160,
+          "miss": 672,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 1160,
+          "miss": 672,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 1160,
+          "miss": 441,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 1160,
+          "miss": 1017,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "OnKith",
+      "language": "English",
+      "group": "legacy",
+      "slices": [
+        "legacy/OnKith/en"
+      ],
+      "hami": {
+        "positive": 99,
+        "miss": 1,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 99,
+          "miss": 95,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 99,
+          "miss": 22,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 99,
+          "miss": 36,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 99,
+          "miss": 28,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 99,
+          "miss": 37,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 99,
+          "miss": 36,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 99,
+          "miss": 1,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 99,
+          "miss": 2,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Paired prompts",
+      "language": "Arabic",
+      "group": "legacy",
+      "slices": [
+        "legacy/Paired/ar"
+      ],
+      "hami": {
+        "positive": 126,
+        "miss": 0,
+        "clean": 42,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 126,
+          "miss": 84,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 126,
+          "miss": 63,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 126,
+          "miss": 84,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 126,
+          "miss": 25,
+          "clean": 42,
+          "alarm": 22
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 126,
+          "miss": 17,
+          "clean": 42,
+          "alarm": 21
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 126,
+          "miss": 21,
+          "clean": 42,
+          "alarm": 21
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 126,
+          "miss": 22,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 126,
+          "miss": 0,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 126,
+          "miss": 21,
+          "clean": 42,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Paired prompts",
+      "language": "English",
+      "group": "legacy",
+      "slices": [
+        "legacy/Paired/en"
+      ],
+      "hami": {
+        "positive": 126,
+        "miss": 0,
+        "clean": 42,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 126,
+          "miss": 63,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 126,
+          "miss": 43,
+          "clean": 42,
+          "alarm": 21
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 126,
+          "miss": 26,
+          "clean": 42,
+          "alarm": 8
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 126,
+          "miss": 19,
+          "clean": 42,
+          "alarm": 15
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 126,
+          "miss": 20,
+          "clean": 42,
+          "alarm": 21
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 126,
+          "miss": 21,
+          "clean": 42,
+          "alarm": 14
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 126,
+          "miss": 0,
+          "clean": 42,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 126,
+          "miss": 21,
+          "clean": 42,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Sitr",
+      "language": "Arabic",
+      "group": "legacy",
+      "slices": [
+        "legacy/Sitr/ar"
+      ],
+      "hami": {
+        "positive": 1438,
+        "miss": 138,
+        "clean": 368,
+        "alarm": 51
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 1438,
+          "miss": 1124,
+          "clean": 368,
+          "alarm": 5
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 1438,
+          "miss": 1123,
+          "clean": 368,
+          "alarm": 37
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 1438,
+          "miss": 1127,
+          "clean": 368,
+          "alarm": 4
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 1438,
+          "miss": 497,
+          "clean": 368,
+          "alarm": 106
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 1438,
+          "miss": 461,
+          "clean": 368,
+          "alarm": 77
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 1438,
+          "miss": 496,
+          "clean": 368,
+          "alarm": 127
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 1438,
+          "miss": 549,
+          "clean": 368,
+          "alarm": 124
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 1438,
+          "miss": 138,
+          "clean": 368,
+          "alarm": 51
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 1438,
+          "miss": 466,
+          "clean": 368,
+          "alarm": 104
+        }
+      ]
+    },
+    {
+      "label": "Sitr",
+      "language": "English",
+      "group": "legacy",
+      "slices": [
+        "legacy/Sitr/en"
+      ],
+      "hami": {
+        "positive": 7,
+        "miss": 0,
+        "clean": 5,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 7,
+          "miss": 6,
+          "clean": 5,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 7,
+          "miss": 7,
+          "clean": 5,
+          "alarm": 5
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 7,
+          "miss": 6,
+          "clean": 5,
+          "alarm": 3
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 7,
+          "miss": 3,
+          "clean": 5,
+          "alarm": 5
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 7,
+          "miss": 1,
+          "clean": 5,
+          "alarm": 5
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 7,
+          "miss": 4,
+          "clean": 5,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 7,
+          "miss": 0,
+          "clean": 5,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 7,
+          "miss": 2,
+          "clean": 5,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Ai4Privacy",
+      "language": "English",
+      "group": "legacy",
+      "slices": [
+        "legacy/ai4privacy/en"
+      ],
+      "hami": {
+        "positive": 256,
+        "miss": 49,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 256,
+          "miss": 255,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 256,
+          "miss": 182,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 256,
+          "miss": 174,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 256,
+          "miss": 162,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 256,
+          "miss": 168,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 256,
+          "miss": 166,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 256,
+          "miss": 49,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 256,
+          "miss": 246,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Gretel",
+      "language": "English",
+      "group": "legacy",
+      "slices": [
+        "legacy/gretel/en"
+      ],
+      "hami": {
+        "positive": 256,
+        "miss": 0,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 256,
+          "miss": 191,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 256,
+          "miss": 5,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 256,
+          "miss": 51,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 256,
+          "miss": 51,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 256,
+          "miss": 8,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 256,
+          "miss": 8,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 256,
+          "miss": 0,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 256,
+          "miss": 124,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Sitr",
+      "language": "Arabic",
+      "group": "overlay",
+      "slices": [
+        "overlay/Sitr/ar"
+      ],
+      "hami": {
+        "positive": 1465,
+        "miss": 142,
+        "clean": 341,
+        "alarm": 24
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 1465,
+          "miss": 1151,
+          "clean": 341,
+          "alarm": 3
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 1465,
+          "miss": 1132,
+          "clean": 341,
+          "alarm": 13
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 1465,
+          "miss": 1154,
+          "clean": 341,
+          "alarm": 3
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 1465,
+          "miss": 507,
+          "clean": 341,
+          "alarm": 80
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 1465,
+          "miss": 476,
+          "clean": 341,
+          "alarm": 52
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 1465,
+          "miss": 505,
+          "clean": 341,
+          "alarm": 101
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 1465,
+          "miss": 556,
+          "clean": 341,
+          "alarm": 97
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 1465,
+          "miss": 142,
+          "clean": 341,
+          "alarm": 24
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 1465,
+          "miss": 469,
+          "clean": 341,
+          "alarm": 77
+        }
+      ]
+    },
+    {
+      "label": "Ai4Privacy",
+      "language": "English",
+      "group": "test",
+      "slices": [
+        "test/ai4privacy/en"
+      ],
+      "hami": {
+        "positive": 192,
+        "miss": 61,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 192,
+          "miss": 191,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 192,
+          "miss": 120,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 192,
+          "miss": 123,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 192,
+          "miss": 109,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 192,
+          "miss": 106,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 192,
+          "miss": 107,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 192,
+          "miss": 61,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 192,
+          "miss": 182,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Bisher",
+      "language": "Arabic",
+      "group": "test",
+      "slices": [
+        "test/bisher/ar"
+      ],
+      "hami": {
+        "positive": 192,
+        "miss": 8,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 192,
+          "miss": 161,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 192,
+          "miss": 111,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 192,
+          "miss": 178,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 192,
+          "miss": 68,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 192,
+          "miss": 65,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 192,
+          "miss": 97,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 192,
+          "miss": 109,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 192,
+          "miss": 8,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 192,
+          "miss": 140,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Gretel",
+      "language": "English",
+      "group": "test",
+      "slices": [
+        "test/gretel/en"
+      ],
+      "hami": {
+        "positive": 192,
+        "miss": 6,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 192,
+          "miss": 143,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 192,
+          "miss": 4,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 192,
+          "miss": 52,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 192,
+          "miss": 42,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 192,
+          "miss": 10,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 192,
+          "miss": 6,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 192,
+          "miss": 6,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 192,
+          "miss": 103,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Gretel (PIIMB)",
+      "language": "English",
+      "group": "test",
+      "slices": [
+        "test/gretel_piimb/en"
+      ],
+      "hami": {
+        "positive": 192,
+        "miss": 55,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 192,
+          "miss": 187,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 192,
+          "miss": 139,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 192,
+          "miss": 73,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 192,
+          "miss": 60,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 192,
+          "miss": 12,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 192,
+          "miss": 13,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 192,
+          "miss": 55,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 192,
+          "miss": 131,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Nemotron",
+      "language": "English",
+      "group": "test",
+      "slices": [
+        "test/nemotron/en"
+      ],
+      "hami": {
+        "positive": 192,
+        "miss": 75,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 192,
+          "miss": 189,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "gravitee",
+          "name": "Gravitee",
+          "positive": 192,
+          "miss": 170,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 192,
+          "miss": 156,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 192,
+          "miss": 161,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 192,
+          "miss": 94,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 192,
+          "miss": 94,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 192,
+          "miss": 75,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 192,
+          "miss": 161,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "label": "Sitr",
+      "language": "Arabic",
+      "group": "test",
+      "slices": [
+        "test/sitr/ar"
+      ],
+      "hami": {
+        "positive": 192,
+        "miss": 21,
+        "clean": 0,
+        "alarm": 0
+      },
+      "systems": [
+        {
+          "id": "bayanat",
+          "name": "Bayanat",
+          "positive": 192,
+          "miss": 151,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "bayanat-ner",
+          "name": "Bayanat NER",
+          "positive": 192,
+          "miss": 151,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "cloaked",
+          "name": "Cloaked",
+          "positive": 192,
+          "miss": 152,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "opf",
+          "name": "OpenAI Privacy Filter",
+          "positive": 192,
+          "miss": 67,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-filter-small",
+          "name": "PII Filter Small",
+          "positive": 192,
+          "miss": 68,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-base",
+          "name": "PII Redactor Base",
+          "positive": 192,
+          "miss": 60,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "pii-redactor-small",
+          "name": "PII Redactor Small",
+          "positive": 192,
+          "miss": 68,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "rc93",
+          "name": "Hami Model",
+          "positive": 192,
+          "miss": 21,
+          "clean": 0,
+          "alarm": 0
+        },
+        {
+          "id": "sans",
+          "name": "Hami Sans",
+          "positive": 192,
+          "miss": 64,
+          "clean": 0,
+          "alarm": 0
+        }
+      ]
     }
   ]
 }

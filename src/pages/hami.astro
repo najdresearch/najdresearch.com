@@ -1,4 +1,5 @@
 ---
+import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 import { docsUrl, liveDemo } from "@/hami-links";
 import ResearchLayout from "@/layouts/ResearchLayout.astro";
 import ContractDemo from "@/components/launch/ContractDemo.astro";
@@ -48,12 +49,12 @@ import "@/styles/launch.css";
   </LaunchHero>
   <div class="page-shell launch">
     {liveDemo ? <section class="chat-block block" aria-label="Interactive demo">
-      <h2>Try Hami</h2>
+      <PermalinkHeading level={2} id="try-hami">Try Hami</PermalinkHeading>
       <p>Edit the prompt to see what the AI assistant receives.</p>
       <ContractDemo />
     </section> : <div id="email-demo"></div>}
     <section id="chrome" class="block">
-      <h2>How it works</h2>
+      <PermalinkHeading level={2} id="how-it-works" target="chrome">How it works</PermalinkHeading>
       <HamiFlow />
       <div class="links">
         <a href="/hami/privacy/">Privacy</a><a href="/hami/support/">Support</a
@@ -66,7 +67,7 @@ import "@/styles/launch.css";
     <section class="split" id="roadmap" aria-labelledby="roadmap-title">
       <div>
         <small class="section-number">What’s next</small>
-        <h2 id="roadmap-title">Before you hit send</h2>
+        <PermalinkHeading level={2} id="roadmap-title" target="roadmap">Before you hit send</PermalinkHeading>
         <p>
           Hami helps you keep personal information out of AI prompts. We want to give
           you the same control when you write to another person.
@@ -74,12 +75,12 @@ import "@/styles/launch.css";
       </div>
       <div class="plans">
         <small class="section-number">Proposed for the browser</small>
-        <h3>Catch a secret</h3>
+        <PermalinkHeading level={3} id="catch-a-secret">Catch a secret</PermalinkHeading>
         <p>
           Pause before sharing a log with an assistant or colleague so you can
           remove an exposed API key.
         </p>
-        <h3>Rethink a reply</h3>
+        <PermalinkHeading level={3} id="rethink-a-reply">Rethink a reply</PermalinkHeading>
         <p>
           Flag hurtful wording in a draft and let you decide what to change
           before a customer sees it.

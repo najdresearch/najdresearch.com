@@ -1,78 +1,80 @@
 ---
+import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 import report from "@/data/hami-detector-results.json";
-import roundTrip from "../../../launches/hami/round-trip.json";
+import DetectorBreakdown from "./DetectorBreakdown.astro";
 
-const protectedCount = ({ positive, miss }: { positive: number; miss: number }) =>
-  positive - miss;
-const score = (result: { positive: number; miss: number }) =>
-  new Intl.NumberFormat("en", {
-    style: "percent",
-    maximumFractionDigits: 1,
-  }).format(protectedCount(result) / result.positive);
-
-const restored = roundTrip.examples.map(({ values, reply, steps }) =>
-  values.every(([, original, alias]) =>
-    reply.includes(alias) &&
-    steps.restore.output.includes(original) &&
-    !steps.restore.output.includes(alias),
-  ),
+const model = report.source.candidate;
+const peer = "pii-redactor-base";
+const fresh = report.slices.filter(slice => slice.group === "test");
+const percent = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
+const number = new Intl.NumberFormat("en");
+const totalFor = (slices: typeof fresh, detector: string) => slices.reduce(
+  (total, slice) => {
+    const result = slice.systems.find(system => system.id === detector);
+    if (!result) throw Error(`Missing ${detector} result for ${slice.label}`);
+    total.hits += result.positive - result.miss;
+    total.messages += result.positive;
+    return total;
+  },
+  { hits: 0, messages: 0 },
 );
-const enterprise = report.rows.slice(0, 2);
-const cleanAlarms = enterprise.reduce((total, { hami }) => total + hami.alarm, 0);
-const cleanMessages = enterprise.reduce((total, { hami }) => total + hami.clean, 0);
+const scores = [
+  { label: "All six public test slices", slices: fresh },
+  { label: "Arabic", slices: fresh.filter(slice => slice.language === "Arabic") },
+  { label: "English", slices: fresh.filter(slice => slice.language === "English") },
+].map(({ label, slices }) => ({ label, hami: totalFor(slices, model), reference: totalFor(slices, peer) }));
+const cleanSitr = report.slices.find(slice => slice.slices[0] === "enterprise/sitr/ar")?.hami;
+if (!cleanSitr) throw Error("Missing Arabic Sitr controls");
+
+const losses = fresh.flatMap(slice => {
+  const hami = slice.systems.find(system => system.id === model);
+  const best = [...slice.systems].sort((a, b) => a.miss - b.miss)[0];
+  if (!hami || !best || hami.miss <= best.miss) return [];
+  return [{ slice: slice.label, hami: hami.positive - hami.miss, peer: best.name, protected: best.positive - best.miss, total: hami.positive }];
+});
 ---
 
 <section class="block" id="results" aria-labelledby="gate-results">
   <small class="section-number">Detector evaluation</small>
-  <h2 id="gate-results">How often does Hami cover every private detail?</h2>
+  <PermalinkHeading level={2} id="gate-results" target="results">How often does Hami cover every private detail?</PermalinkHeading>
   <p id="detector-metric">
-    A message counts as fully protected when Hami covers every labeled private
-    detail. The table counts messages that contained labeled PII.
+    These results use the Hami Model detector bundled with the SDK. A message
+    counts as fully protected when the detector covers every labeled private
+    detail. Only messages containing labeled PII count toward these scores.
   </p>
-
-  <table aria-label="Messages fully protected" aria-describedby="detector-metric">
-    <thead>
-      <tr>
-        <th scope="col">Test set</th>
-        <th scope="col">Hami Model</th>
-        <th scope="col">Comparison detector</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        report.rows.map(({ label, hami, comparison }) => (
-          <tr>
-            <th scope="row">{label}</th>
-            <td class="hami">
-              <strong>{score(hami)}</strong>
-              <span>{protectedCount(hami)} / {hami.positive} messages</span>
-            </td>
-            <td>
-              <strong>{score(comparison)}</strong>
-              <span>{protectedCount(comparison)} / {comparison.positive} messages</span>
-              <span>{comparison.name}</span>
-            </td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
-
+  <div class="score-grid" aria-label="Fresh public test results">
+    {scores.map(({ label, hami, reference }) => (
+      <div class="score">
+        <PermalinkHeading level={3} id={`benchmark-${label.toLowerCase().replaceAll(" ", "-")}`}>{label}</PermalinkHeading>
+        <strong>{percent.format(hami.hits / hami.messages)}</strong>
+        <span>Hami Model · {number.format(hami.hits)} / {number.format(hami.messages)}</span>
+        <span class="reference">PII Redactor Base · {percent.format(reference.hits / reference.messages)}</span>
+      </div>
+    ))}
+  </div>
   <p class="note">
-    The enterprise sets use paired examples. Hami flagged {cleanAlarms} of
-    {cleanMessages} separately labeled clean enterprise messages. The fresh
-    test spans six public data slices. The benchmark measures detection
-    coverage before alias replacement.
+    PII Redactor Base had the highest overall coverage among the comparison
+    detectors evaluated on all six slices.
   </p>
+
+  <section class="result-block" aria-labelledby="benchmark-limits">
+    <PermalinkHeading level={3} id="benchmark-limits">Where the detector still falls short</PermalinkHeading>
+    <ul class="limits">
+      {losses.map(loss => (
+        <li><strong>{loss.slice}.</strong> Hami covered {loss.hami}/{loss.total} messages. {loss.peer} covered {loss.protected}/{loss.total}.</li>
+      ))}
+      <li><strong>False alarms.</strong> Hami flagged {cleanSitr.alarm} of {cleanSitr.clean} Arabic Sitr enterprise messages labeled clean. The six fresh slices contain only messages with labeled PII.</li>
+    </ul>
+    <p>
+      Detection scores measure coverage before replacement. Reply quality and
+      successful restoration are measured separately in the
+      <a href="/hami/gate-enterprise-v1.json" download>earlier Gate study</a>.
+    </p>
+  </section>
+
+  <DetectorBreakdown />
   <div class="study">
-    {restored.every(Boolean) && (
-      <p>
-        In the <a href="#chrome">contract email walkthrough</a>, Hami restored
-        the original name and email address in both saved replies.
-      </p>
-    )}
     <a href="/hami/detector-results.json" download>Download benchmark counts ↓</a>
-    <a href="/hami/gate-enterprise-v1.json" download>Earlier Gate study ↓</a>
   </div>
 </section>
 
@@ -80,57 +82,58 @@ const cleanMessages = enterprise.reduce((total, { hami }) => total + hami.clean,
   #results h2 {
     margin: 1.1rem 0 1rem;
   }
-  #results > p {
-    max-width: 68ch;
+  #results p {
+    max-width: 72ch;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-block: 2rem 1rem;
-    text-align: left;
+  .score-grid {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.25rem 0.75rem;
+    grid-template-columns: 1.35fr 1fr 1fr;
   }
-  th, td {
-    padding: 1rem clamp(0.5rem, 2vw, 1.5rem);
-    border-bottom: 1px solid var(--rule);
-    vertical-align: top;
+  .score {
+    padding: clamp(0.8rem, 2vw, 1.5rem);
+    border: 1px solid var(--rule);
   }
-  thead th {
+  .score h3 {
+    font: 600 0.85rem/1.4 var(--font-mono);
+    margin: 0 0 0.6rem;
+  }
+  .score strong {
+    display: block;
+    font: 450 clamp(2.5rem, 5vw, 4.25rem)/1 var(--font-serif);
+    letter-spacing: -0.04em;
+    margin-bottom: 0.55rem;
+  }
+  .score span {
+    display: block;
+    font-size: 0.9rem;
+  }
+  .reference {
+    margin-top: 0.3rem;
+  }
+  .result-block {
     border-top: 1px solid var(--rule);
-    font: 500 0.85rem/1.35 var(--font-mono);
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
   }
-  tbody th {
-    font-weight: 500;
-  }
-  td strong {
-    display: block;
-    font: 450 clamp(1.55rem, 4vw, 3rem)/1 var(--font-serif);
-    letter-spacing: -0.045em;
-  }
-  td span {
-    display: block;
-    margin-top: 0.35rem;
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-  .hami {
-    color: var(--green);
-  }
-  .note, .study {
+  .note, .study, .limits {
     font-size: 0.93rem;
     line-height: 1.5;
   }
-  .study {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.4rem;
-    row-gap: 0.5rem;
-    align-items: baseline;
-    border-top: 1px solid var(--rule);
-    margin-top: 1.5rem;
-    padding-top: 1rem;
+  .limits {
+    padding-inline-start: 1.25rem;
+    max-width: 74ch;
   }
-  .study p {
-    margin: 0;
-    flex-basis: 100%;
+  .limits li + li {
+    margin-top: 0.4rem;
+  }
+  .study {
+    margin-top: 1.25rem;
+  }
+  @media (max-width: 720px) {
+    .score-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
