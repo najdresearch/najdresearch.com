@@ -1,0 +1,28 @@
+<section id="install" class="block" aria-labelledby="install-heading">
+  <h2 id="install-heading">Install Hami</h2>
+  <p>Use Hami Sans for local detection and reversible substitutions in Python, Node.js, or an OpenAI-compatible proxy.</p>
+  <dl>
+    <dt>Python</dt>
+    <dd>
+      <pre><code>python -m pip install najd-hami==1.0.post1231</code></pre>
+      <p>Install <code>najd-hami</code> and import <code>hami</code>. <a href="https://pypi.org/project/najd-hami/">PyPI</a></p>
+    </dd>
+    <dt>Node.js</dt>
+    <dd>
+      <pre><code>npm install @najdresearch/hami@v1.0-1231</code></pre>
+      <p>Use <code>Hami.load()</code> for Hami Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
+    </dd>
+    <dt>Hami Gate</dt>
+    <dd>
+      <pre><code>docker pull ghcr.io/najdresearch/hami-gate:v1.0-1231</code></pre>
+      <p>Linux AMD64 and ARM64. <a href="https://github.com/orgs/najdresearch/packages/container/package/hami-gate">GitHub Container Registry</a></p>
+    </dd>
+  </dl>
+</section>
+
+<style>
+  dl { margin-block: 2rem 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 1.6rem; }
+  pre { margin: .45rem 0; padding: .65rem .9rem; overflow-x: auto; border: 1px solid currentColor; }
+</style>

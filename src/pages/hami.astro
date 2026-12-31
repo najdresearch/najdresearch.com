@@ -1,22 +1,21 @@
 ---
-import { docsUrl, local, storeUrl, liveDemo } from "@/hami-links";
+import { docsUrl, liveDemo } from "@/hami-links";
 import ResearchLayout from "@/layouts/ResearchLayout.astro";
 import ContractDemo from "@/components/launch/ContractDemo.astro";
+import HamiInstall from "@/components/launch/HamiInstall.astro";
 import WovenHero from "@/components/WovenHero.astro";
 import LaunchHero from "@/components/launch/LaunchHero.astro";
 import HamiFlow from "@/components/launch/HamiFlow.astro";
 import HamiComponents from "@/components/launch/HamiComponents.astro";
 import GateResults from "@/components/launch/GateResults.astro";
 import "@/styles/launch.css";
-const storeLabel = local
-  ? "Preview for Chrome →"
-  : "View in Chrome Web Store ↗";
 ---
 
 <ResearchLayout
   navigation={[
     ["/hami/", "Overview", "01"],
-    [docsUrl, "Developers", "02"],
+    ["#install", "Install", "02"],
+    [docsUrl, "Developers", ""],
     ["#chrome", "How it works", ""],
     ["#results", "Benchmarks", ""],
     ["#roadmap", "What’s next", ""],
@@ -39,28 +38,8 @@ const storeLabel = local
       style="display:block;height:1.2em;width:auto;max-width:100%;object-fit:contain;object-position:left"
     />
     <Fragment slot="actions">
-      {
-        storeUrl ? (
-          <a class="nr-action" href={storeUrl}>
-            {storeLabel}
-          </a>
-        ) : (
-          <a class="nr-action" href="#email-demo">
-            {liveDemo ? "Try the demo ↓" : "Explore the example ↓"}
-          </a>
-        )
-      }
-      {
-        storeUrl ? (
-          <a class="text-action" href="#email-demo">
-            {liveDemo ? "Try the demo ↓" : "Explore the example ↓"}
-          </a>
-        ) : (
-          <a class="text-action" href={liveDemo ? "#chrome" : docsUrl}>
-            {liveDemo ? "How it works" : "Developer guide ↗"}
-          </a>
-        )
-      }
+      <a class="nr-action" href="#install">Install Hami ↓</a>
+      <a class="text-action" href={docsUrl}>Developer guide ↗</a>
     </Fragment>
     <Fragment slot="limit"
       >Use fictional data. Detection can miss details.</Fragment
@@ -74,15 +53,6 @@ const storeLabel = local
       <ContractDemo />
     </section> : <div id="email-demo"></div>}
     <section id="chrome" class="block">
-      <small class="section-number"
-        >Chrome 116+ · {
-          local
-            ? "Local preview"
-            : storeUrl
-              ? "Available in the Chrome Web Store"
-              : "Chrome extension coming soon"
-        }</small
-      >
       <h2>How it works</h2>
       <HamiFlow />
       <div class="links">
@@ -90,6 +60,7 @@ const storeLabel = local
         ><a href={docsUrl}>Developer guide ↗</a>
       </div>
     </section>
+    <HamiInstall />
     <HamiComponents />
     <GateResults />
     <section class="split" id="roadmap" aria-labelledby="roadmap-title">
@@ -97,9 +68,8 @@ const storeLabel = local
         <small class="section-number">What’s next</small>
         <h2 id="roadmap-title">Before you hit send</h2>
         <p>
-          Today, Hami for Chrome helps you keep personal information out of AI
-          prompts. We want to give you the same control when you write to
-          another person.
+          Hami helps you keep personal information out of AI prompts. We want to give
+          you the same control when you write to another person.
         </p>
       </div>
       <div class="plans">
