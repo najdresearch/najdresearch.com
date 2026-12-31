@@ -3,7 +3,7 @@ import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 ---
 <section id="install" class="block" aria-labelledby="install-heading">
   <PermalinkHeading level={2} id="install-heading" target="install">Install Hami</PermalinkHeading>
-  <p>Use Hami Sans for local detection and reversible substitutions in Python, Node.js, or an OpenAI-compatible proxy.</p>
+  <p>Choose Node.js for Hami Model. The Python and Gate releases below use Hami Sans.</p>
   <dl>
     <dt>Python</dt>
     <dd>
@@ -12,8 +12,8 @@ import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
     </dd>
     <dt>Node.js</dt>
     <dd>
-      <pre><code>npm install @najdresearch/hami<span>@v1.0-1231</span></code></pre>
-      <p>Use <code>Hami.load()</code> for Hami Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
+      <pre><code>npm install @najdresearch/hami<span>@2026.12.31</span></code></pre>
+      <p>Use <code>Hami.load(&#123; model: "hami" &#125;)</code> for Hami Model or <code>Hami.load()</code> for Hami Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
     </dd>
     <dt>Hami Gate</dt>
     <dd>

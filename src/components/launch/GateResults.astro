@@ -38,8 +38,8 @@ const losses = fresh.flatMap(slice => {
   <small class="section-number">Detector evaluation</small>
   <PermalinkHeading level={2} id="gate-results" target="results">How often does Hami cover every private detail?</PermalinkHeading>
   <p id="detector-metric">
-    These results use the Hami Model detector bundled with the SDK. A message
-    counts as fully protected when the detector covers every labeled private
+    These archived results measure the native Hami Model detector. The public npm build and a <a href="https://github.com/najdresearch/evals/tree/a81dd57/examples/hami-pii/preview-1">later regression preview</a> are different artifacts. A message
+    counts as fully covered when the detector covers every labeled private
     detail. Only messages containing labeled PII count toward these scores.
   </p>
   <div class="score-grid" aria-label="Fresh public test results">

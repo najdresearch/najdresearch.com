@@ -28,7 +28,7 @@ import "@/styles/launch.css";
   <LaunchHero
     label="PII protection for AI chat"
     title="Hami"
-    description="Hami replaces names and contact details before you send a prompt, then restores them in the reply."
+    description="Keep personal details out of AI chat. Hami replaces names and contact details on your device and restores matching aliases in the reply."
     figure="IDENTITY SWAP"
     caption="ON DEVICE"
   >
@@ -48,6 +48,12 @@ import "@/styles/launch.css";
     <WovenHero />
   </LaunchHero>
   <div class="page-shell launch">
+    <a class="evidence" href="#results">
+      <span><strong>3.67 MB</strong> Native detector</span>
+      <span><strong>92.4%</strong> Arabic · 355/384</span>
+      <span><strong>74.3%</strong> English · 571/768</span>
+      <small>Hami Model · Full message coverage on six test slices ↓</small>
+    </a>
     {liveDemo ? <section class="chat-block block" aria-label="Interactive demo">
       <PermalinkHeading level={2} id="try-hami">Try Hami</PermalinkHeading>
       <p>Edit the prompt to see what the AI assistant receives.</p>
@@ -64,6 +70,17 @@ import "@/styles/launch.css";
     <HamiInstall />
     <HamiComponents />
     <GateResults />
+    <section class="block">
+      <PermalinkHeading level={2} id="open-research">Reproduce the results</PermalinkHeading>
+      <p>Run both SDK detectors on 54 fictional development messages. The six test slices above are a separate study.</p>
+      <div class="links">
+        <a href="/blog/hami-message-coverage/">Research note →</a>
+        <a href="https://github.com/najdresearch/hami">Source ↗</a>
+        <a href="https://huggingface.co/najdresearch/hami">Model card ↗</a>
+        <a href="https://huggingface.co/datasets/najdresearch/pii">Dataset ↗</a>
+        <a href="https://github.com/najdresearch/evals/tree/main/examples/hami-pii">Run the benchmark ↗</a>
+      </div>
+    </section>
     <section class="split" id="roadmap" aria-labelledby="roadmap-title">
       <div>
         <small class="section-number">What’s next</small>
@@ -117,4 +134,10 @@ import "@/styles/launch.css";
   .chat-block :global(#email-demo) {
     scroll-margin-top: 6rem;
   }
+</style>
+
+<style>
+.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-bottom:1px solid var(--line);padding:2rem 0;color:var(--green);font-size:clamp(.82rem,1.5vw,1rem)}
+.evidence strong{display:block;font:500 clamp(1.55rem,4vw,3.8rem)/1.24 var(--font-serif);letter-spacing:-.04em}
+.evidence small{grid-column:1/-1}.evidence:hover small{text-decoration:underline}
 </style>
