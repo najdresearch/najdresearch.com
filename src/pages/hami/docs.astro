@@ -1,0 +1,24 @@
+---
+const target = process.env.HAMI_LOCAL
+  ? "http://127.0.0.1:4467/hami/"
+  : "https://docs.najdresearch.com/hami/";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="robots" content="noindex" />
+    <title>Hami documentation</title>
+    <script is:inline define:vars={{ target }}>
+      const routes = {
+        "#methods": "reference/",
+        "#gate": "gate/",
+        "#results": "evaluation/",
+        "#contribute": "evaluation/#contribute-cases",
+      };
+      location.replace(target + (routes[location.hash] || ""));
+    </script>
+    <noscript
+      ><meta http-equiv="refresh" content={"0;url=" + target} /></noscript
+    >
+  </head><body><a href={target}>Open Hami documentation →</a></body>
+</html>

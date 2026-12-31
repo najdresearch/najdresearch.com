@@ -1,0 +1,51 @@
+---
+import M3Comparison from "@/components/M3Comparison.astro";
+import StudyRecord from "@/components/StudyRecord.astro";
+import Editorial from "@/layouts/Editorial.astro";
+import { arenaRoot, blog, docsRoot, research } from "@/editorial";
+export function getStaticPaths() {
+  return Object.entries({ blog, research }).flatMap(([section, entries]) =>
+    entries
+      .filter(entry => !entry.custom)
+      .map(entry => ({ params: { section, slug: entry.id }, props: { entry } }))
+  );
+}
+const { entry } = Astro.props;
+const { Content } = entry;
+const isBlog = Astro.params.section === "blog";
+---
+
+<Editorial
+  article={isBlog ? entry : undefined}
+  title={entry.title}
+  subtitle={entry.summary}
+  section={(isBlog ? "Blog" : "Research agenda") + " / " + entry.category}
+  back={isBlog ? "/blog/" : "/research/"}
+>
+  {isBlog && entry.id === "humain-m3-vs-minimax-m3" && <M3Comparison />}
+  <article class="prose">
+    <Content />
+    {
+      isBlog && entry.id === "humain-m3-vs-minimax-m3" && (
+        <ul>
+          <li>
+            <a href={arenaRoot + "#m3-title"}>
+              Compare configurations in Najd Arena
+            </a>
+          </li>
+          <li>
+            <a href={arenaRoot + "historical/m3"}>
+              Inspect all 28 archived results
+            </a>
+          </li>
+          <li>
+            <a href={docsRoot + "evals/metrics/#historical-acceptance-rate"}>
+              Read the acceptance rate definition
+            </a>
+          </li>
+        </ul>
+      )
+    }
+  </article>
+  {isBlog && <StudyRecord entry={entry} />}
+</Editorial>

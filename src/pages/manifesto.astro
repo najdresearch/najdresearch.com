@@ -1,0 +1,47 @@
+---
+import Editorial from "@/layouts/Editorial.astro";
+import { Content } from "@/data/manifesto.md";
+---
+
+<Editorial
+  title="The Najd Research Manifesto"
+  section="Riyadh · Saudi Arabia"
+  subtitle="We want discoveries made in Saudi Arabia to shape what AI researchers everywhere do next."
+>
+  <article class="prose"><Content /></article>
+  <nav aria-label="Continue exploring">
+    <a href="/research/">Our research →</a><a href="/join/">Join the work →</a>
+  </nav>
+</Editorial>
+<style>
+  article {
+    counter-reset: principle;
+  }
+  article :global(h2) {
+    counter-increment: principle;
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+    text-wrap: balance;
+  }
+  article :global(h2::before) {
+    content: counter(principle, decimal-leading-zero);
+    display: block;
+    font: 500 0.82rem var(--font-mono);
+    color: var(--green);
+    margin-bottom: 1rem;
+  }
+  article :global(p:last-child strong) {
+    display: block;
+    margin: 2.5rem 0;
+    font: italic 460 clamp(1.8rem, 3.1vw, 2.7rem)/1.1 var(--font-serif);
+    letter-spacing: -0.025em;
+    color: var(--green);
+  }
+  nav {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font: 500 0.85rem var(--font-mono);
+    color: var(--green);
+  }
+</style>

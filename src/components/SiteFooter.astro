@@ -1,0 +1,129 @@
+---
+import NajdLogo from "./NajdLogo.astro";
+import { SITE } from "@/config";
+import { docsRoot, projects, blog, research } from "@/editorial";
+const groups = [
+  [
+    "Research",
+    [
+      ["Library", "/research/"],
+      ...(research.length ? [["Open problems", "/research/#problems"]] : []),
+      ["Datasets", "/research/#datasets"],
+      ["Benchmarks", "/research/#benchmarks"],
+    ],
+  ],
+  ["Projects", projects.map(p => [p.title, p.href])],
+  [
+    "Lab",
+    [
+      ["Manifesto", "/manifesto/"],
+      ...(blog.length ? [["Blog", "/blog/"]] : []),
+      ["Join us", "/join/"],
+      ["Media", "/media/"],
+    ],
+  ],
+  [
+    "Resources",
+    [
+      ["Documentation", docsRoot],
+      ["Research updates", "/updates/"],
+      ["RSS feed", "/rss.xml"],
+      ["Hami support", "/hami/support/"],
+    ],
+  ],
+  [
+    "Connect",
+    [
+      ["GitHub", SITE.github],
+      ["Hugging Face", SITE.huggingFace],
+      ["X", SITE.x],
+      ["Email us", "mailto:" + SITE.email],
+    ],
+  ],
+] as [string, string[][]][];
+---
+
+<footer data-nr-theme="ink">
+  <div class="page-shell">
+    <div class="directory">
+      <div class="signature"><NajdLogo /></div>
+      {
+        groups.map(([name, links]) => (
+          <div>
+            <h2>{name}</h2>
+            {links.map(([label, url]) => (
+              <a href={url}>{label}</a>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="base">
+      <span>© {new Date().getFullYear()} Najd Research</span><a href="/privacy/"
+        >Privacy</a
+      ><a href="/security/">Security</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .directory {
+    display: grid;
+    grid-template-columns: 1.65fr repeat(5, 1fr);
+    gap: 2rem 1rem;
+    padding: 4.5rem 0;
+  }
+  .directory h2 {
+    font: 500 0.76rem var(--font-mono);
+    color: var(--green-bright);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .directory a,
+  .base a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    line-height: 2.25;
+  }
+  footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .directory {
+    font-size: 0.92rem;
+  }
+  .base {
+    display: flex;
+    gap: 1.3rem;
+    align-items: center;
+    padding: 1.35rem 0;
+    border-top: 1px solid #ffffff30;
+    color: #c1cdc5;
+    font-size: 0.84rem;
+  }
+  .base span {
+    margin-right: auto;
+  }
+  @media (max-width: 1080px) {
+    .signature {
+      grid-column: 1/-1;
+    }
+    .directory {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .directory {
+      grid-template-columns: 1fr 1fr;
+      padding: 3rem 0;
+    }
+    .directory a {
+      line-height: 2.5;
+    }
+    .base {
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+  }
+</style>

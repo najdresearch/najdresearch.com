@@ -52,3 +52,13 @@ dev-debug.log
 
 
 .pnpm-store/
+# Local media and channel previews
+/launch-output/
+
+# Local browser engine generated from the Hami checkout
+/public/hami/live.mjs
+/public/hami/notices.txt
+
+# Generated Markdown staging and local release rehearsal
+/docs/.guides/
+/.rehearsal/

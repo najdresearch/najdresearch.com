@@ -1,0 +1,174 @@
+---
+import trip from "../../launches/hami/round-trip.json";
+interface Props {
+  project: "hami" | "arena";
+}
+const hami = Astro.props.project === "hami";
+const [, name, alias] = trip.examples[0].values[0];
+const stages = [
+  ["YOUR PROMPT", name],
+  ["AI SEES", alias],
+  ["RESTORED", name],
+];
+const lanes = [
+  [32, 85, 378, 37, "#77836a"],
+  [230, 177, 362, 229, "#77836a"],
+  [177, 225, 435, 179, "#006348"],
+  [125, 37, 404, 86, "#102f26"],
+  [78, 130, 546, 132, "#b44e25"],
+] as const;
+const strands = (n: number, curve: (t: number) => string) =>
+  Array.from({ length: n }, (_, i) => curve((2 * i) / (n - 1) - 1));
+const swap = [
+  (t: number) => `M0 ${132 + 98 * t} C135 ${132 + 98 * t} 113 132 200 132`,
+  (t: number) =>
+    `M200 132 C246 132 235 ${132 + 100 * t} 300 ${132 + 100 * t} S354 132 400 132`,
+  (t: number) => `M400 132 C487 132 465 ${132 + 98 * t} 600 ${132 + 98 * t}`,
+];
+---
+
+<figure
+  class:list={["project-art", { hami }]}
+  role="img"
+  aria-label={hami
+    ? `Hami replaces ${name} with ${alias} for the assistant and restores ${name} locally.`
+    : "Five model paths compete. One crosses the finish line. Illustrative race."}
+>
+  <svg viewBox="0 0 600 264" aria-hidden="true">
+    {
+      hami ? (
+        <>
+          {swap.map((curve, i) => (
+            <g
+              stroke={i === 1 ? "#ffc681" : "#8eddb6"}
+              fill="none"
+              stroke-width="1.5"
+            >
+              {strands(43, curve).map(d => (
+                <path d={d} />
+              ))}
+              <path class="glint" d={curve(0)} pathLength="1" />
+            </g>
+          ))}
+          {[200, 400].map(x => (
+            <g transform={`translate(${x} 132)`}>
+              <circle r="23" fill="#101d19" stroke="#9ebdaf" />
+              <image
+                href="/brand/hami-icon-white.svg"
+                x="-13"
+                y="-12"
+                width="26"
+                height="24"
+              />
+            </g>
+          ))}
+          {stages.map(([stage, text], i) => (
+            <g transform={`translate(${90 + i * 210} 132)`}>
+              <rect
+                x={i === 1 ? -65 : -80}
+                y="-31"
+                width={i === 1 ? 130 : 160}
+                height="62"
+                fill="#101d19"
+              />
+              <text y="-8" fill={i === 1 ? "#ffc681" : "#abe2c4"}>
+                {stage}
+              </text>
+              <text y="19" fill="#fffaed">
+                {text}
+              </text>
+            </g>
+          ))}
+        </>
+      ) : (
+        <>
+          <path d="M480 0V264" stroke="#006348" stroke-width="1.5" />
+          {Array.from({ length: 23 }, (_, i) => (
+            <path d={`M480 ${i * 12}h${i % 4 ? -5 : -11}`} stroke="#006348" />
+          ))}
+          {lanes.map(([a, b, x, y, color]) => {
+            const curve = (t: number) =>
+              `M-1 ${a + t * 19} C125 ${a + t * 19} 108 ${b + t * 18} 212 ${b + t * 18} S${x - 109} ${y} ${x} ${y}`;
+            return (
+              <g fill="none" stroke={color}>
+                {strands(14, curve).map(d => (
+                  <path d={d} stroke-width="1.4" />
+                ))}
+                <path class="glint" d={curve(0)} pathLength="1" />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={x > 480 ? 11 : 7}
+                  fill={color}
+                  stroke="#f3eedf"
+                  stroke-width="3"
+                />
+                {x > 480 && <circle cx={x} cy={y} r="16" stroke-width="1.4" />}
+              </g>
+            );
+          })}
+          <circle
+            cx="212"
+            cy="130"
+            r="23"
+            fill="#102f26"
+            stroke="#f3eedf"
+            stroke-width="3"
+          />
+          <image
+            href="/brand/najd-arena-icon-white.svg"
+            x="199"
+            y="117"
+            width="26"
+            height="26"
+          />
+        </>
+      )
+    }
+  </svg>
+</figure>
+<style>
+  figure {
+    width: 100%;
+    margin: 0 0 1.65rem;
+    background: #f3eedf;
+  }
+  .hami {
+    background: #101d19;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  text {
+    text-anchor: middle;
+    font: 500 15px var(--font-mono);
+    letter-spacing: 0.055em;
+  }
+  text:last-child {
+    font: 480 23px var(--font-serif);
+    letter-spacing: -0.035em;
+  }
+  .glint {
+    stroke: #fff8de;
+    stroke-width: 3;
+    stroke-dasharray: 0.18 1;
+    stroke-dashoffset: 0.19;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    figure:is(:hover, :active) .glint {
+      animation: sweep 1.1s ease-in-out;
+    }
+    .hami g:nth-child(2) .glint {
+      animation-delay: 0.25s;
+    }
+    .hami g:nth-child(3) .glint {
+      animation-delay: 0.5s;
+    }
+    @keyframes sweep {
+      to {
+        stroke-dashoffset: -1;
+      }
+    }
+  }
+</style>

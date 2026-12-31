@@ -1,0 +1,194 @@
+---
+import { examples } from "@/data/ali-study.json";
+const labels = [
+  [
+    "Ali",
+    "We received a comment from Ali Al-Madani about the fees.",
+    "Both versions mask the full name.",
+  ],
+  [
+    "For me",
+    "It’s hard for me to identify the request number.",
+    "The newer font masks an ordinary phrase. Without vowel marks, both fonts make that mistake.",
+  ],
+  [
+    "Khalid",
+    "Khalid Alotaibi submitted additional documents.",
+    "Only the newer font masks the marked name. Without the vowel marks, both versions find it.",
+  ],
+  [
+    "Prefix",
+    "We kept a copy for Ali Al-Zahrani.",
+    "The earlier font misses Ali. The newer font masks both parts of the name and leaves the attached prefix visible.",
+  ],
+];
+---
+
+<figure class="cases">
+  <label
+    >Inspect a message
+    <select id="sample-case"
+      >{
+        [2, 0, 1, 3].map(i => (
+          <option value={i}>
+            Case {examples[i].number} · {labels[i][0]}
+          </option>
+        ))
+      }</select
+    ></label
+  >
+  <div aria-live="polite">
+    {
+      examples.map((item, i) => (
+        <div data-row={i} hidden={i !== 2}>
+          {item.plain && (
+            <label class="plain">
+              <input type="checkbox" /> Remove vowel marks
+            </label>
+          )}
+          {[item.original, item.plain].map(
+            (variant, j) =>
+              variant && (
+                <div class={j ? "variant" : "scored"}>
+                  <small>
+                    {j ? "Unscored variation" : "Original test message"}
+                  </small>
+                  <div class="arabic" dir="rtl" lang="ar">
+                    {variant.text}
+                  </div>
+                  <div class="meaning">{labels[i][1]}</div>
+                  {variant.masks.map((mask, k) => {
+                    const segments = [...mask.matchAll(/1+|0+/g)].map(m => ({
+                      hide: m[0][0] === "1",
+                      text: variant.text.slice(m.index, m.index! + m[0].length),
+                    }));
+                    return (
+                      <div class="output">
+                        <small>{k === 0 ? "Earlier font" : "Revised font"}</small>
+                        <div class="arabic" lang="ar" dir="rtl">
+                          {segments.map(s =>
+                            s.hide ? (
+                              <span class="covered">{s.text}</span>
+                            ) : (
+                              s.text
+                            )
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )
+          )}
+          <div class="explanation">{labels[i][2]}</div>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    <strong>Figure 1.</strong> Bars show the character ranges each font covered in
+    HarfBuzz. Toggle the vowel marks to see the results we computed for each form.
+    Only the original messages count toward the scores.
+  </figcaption>
+</figure>
+<script>
+  const select = document.querySelector<HTMLSelectElement>("#sample-case")!;
+  const change = () =>
+    document.querySelectorAll<HTMLElement>("[data-row]").forEach(row => {
+      row.hidden = row.dataset.row !== select.value;
+    });
+  select.onchange = change;
+  change();
+</script>
+<style>
+  .cases {
+    border-block: 1px solid var(--rule);
+    padding: 1.25rem 0;
+    min-width: 0;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: var(--green);
+    font: 500 0.84rem var(--font-mono);
+  }
+  select {
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 0.5rem 0.85rem;
+    min-height: 44px;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .plain {
+    justify-content: flex-start;
+    min-height: 44px;
+    font: 400 0.95rem var(--nr-font-body);
+    cursor: pointer;
+  }
+  input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--green);
+  }
+  .variant,
+  .plain:has(:checked) ~ .scored {
+    display: none;
+  }
+  .plain:has(:checked) ~ .variant {
+    display: block;
+  }
+  small {
+    font: 500 0.77rem var(--font-mono);
+    color: var(--green);
+    display: block;
+  }
+  .scored,
+  .variant {
+    margin-top: 1rem;
+  }
+  .arabic {
+    font:
+      400 clamp(1.35rem, 2.5vw, 1.9rem)/1.9 Arial,
+      sans-serif;
+    overflow-wrap: normal;
+  }
+  .meaning {
+    text-align: right;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    margin-bottom: 1rem;
+  }
+  .output {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.6rem 0;
+  }
+  .covered {
+    color: transparent;
+    background: linear-gradient(
+      transparent 18%,
+      var(--green) 18% 88%,
+      transparent 88%
+    );
+  }
+  .explanation {
+    background: var(--nr-color-mist);
+    padding: 1rem;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 600px) {
+    .output {
+      display: block;
+    }
+    .arabic {
+      margin-top: 0.25rem;
+    }
+  }
+</style>

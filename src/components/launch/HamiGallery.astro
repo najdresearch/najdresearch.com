@@ -1,0 +1,193 @@
+---
+import {docsUrl} from "@/hami-links";
+import { Code } from "astro:components";
+import ChatExample from "@/components/launch/ChatExample.astro";
+import SectorApp from "@/components/launch/SectorApp.astro";
+import "@/styles/hami-apps.css";
+
+import examples from "../../../launches/hami/examples.json";
+const scenarios = [
+  [
+    "Healthcare",
+    "Share a clinic handoff",
+    "Keep the appointment context. Label the patient, city and phone number before a scheduler shares the note.",
+    "موعد المريض مازن العتيبي في الرياض\nرقم الجوال: ٠٥٥١٢٣٤٥٦٧",
+    "mask",
+    "موعد المريض [PERSON] في [LOCATION]\nرقم الجوال: [PHONE]",
+  ],
+  [
+    "Telecom",
+    "Clean a network log",
+    "Two identifiers appear three times. Hami gives both IP occurrences the same test address and swaps the email. Engineers can still trace the retry from 504 to 200.",
+    "09:14 GET /session 504\nclient=203.0.113.42 user=salma@example.org\n09:15 retry 203.0.113.42 → 200",
+    "spoof",
+    "09:14 GET /session 504\nclient=192.0.2.17 user=user@example.org\n09:15 retry 192.0.2.17 → 200",
+  ],
+  [
+    "Government",
+    "Route a service request",
+    "A municipal team can see which fields the resident supplied without receiving the ID or callback number.",
+    "National ID: 1000000008\nPhone: 0551234567",
+    "mask",
+    "National ID: [NATIONALID]\nPhone: [PHONE]",
+  ],
+  [
+    "Education",
+    "Review a student inquiry",
+    "A university can share a sample support message for training while keeping the Arabic sentence intact.",
+    examples.python.input,
+    "mask",
+    examples.python.masked,
+  ],
+  [
+    "Tourism",
+    "Present a hotel check-in",
+    "Hami Sans changes how the guest details look. Copying them reveals the originals. Switch to Mask to see the copy you could place in a training document.",
+    "Hotel check-in · Jeddah\nGuest: Mazen Alotaibi\nEmail: guest@example.org",
+    "mask",
+    "Hotel check-in · [LOCATION]\nGuest: [PERSON]\nEmail: [EMAIL]",
+  ],
+  [
+    "Retail",
+    "Summarize a return",
+    "Give an AI assistant a temporary email alias. A simulated reply adds “Verified” and the local request restores the original address for the agent.",
+    examples.node.input,
+    "prepare",
+    examples.node.alias,
+  ],
+  [
+    "Logistics",
+    "Hand over a delivery reminder",
+    "Remove the callback number from a dispatch note. The next shift can retrieve contact details from its authorized system.",
+    "Call +966 55 123 4567 tomorrow.",
+    "remove",
+    "Call tomorrow.",
+  ],
+  [
+    "Energy",
+    "Escalate a field issue",
+    "Strip a crew location and mailbox from a contractor report. Keep the field labels so the recipient knows what was withheld.",
+    "Field crew · Riyadh\nEmail: crew@example.org",
+    "redact",
+    "Field crew · [-----]\nEmail: [-----]",
+  ],
+  [
+    "Utilities",
+    "Review maintenance requests",
+    "Share the request category with an analyst while replacing the location and Arabic phone digits.",
+    "طلب صيانة في الرياض\nرقم الجوال: ٠٥٥١٢٣٤٥٦٧",
+    "mask",
+    "طلب صيانة في [LOCATION]\nرقم الجوال: [PHONE]",
+  ],
+  [
+    "Banking",
+    "Reproduce a transfer issue",
+    "Use a fixed placeholder for a Saudi IBAN in a payment support ticket. The account digits disappear from the returned string.",
+    "IBAN: SA03 8000 0000 6080 1016 7519",
+    "redact",
+    "IBAN: [-----]",
+  ],
+  [
+    "Insurance",
+    "Review a reimbursement",
+    "The account label helps identify a long number in a claim. Check the returned text before sharing it with a trainer.",
+    "Account number: 00000000000000",
+    "mask",
+    "Account number: [ACCOUNT]",
+  ],
+  [
+    "Transport",
+    "Share a route summary",
+    "Retain the direction of travel while covering both endpoints and a contact number. Generic labels cannot identify which city was which.",
+    "Riyadh → Jeddah\nContact: 0551234567",
+    "mask",
+    "[LOCATION] → [LOCATION]\nContact: [PHONE]",
+  ],
+];
+const snippet = (input: string, method: string, js: boolean) => {
+  if (method === "prepare")
+    return js
+      ? examples.node.code
+      : `from hami import Hami
+
+pii = Hami(spoof_config={
+    "pools": {"EMAIL": ["alias@example.org"]}
+})
+with pii.prepare(${JSON.stringify(input)}, mode="spoof") as req:
+    print(req.text)
+    print(req.restore("Verified " + req.text))`;
+  const text = JSON.stringify(input);
+  const pools = '{"IP":["192.0.2.17"],"EMAIL":["user@example.org"]}';
+  const config =
+    method === "spoof"
+      ? js
+        ? `{spoofConfig: {pools: ${pools}}}`
+        : `spoof_config={"pools": ${pools}}`
+      : "";
+  return js
+    ? `import { Hami } from "@najdresearch/hami";
+
+const pii = await Hami.load(${config});
+const text = ${text};
+console.log(pii.${method}(text));`
+    : `from hami import Hami
+
+pii = Hami(${config})
+text = ${text}
+print(pii.${method}(text))`;
+};
+---
+
+<div id="sectors">
+  <nav class="sector-list" aria-label="Applications">
+    <label for="sector-picker">Application</label>
+    <select id="sector-picker"
+      ><option value="12">ChatGPT demo</option>{
+        scenarios.map(([label], i) => <option value={i}>{label}</option>)
+      }</select
+    >
+    <button id="ai-chat" aria-pressed="false"><span>✧</span>ChatGPT demo</button
+    >
+    {
+      scenarios.map(([label], i) => (
+        <button
+          data-case-id={i}
+          id={label.toLowerCase()}
+          aria-pressed={i === 0}
+        >
+          <span>{String(i + 1).padStart(2, "0")}</span>
+          {label}
+        </button>
+      ))
+    }
+  </nav>
+  <div class="workspace">
+    <ChatExample />
+    {
+      scenarios.map(([sector, title, body, input, method, result], i) => (
+        <section data-scenario={i} hidden={i !== 0}>
+          <h2>{title}</h2>
+          <SectorApp {sector} {input} {method} {result} />
+          <p class="explanation">{body}</p>
+          <div class="recipes">
+            {["Python", "npm"].map((name, n) => (
+              <details>
+                <summary>{name} · Original example</summary>
+                <Code
+                  lang={n === 1 ? "javascript" : "python"}
+                  code={snippet(input, method, n === 1)}
+                />
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    <div class="launch-actions">
+      <button id="reset-all">Reset all examples</button>
+      <a href={docsUrl}>Installation &amp; API →</a>
+      <a href="#email-demo">Free text playground →</a>
+      <a href="#chrome">Chrome extension ↓</a>
+    </div>
+  </div>
+</div>

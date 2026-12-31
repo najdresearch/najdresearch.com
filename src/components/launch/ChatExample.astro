@@ -1,0 +1,66 @@
+---
+import { Code } from "astro:components";
+const example = "Write a short appointment reminder for this patient.\nName: Mazen Alotaibi\nEmail: mazen@example.org\nPhone: +966 55 123 4567";
+const arabic = "اكتب تذكيرًا قصيرًا بالموعد.\nالاسم: خالد العتيبي\nالبريد: khalid@example.org\nالجوال: ٠٥٥١٢٣٤٥٦٧";
+---
+<section id="chat-example" hidden translate="no">
+  <div class="chat-heading">
+    <h2>Hami for Chrome</h2>
+    <span>Concept · Offline simulation</span>
+  </div>
+  <div class="chat-window" data-stage="draft">
+    <div class="browser-strip">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="address">chatgpt.com</div>
+      <button data-extension aria-expanded="false" aria-controls="extension-note">
+        <img src="/hami/mark.svg" width="19" height="19" alt="" />Hami
+      </button>
+    </div>
+    <div id="extension-note" hidden>Hami Chrome concept · The local engine replaces detected details in the composer. Only aliases and unmatched text enter the simulated chat.</div>
+    <div class="chat-toolbar">
+      <button data-chat-reset title="New chat" aria-label="New chat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M10 14l1-4 8-8 3 3-8 8z"/></svg>
+      </button>
+      <strong>ChatGPT</strong>
+      <div class="chat-languages" role="group" aria-label="Example prompt">
+        <button data-prompt={example} aria-pressed="true">English</button>
+        <button data-prompt={arabic} lang="ar" aria-pressed="false">العربية</button>
+      </div>
+    </div>
+    <div class="chat-body">
+      <div class="welcome">What can I help with?</div>
+      <div class="conversation" hidden>
+        <div class="question"><small>Sent with aliases · Simulation</small><div data-outgoing dir="auto"></div></div>
+        <div class="answer">
+          <div data-answer dir="auto"></div>
+          <div class="reply-switch"><span data-author role="status"></span><button data-restore>Restore now</button></div>
+        </div>
+      </div>
+      <div class="composer">
+        <textarea aria-label="Chat prompt" placeholder="Ask anything" dir="auto" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" set:text={example} />
+        <div class="chat-bar">
+          <span role="status" data-chat-status>Starting Hami…</span>
+          <button data-edit-chat hidden>Edit original</button>
+          <button data-send disabled>Replace PII ↑</button>
+        </div>
+      </div>
+      <div class="chat-guidance">Use fictional data. No message leaves this device.</div>
+    </div>
+  </div>
+  <p class="explanation">Try the prompt or enter your own. Hami replaces detected details before you send. Check the prompt for anything it missed. After a simulated reply, Hami restores unchanged aliases on this device. This previews a proposed Chrome feature and has no connection to ChatGPT.</p>
+  <details><summary>Python · Connect your own model client</summary>
+    <Code data-helper="true" lang="python" code={`from hami import Hami
+
+def draft_reminder(details, generate, approve):
+    """generate accepts one prompt and returns the model's text."""
+    with Hami().prepare(details, mode="spoof") as request:
+        prompt = ("Draft a short appointment reminder. "
+                  "Keep the contact details exactly as written.\\n"
+                  + request.text)
+        if not approve(prompt):
+            return None
+        reply = generate(prompt)
+        return request.restore(reply)`}/>
+    <p>Pass your provider’s text generation function as <code>generate</code> and a local review step as <code>approve</code>. Only the approved prompt goes to the model. Keep the restored reply out of logs and follow-up prompts.</p>
+  </details>
+</section>

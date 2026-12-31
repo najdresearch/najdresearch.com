@@ -1,0 +1,213 @@
+---
+import { results, groups } from "@/data/ali-study.json";
+const metrics = ["Exact messages", "Full names masked", "False alarms"];
+---
+
+<figure class="matrix">
+  <div class="comparison">
+    {
+      results.map((r,i) => (
+        <div>
+          <div class="version">Hami Sans · {i === 0 ? "Earlier" : "Revised"}</div>
+          <strong>{r.exact / 2}%</strong>
+          <div class="count">{r.exact} of 200 exact</div>
+          <div class="dots" aria-hidden="true">
+            {Array.from(r.flags, (v, i) => (
+              <i
+                class:list={{ exact: v === "1", split: i >= 100 && i < 110 }}
+              />
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="legend"><i class="exact"></i> Exact <i></i> Error</div>
+  <figcaption>
+    <strong>Figure 2.</strong> Each position represents the same message in both versions.
+    The top half contains names. The bottom half contains ordinary text. Filled circles
+    show exact matches. Open circles show errors.
+  </figcaption>
+  <details>
+    <summary>Compare all three measures</summary>
+    <table>
+      <thead
+        ><tr
+          ><th scope="col">Measure</th>{
+            results.map((_,i) => <th scope="col">{i === 0 ? "Earlier" : "Revised"}</th>)
+          }</tr
+        ></thead
+      >
+      <tbody
+        >{
+          metrics.map((label, i) => (
+            <tr>
+              <th scope="row">{label}</th>
+              {results.map(r => (
+                <td>
+                  {[r.exact, r.covered, r.alarms][i]}/{i === 0 ? 200 : 100}
+                </td>
+              ))}
+            </tr>
+          ))
+        }</tbody>
+    </table>
+  </details>
+</figure>
+<figure class="groups">
+  <div class="legend">{results.map((_,i) => <span>{i === 0 ? "Earlier" : "Revised"}</span>)}</div>
+  {
+    groups.map((label, i) => (
+      <div class="group">
+        <strong>{label}</strong>
+        {results.map(r => (
+          <div class="line">
+            <div>
+              <div style={"width:" + 4 * r.groups[i] + "%"} />
+            </div>
+            <span>{r.groups[i]} / 25</span>
+          </div>
+        ))}
+      </div>
+    ))
+  }
+  <figcaption>
+    <strong>Figure 3.</strong> Names fully masked by group. Each pair compares the
+    same 25 names. Full coverage can still include unwanted masking outside a name.
+  </figcaption>
+</figure>
+<style>
+  .matrix,
+  .groups {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.3rem;
+  }
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.1rem, 5vw, 4rem);
+  }
+  .version,
+  .count,
+  .legend,
+  .line span {
+    font: 500 0.8rem var(--font-mono);
+    color: var(--ink-soft);
+  }
+  .comparison strong {
+    display: block;
+    font: 450 clamp(2.7rem, 6vw, 4.6rem)/1 var(--font-serif);
+    letter-spacing: -0.05em;
+    margin: 0.8rem 0 0.1rem;
+  }
+  .comparison > div + div strong {
+    color: var(--green);
+  }
+  .dots {
+    display: grid;
+    row-gap: 5px;
+    margin: 1rem 0;
+    justify-items: center;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    column-gap: 3%;
+  }
+  i {
+    display: block;
+    border: 1px solid var(--nr-color-clay);
+    width: min(100%, 12px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  i.exact {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .split {
+    margin-top: 0.7rem;
+  }
+  .legend {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .legend i:nth-child(2) {
+    margin-left: 0.8rem;
+  }
+  details {
+    margin-top: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--green);
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  th,
+  td {
+    text-align: right;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  th:first-child {
+    text-align: left;
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 1rem;
+  }
+  .legend span:before {
+    content: "";
+    width: 1.7rem;
+    height: 0.55rem;
+  }
+  .legend span:first-child:before,
+  .line:nth-child(2) > div > div {
+    background: repeating-linear-gradient(
+      135deg,
+      #587568 0 2px,
+      #d4ded5 2px 4px
+    );
+  }
+  .legend span:last-child:before,
+  .line:last-child > div > div {
+    background: var(--green);
+  }
+  .group {
+    margin: 1.1rem 0;
+  }
+  .line {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 4.1rem;
+    gap: 1rem;
+    margin-top: 0.35rem;
+  }
+  .line > div {
+    background: #e7e9df;
+  }
+  .line > div > div {
+    height: 0.62rem;
+  }
+  .line span {
+    text-align: right;
+  }
+  @media (max-width: 480px) {
+    .version,
+    .count,
+    .line span {
+      font-size: 0.72rem;
+    }
+    .dots {
+      row-gap: 4px;
+    }
+    table {
+      font-size: 0.78rem;
+    }
+  }
+</style>

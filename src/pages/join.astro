@@ -1,0 +1,47 @@
+---
+import Editorial from "@/layouts/Editorial.astro";
+import { SITE } from "@/config";
+import { docsRoot } from "@/editorial";
+---
+
+<Editorial
+  title="Join us"
+  subtitle="Help make Saudi Arabia a place where original AI research begins. Whether you have one counterexample or a proposal for a year of work, we’d like to hear from you."
+>
+  <div class="prose">
+    <h2>Work with the lab</h2>
+    <p>
+      We welcome researchers, engineers and domain experts working anywhere.
+      Tell us what you want to investigate and why. Send a short proposal and a
+      link to something you’ve made, studied or tested.
+    </p>
+    <a href={"mailto:" + SITE.email + "?subject=Research%20collaboration"}
+      >Propose a collaboration →</a
+    >
+    <h2>Correct a question</h2>
+    <p>
+      A phrase that sounds natural in Riyadh might mean something different
+      where you live. Send us the dataset version, the case ID and the wording
+      you’d use instead. Tell us how it changes the answer.
+    </p>
+    <a href={docsRoot + "datasets/revisions/"}>Find the dataset version →</a>
+    <h2>Check a result</h2>
+    <p>
+      Run the same test with the same scoring rules. If your result differs,
+      share your setup and the smallest example that shows the difference. We’d
+      also like to know when you can reproduce a finding.
+    </p>
+    <a href={docsRoot + "evals/"}>Start with Najd Evals →</a>
+    <h2>Share a negative result</h2>
+    <p>
+      Tell us what you expected to happen, what you observed and which other
+      explanations you ruled out. A failed replication can save another team
+      months of work.
+    </p>
+    <p>
+      Send us a note or <a href={SITE.github}>contribute on GitHub</a>. Please
+      leave out private information.
+    </p>
+    <a href={"mailto:" + SITE.email}>{SITE.email} ↗</a>
+  </div>
+</Editorial>

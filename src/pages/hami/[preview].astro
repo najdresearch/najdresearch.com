@@ -1,0 +1,154 @@
+---
+import ResearchLayout from "@/layouts/ResearchLayout.astro";
+import { readFileSync } from "node:fs";
+import { docsUrl } from "@/hami-links";
+export function getStaticPaths() {
+  return process.env.HAMI_LOCAL === "1"
+    ? [{ params: { preview: "chrome" } }]
+    : [];
+}
+const listing = JSON.parse(readFileSync("../hami/store/listing.json", "utf8"));
+const info = JSON.parse(
+  readFileSync("../hami/dist/store/package.json", "utf8")
+);
+---
+
+<ResearchLayout
+  title="Hami · Chrome listing preview"
+  description={listing.summary}
+  navigation={[
+    ["/hami/", "Product", ""],
+    [docsUrl, "Developers", ""],
+    ["/hami/support/", "Support", ""],
+  ]}
+>
+  <main class="page-shell">
+    <small>Chrome Web Store &nbsp; / &nbsp; Local listing preview</small>
+    <div class="top">
+      <img src="/hami/mark.svg" alt="" width="74" /><div>
+        <h1>{listing.name}</h1><span
+          >Najd Research · {listing.category}</span>
+      </div>
+      <a class="primary-action" href="/hami/extension/hami-chrome.zip" download
+        >Download test ZIP ↓</a>
+    </div>
+    <p class="summary">{listing.summary}</p>
+    <p>
+      Unpublished developer build. This preview does not install software or
+      contact Google.
+    </p>
+    <details>
+      <summary>Install the local build in Chrome 116 or later</summary>
+      <ol>
+        <li>Extract the ZIP into a folder you can keep.</li><li>
+          Open <code>chrome://extensions</code> and enable Developer mode.
+        </li><li>
+          Choose Load unpacked and select the folder containing <code
+            >manifest.json</code
+          >.
+        </li><li>Refresh ChatGPT or Gemini and open a new text chat.</li>
+      </ol>
+      <small>SHA-256</small><code>{info.sha256}</code>
+    </details>
+    <div class="screens">
+      {
+        ["compose", "reply"].map((name, i) => (
+          <a href={"/hami/extension/" + name + ".png"}>
+            <img
+              width="1280"
+              height="800"
+              src={"/hami/extension/" + name + ".png"}
+              alt={
+                i
+                  ? "Hami restoring an offline example reply"
+                  : "Hami replacing four details before sending"
+              }
+            />
+          </a>
+        ))
+      }
+    </div>
+    <h2>Overview</h2>
+    {listing.description.map((text: string) => <p>{text}</p>)}
+    <a href="/hami/privacy/">Privacy practices →</a> &nbsp; <a
+      href="/hami/support/">Get support →</a
+    >
+  </main>
+</ResearchLayout>
+<style>
+  main {
+    padding-block: clamp(2rem, 6vw, 5rem);
+    max-width: 1100px;
+    line-height: 1.6;
+  }
+  small {
+    font: 500 0.8rem var(--font-mono);
+    color: var(--green);
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .top,
+  .screens {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+  }
+  .top {
+    border-top: 1px solid var(--rule);
+    padding-block: 2rem;
+  }
+  .top a {
+    margin-left: auto;
+  }
+  h1,
+  h2,
+  .summary {
+    font: 480 4.25rem/1 var(--font-serif);
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    font-size: 2.65rem;
+  }
+  .summary {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.15;
+  }
+  p {
+    max-width: 68ch;
+    margin: 1.2rem 0;
+  }
+  .top .primary-action {color: white; background:#00633f}
+  .top .primary-action:hover {background:#113628}
+  summary,
+  a:not(.primary-action) {
+    color: var(--green);
+    cursor: pointer;
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+  ol {
+    list-style: decimal;
+    padding: 1rem 1.4rem;
+  }
+  .screens {
+    margin: 2.3rem 0;
+  }
+  .screens a {
+    flex: 1 1 340px;
+    border: 1px solid var(--rule);
+  }
+  .screens img {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 600px) {
+    .top a {
+      margin: 0;
+    }
+    .top img {
+      width: 48px;
+    }
+  }
+</style>

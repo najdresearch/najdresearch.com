@@ -1,0 +1,100 @@
+---
+import NajdLogo from "@/components/NajdLogo.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import { blog } from "@/editorial";
+import { SITE } from "@/config";
+
+const { navigation = [], ...meta } = Astro.props;
+const primary = [
+  ["/research/", "Research"],
+  ["/projects/", "Projects"],
+  ...(blog.length ? [["/blog/", "Blog"]] : []),
+  ["/manifesto/", "Manifesto"],
+  ["/join/", "Join us"],
+  [SITE.github, "GitHub ↗"],
+];
+---
+
+<SiteLayout {...meta}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" data-nr-theme="ink">
+    <div class="page-shell header-inner nr-compact-nav">
+      <NajdLogo />
+      <button
+        type="button"
+        class="nr-menu-button"
+        hidden
+        aria-expanded="false"
+        aria-controls="primary-links">Menu</button
+      >
+      <nav id="primary-links" aria-label="Primary navigation">
+        {
+          (navigation.length ? navigation : primary).map(
+            ([href, label]: string[]) => (
+              <a
+                href={href}
+                class="nr-nav-link"
+                aria-current={
+                  href.startsWith("/") &&
+                  !href.includes("#") &&
+                  (href === "/hami/"
+                    ? Astro.url.pathname === href
+                    : Astro.url.pathname.startsWith(href))
+                    ? "page"
+                    : undefined
+                }
+              >
+                {label}
+              </a>
+            )
+          )
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content"><slot /></main>
+  <SiteFooter />
+  <script is:inline>
+    const toggleLinks = document.querySelector(".nr-menu-button");
+    if (toggleLinks) {
+      const group = toggleLinks.parentElement;
+      const showLinks = open => {
+        toggleLinks.setAttribute("aria-expanded", String(open));
+        toggleLinks.textContent = open ? "Close" : "Menu";
+      };
+      toggleLinks.hidden = false;
+      toggleLinks.addEventListener("click", () =>
+        showLinks(toggleLinks.getAttribute("aria-expanded") !== "true")
+      );
+      group
+        .querySelector("nav")
+        .addEventListener("click", () => showLinks(false));
+      group.addEventListener("keydown", event => {
+        if (
+          event.key === "Escape" &&
+          toggleLinks.getAttribute("aria-expanded") === "true"
+        ) {
+          showLinks(false);
+          toggleLinks.focus();
+        }
+      });
+      document.addEventListener("pointerdown", event => {
+        if (!group.contains(event.target)) showLinks(false);
+      });
+      group.addEventListener("focusout", event => {
+        if (event.relatedTarget && !group.contains(event.relatedTarget)) showLinks(false);
+      });
+      matchMedia("(max-width:760px)").addEventListener("change", () =>
+        showLinks(false)
+      );
+    }
+  </script>
+</SiteLayout>
+<style>
+  nav a[aria-current] {
+    color: var(--green-bright);
+  }
+</style>

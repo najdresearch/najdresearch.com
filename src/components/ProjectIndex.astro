@@ -1,0 +1,109 @@
+---
+import { projects, docsRoot } from "@/editorial";
+import ProjectArt from "./ProjectArt.astro";
+const { compact = false } = Astro.props;
+const Heading = compact ? "h3" : "h2";
+---
+
+<div class="systems">
+  {
+    projects.map(p => (
+      <article>
+        {(p.id === "hami" || p.id === "arena") && <ProjectArt project={p.id} />}
+        <>
+          <small class="nr-label">{p.category}</small>
+          <Heading>
+            <a href={p.href}>
+              {["hami", "arena"].includes(p.id) ? (
+                <img
+                  src={
+                    "/brand/" +
+                    (p.id === "arena" ? "najd-arena" : "hami") +
+                    "-lockup-black.svg"
+                  }
+                  alt={p.title}
+                  style="height:1.3em;width:auto;max-width:100%;object-fit:contain;object-position:left"
+                />
+              ) : (
+                p.title
+              )}
+            </a>
+          </Heading>
+        </>
+        <p>{p.summary}</p>
+        {!compact && (
+          <div class="more">
+            <p.Content />
+          </div>
+        )}
+        <div class="routes">
+          <>
+            <a href={p.href}>
+              {p.action} {p.href.startsWith("/") ? "→" : "↗"}
+            </a>
+            {!compact && p.id === "arena" && (
+              <a href="https://github.com/najdresearch/najd-arena">Source ↗</a>
+            )}
+            <a href={docsRoot + p.id + "/"}>Documentation ↗</a>
+          </>
+        </div>
+      </article>
+    ))
+  }
+</div>
+<style>
+  .systems {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4.5rem);
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  article:nth-child(n + 3) {
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--rule);
+  }
+  small {
+    font: 500 0.73rem var(--font-mono);
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h2,
+  h3 {
+    font: 470 clamp(2.3rem, 3.5vw, 3.5rem)/1.1 var(--font-serif);
+    letter-spacing: -0.045em;
+    margin: 0.75rem 0 0.3rem;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  p,
+  .more {
+    max-width: 53ch;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .routes {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+    font: 500 0.83rem var(--font-mono);
+    color: var(--green);
+  }
+  @media (max-width: 760px) {
+    .systems {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

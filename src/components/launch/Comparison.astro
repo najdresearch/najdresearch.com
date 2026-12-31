@@ -1,0 +1,102 @@
+---
+interface Props {
+  metrics: readonly (readonly [string, number, number, number])[];
+  previous: string;
+  current: string;
+}
+const { metrics, previous, current } = Astro.props;
+---
+
+<div class="metrics">
+  {
+    metrics.map(([name, before, after, total]) => (
+      <section>
+        <h3>{name}</h3>
+        <div class="stat">
+          {before} <span>→</span> <em>{after}</em> <small>/ {total}</small>
+        </div>
+        {[before, after].map((value, i) => (
+          <div class="bar">
+            <small>{i ? current : previous}</small>
+            <div>
+              <i style={{ width: (value / total) * 100 + "%" }} />
+            </div>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</div>
+<style>
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block: 2.5rem;
+    border-block: 1px solid var(--rule);
+  }
+  section {
+    padding: 2.2rem 0;
+  }
+  section + section {
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(1rem, 3vw, 3rem);
+  }
+  section:not(:last-child) {
+    padding-right: clamp(1rem, 3vw, 3rem);
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .stat {
+    font: 460 clamp(2.5rem, 4.4vw, 4.4rem)/1 var(--font-serif);
+    letter-spacing: -0.05em;
+    margin: 1.4rem 0;
+  }
+  .stat span {
+    color: var(--ink-faint);
+    font-size: 0.65em;
+  }
+  .stat em {
+    color: var(--green);
+  }
+  small {
+    font: 500 0.78rem/1.7 var(--font-mono);
+    color: var(--ink-soft);
+    letter-spacing: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .bar div {
+    flex: 1;
+    background: var(--paper-deep);
+  }
+  .bar i {
+    display: block;
+    height: 9px;
+    background: var(--ink-faint);
+  }
+  .bar:last-child i {
+    background: var(--green);
+  }
+  @media (max-width: 760px) {
+    .metrics {
+      grid-template-columns: 1fr;
+      margin-block: 1.7rem;
+    }
+    .metrics section {
+      padding: 1.5rem 0;
+      border-left: 0;
+    }
+    .metrics section + section {
+      border-top: 1px solid var(--rule);
+    }
+    .stat {
+      font-size: 3rem;
+      margin: 1rem 0 0.7rem;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import Editorial from "@/layouts/Editorial.astro";
+---
+
+<Editorial
+  title="Media"
+  subtitle="Najd Research logos and wordmarks for articles, talks and presentations."
+>
+  {["Najd Research","Hami","Najd Arena"].map(name=><section>
+    <h2>{name}</h2>
+    <div class="marks">
+      {["lockup","icon"].flatMap(kind=>["black","white"].map(color=>{
+        const src="/brand/"+name.toLowerCase().replaceAll(" ","-")+"-"+kind+"-"+color+".svg";
+        return <a class={color} href={src} download>
+          <img src={src} alt={name+" "+kind+" in "+color} />
+          <span>{kind} · {color} SVG ↓</span>
+        </a>
+      }))}
+    </div>
+  </section>)}
+  <div class="prose">
+    <h2>Asset packs</h2><p>
+      Keep the proportions and spacing of the original mark. Choose a version
+      with enough contrast against the background.
+    </p>
+    <p>
+      <a href="/brand/najd-research-logo-pack.zip" download>Logo pack ↓</a> &nbsp;
+      <a href="/brand/najd-slide-logos.zip" download
+        >Slide headers and footers ↓</a>
+    </p>
+  </div></Editorial
+>
+<style>
+  section {margin-block:3rem} h2{margin-bottom:1rem}
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.5rem;
+  }
+  .marks a {
+    padding: 3rem 2rem 1.5rem;
+    border: 1px solid var(--rule);
+    font: 500 0.8rem var(--font-mono);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .marks img {
+    display:block;height:54px;width:100%;object-fit:contain;margin:1rem auto 3rem;
+  }
+  .marks .white {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import HamiInfo from "@/layouts/HamiInfo.astro";
+---
+
+<HamiInfo
+  title="Hami extension privacy"
+  description="Hami checks text in your browser. Sending a message through an AI service shares the outgoing text with that provider."
+>
+  <h2>Before you send</h2>
+  <p>Hami adds its own text box on ChatGPT and Gemini. It checks plain text on your device and replaces detected details with aliases. Check that you are typing in Hami. The website can read text entered in its own fields, even before you send.</p>
+  <h2>What the provider sees</h2>
+  <p>The site receives the transformed text, including anything Hami missed. Hami restores matching aliases in the displayed reply locally. The provider may keep its copy. Visual masking only changes how text looks.</p>
+  <h2>Permissions and storage</h2>
+  <p>Hami uses site access on chatgpt.com and gemini.google.com for its composer and replies. Selection and masking tools run on the active tab when you invoke them. Access to embedded frames on other sites is optional. Hami keeps selection encryption keys in extension session storage.</p>
+  <p>The side panel can check selected outgoing request bodies for private details. It does not check headers, cookies or every request. A clean check cannot prove that no private information left your device.</p>
+  <h2>Questions</h2><p>
+    <a href="/hami/support/">Contact Najd Research</a> without including private prompts
+    or account details.
+  </p>
+</HamiInfo>

@@ -1,0 +1,396 @@
+---
+import email from "../../../launches/hami/contract.json";
+---
+
+<section
+  id="email-demo"
+  data-nr-theme="paper"
+  aria-label="Hami demo"
+  translate="no"
+>
+  <div id="contract">
+    <div class="top">
+      <span class="local">On device</span>
+      <button id="contract-reset">Reset example</button>
+    </div>
+    <div id="composer">
+      <div class="prompt-head">
+        <label for="contract-input">Your prompt</label><button id="clear-prompt"
+          >Clear</button
+        >
+      </div>
+      <div class="editor">
+        <div id="prompt-highlights" aria-hidden="true" dir="auto"></div>
+        <textarea
+          id="contract-input"
+          rows="4"
+          dir="auto"
+          maxlength="2000"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          aria-describedby="contract-status"
+          placeholder="Ask anything in Arabic or English…"
+          disabled>{email.prompt}</textarea
+        >
+      </div>
+      <div class="actions">
+        <span id="contract-status" role="status">Loading Hami…</span>
+        <button id="replay" disabled>Replay example</button>
+        <button id="contract-send" disabled
+          >Send <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"><path d="M8 15V2M2 8L8 2L14 8"></path></svg
+          ></button
+        >
+      </div>
+    </div>
+    <div class="bubble">
+      <h3 id="prompt-label">AI assistant sees</h3>
+      <p id="protected-prompt" dir="auto" aria-labelledby="prompt-label"></p>
+    </div>
+    <div id="response" hidden>
+      <div class="author">
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+          ><path
+            d="M10 3Q10 14 1 14Q10 14 10 23Q10 14 20 14Q10 14 10 3ZM19 1V9M15 5H23"
+          ></path></svg
+        >
+        <h3>AI assistant</h3>
+        <button id="stop-generation" hidden>Stop</button>
+      </div>
+      <p id="contract-reply" dir="auto" aria-live="polite"></p>
+      <div class="compare">
+        <span id="reply-state" role="status"></span>
+        <button id="compare-reply" aria-controls="contract-reply" hidden
+          >Show AI reply</button
+        >
+      </div>
+    </div>
+    <div class="follow-up">
+      <button id="new-prompt" hidden>New prompt</button>
+      <button id="edit-contract" hidden>Edit prompt</button>
+    </div>
+    <div class="privacy">
+      Replay uses a saved reply. Send runs Qwen3 0.6B locally (391 MiB on first
+      use). Arabic replies may be unreliable.
+    </div>
+  </div>
+</section>
+<script is:inline type="module" src="/hami/live.mjs"></script>
+<style>
+  #email-demo {
+    color: var(--nr-text);
+    background: var(--nr-panel);
+    border: 1px solid var(--nr-line);
+    font: 500 0.81rem/1.5 var(--font-mono);
+    --gutter: clamp(0.95rem, 2vw, 1.65rem);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .top,
+  .actions,
+  .author,
+  .compare {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .top,
+  .actions,
+  .compare {
+    justify-content: space-between;
+  }
+  button {
+    cursor: pointer;
+    padding: 0.45rem 0;
+    color: var(--nr-muted);
+    font: inherit;
+  }
+  button:hover {
+    color: var(--nr-text);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--nr-accent);
+    outline-offset: 2px;
+  }
+  #contract {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #contract > :is(.top, .privacy) {
+    grid-column: 1/-1;
+    padding: 0.6rem var(--gutter);
+    margin: 0;
+  }
+  #contract .top {
+    border-bottom: 1px solid var(--nr-line);
+  }
+  #contract .privacy {
+    border-top: 1px solid var(--nr-line);
+    font: 400 0.88rem/1.5 var(--nr-font-body);
+    padding-block: 1rem;
+  }
+  #contract:has(#composer[hidden]) .privacy {
+    display: none;
+  }
+  .follow-up {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: flex-end;
+    align-items: center;
+    border-top: 1px solid var(--nr-line);
+    padding: 0.65rem var(--gutter);
+  }
+  .follow-up:not(:has(button:not([hidden]))) {
+    display: none;
+  }
+  .follow-up button {
+    color: var(--nr-accent);
+  }
+  #contract .actions {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  .bubble #prompt-label,
+  .prompt-head {
+    min-height: 1.4rem;
+  }
+  #contract .editor {
+    margin-top: 0.65rem;
+  }
+  #contract-status {
+    overflow-wrap: anywhere;
+  }
+  #contract button {
+    background-color: transparent;
+    border: none;
+  }
+  #contract #contract-send {
+    background: var(--nr-accent);
+    border-radius: 5px;
+  }
+  #contract #contract-send:hover {
+    background: var(--nr-color-pine);
+  }
+  #contract button:not(#contract-send):hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 820px) {
+    #contract {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .top {
+    padding: 0.58rem 0 1rem;
+    font-size: 0.76rem;
+  }
+  .local,
+  .author,
+  #reply-state,
+  label {
+    color: var(--nr-accent);
+  }
+  .local::before {
+    content: "";
+    display: inline-block;
+    width: 0.47rem;
+    height: 0.47rem;
+    background: currentColor;
+    border-radius: 50%;
+    margin-right: 0.54rem;
+  }
+  .bubble {
+    background: #f6f4eb;
+    padding: var(--gutter);
+    min-width: 0;
+  }
+  #contract h3,
+  label {
+    font: 500 0.81rem/1.45 var(--font-mono);
+    letter-spacing: 0;
+    margin: 0;
+  }
+  #contract .bubble h3 {
+    color: var(--nr-alias);
+  }
+  p,
+  textarea,
+  #prompt-highlights {
+    font:
+      400 clamp(1rem, 1.16vw, 1.1rem)/1.48 system-ui,
+      sans-serif;
+    margin: 0.48rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
+  }
+  #contract p {
+    max-width: none;
+    color: var(--nr-text);
+    text-wrap: wrap;
+    margin-top: 0.65rem;
+  }
+  #protected-prompt {
+    max-height: 16rem;
+    overflow: auto;
+  }
+  p :global(mark) {
+    color: var(--nr-alias);
+    background: var(--nr-alias-bg);
+    border-bottom: 1px dashed var(--nr-alias);
+  }
+  #contract-reply[data-restored] :global(mark) {
+    color: var(--nr-original);
+    background: var(--nr-original-bg);
+    border-bottom: 1px solid var(--nr-original);
+  }
+  #response {
+    padding: var(--gutter);
+    min-width: 0;
+  }
+  .prompt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #clear-prompt,
+  #stop-generation {
+    padding: 0;
+    font-size: 0.78rem;
+  }
+  #stop-generation {
+    margin-left: auto;
+    color: var(--nr-alias);
+  }
+  #contract-reply {
+    max-height: 24rem;
+    overflow: auto;
+    unicode-bidi: plaintext;
+  }
+  #contract-reply {
+    margin-top: 0.7rem;
+  }
+  .compare {
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--nr-line);
+    padding-top: 0.55rem;
+    font-size: 0.78rem;
+  }
+  #compare-reply {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  #composer {
+    min-width: 0;
+    padding: var(--gutter);
+    display: flex;
+    flex-direction: column;
+  }
+  #composer:focus-within {
+    box-shadow: inset 0 0 0 1px var(--nr-accent);
+  }
+  .editor {
+    position: relative;
+    margin-top: 0.48rem;
+  }
+  .editor textarea,
+  .editor #prompt-highlights {
+    margin: 0;
+    box-sizing: border-box;
+    word-break: normal;
+    unicode-bidi: plaintext;
+    tab-size: 8;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  #prompt-highlights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    user-select: none;
+    color: transparent;
+  }
+  #prompt-highlights :global(mark) {
+    color: transparent;
+    background: var(--nr-original-bg);
+    box-shadow: inset 0 -1px var(--nr-accent);
+  }
+  @media (forced-colors: active) {
+    #prompt-highlights {
+      display: none;
+    }
+  }
+  textarea {
+    position: relative;
+    width: 100%;
+    display: block;
+    resize: vertical;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    outline: none;
+    padding: 0;
+    min-height: 5rem;
+    max-height: 16rem;
+  }
+  #contract-status {
+    color: var(--nr-muted);
+    font-size: 0.75rem;
+    flex: 1 1 8rem;
+  }
+  #contract-send {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    color: var(--nr-on-accent);
+    padding: 0.65rem 1rem;
+  }
+  #contract-send:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  #replay {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .privacy {
+    color: var(--nr-muted);
+  }
+  @media (max-width: 1000px) {
+    #contract-status {
+      flex-basis: 100%;
+    }
+    #contract .actions {
+      justify-content: flex-end;
+    }
+  }
+  @media (max-width: 480px) {
+    #contract {
+      --gutter: 1rem;
+    }
+    .top {
+      font-size: 0.72rem;
+    }
+    textarea {
+      height: 7.5rem;
+    }
+  }
+</style>

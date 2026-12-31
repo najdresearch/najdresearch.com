@@ -1,0 +1,220 @@
+---
+import { examples, results } from "@/data/ali-study.json";
+const pair = [
+  {
+    example: examples[0],
+    word: "علي المدني",
+    label: "A person",
+    translation: "We received a comment from Ali Al‑Madani about the fees.",
+  },
+  {
+    example: examples[1],
+    word: "عَلَيَّ",
+    label: "A phrase",
+    translation: "It’s hard for me to identify the request number.",
+  },
+];
+---
+
+<figure aria-label="Ali in two contexts" class="plate">
+  <fieldset>
+    <legend>Compare the same letters in context</legend>
+    {
+      ["Original", ...results.map(r => r.version)].map((label, i) => (
+        <Fragment>
+          <>
+            <input
+              type="radio"
+              name="cover-mode"
+              id={"mode-" + i}
+              checked={i === 0}
+            />
+            <label for={"mode-" + i}>{label}</label>
+          </>
+        </Fragment>
+      ))
+    }
+    <div class="pair">
+      {
+        pair.map(({ example, word, label, translation }, i) => {
+          const start = example.original.text.indexOf(word);
+          const states = example.original.masks.map(
+            mask => mask[start] === "1"
+          );
+          return (
+            <div class="sample">
+              <div class="key">
+                {label} <span>· Case {example.number}</span>
+              </div>
+              <div class="specimen" lang="ar" dir="rtl">
+                <span class:list={{ old: states[0], new: states[1] }}>
+                  {word}
+                </span>
+              </div>
+              <div class="context">{translation}</div>
+              <div class="outcome">
+                <>
+                  <span>{i ? "Keep this visible" : "Hide this name"}</span>
+                  <span>{i ? "✓ Kept visible" : "✓ Name masked"}</span>
+                  <span class:list={{ error: i === 1 }}>
+                    {i ? "× False alarm" : "✓ Name masked"}
+                  </span>
+                </>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </fieldset>
+  <figcaption>
+    Hami Sans &nbsp; / &nbsp; Two excerpts from the same test
+  </figcaption>
+</figure>
+<style>
+  .plate {
+    background-color: var(--nr-color-night);
+    background-image:
+      linear-gradient(#ffffff08 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    padding: clamp(1.1rem, 2.5vw, 2.2rem);
+    color: var(--paper);
+    min-width: 0;
+  }
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+  }
+  legend,
+  figcaption,
+  .key,
+  .outcome,
+  label {
+    font: 500 0.76rem/1.5 var(--font-mono);
+  }
+  legend {
+    color: var(--green-bright);
+    margin-bottom: 0.65rem;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  label {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #648075;
+  }
+  input:checked + label {
+    color: var(--ink);
+    background: var(--green-bright);
+    border-color: var(--green-bright);
+  }
+  input:focus-visible + label {
+    outline: 2px solid var(--nr-color-gold);
+    outline-offset: 2px;
+  }
+  .pair {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 1.6rem 0;
+  }
+  .sample {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-right: 1rem;
+  }
+  .sample + .sample {
+    border-left: 1px solid #456459;
+    padding: 0 0 0 1.25rem;
+  }
+  .key {
+    color: var(--nr-color-silk);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .key span {
+    white-space: nowrap;
+    color: #aec8bd;
+  }
+  .specimen {
+    display: grid;
+    place-items: center;
+    height: 7rem;
+    font:
+      400 clamp(1.9rem, 3.55vw, 3.35rem)/1.6 Arial,
+      sans-serif;
+    color: var(--green-bright);
+    white-space: nowrap;
+  }
+  .sample + .sample .specimen {
+    --bar: var(--nr-color-gold);
+    color: var(--nr-color-gold);
+  }
+  .context {
+    font-size: clamp(0.94rem, 1.25vw, 1.08rem);
+    line-height: 1.4;
+    flex: 1;
+    text-wrap: pretty;
+  }
+  .outcome {
+    color: var(--green-bright);
+    margin-top: 1rem;
+  }
+  .outcome span {
+    display: none;
+  }
+  #mode-0:checked ~ .pair .outcome span:first-child,
+  #mode-1:checked ~ .pair .outcome span:nth-child(2),
+  #mode-2:checked ~ .pair .outcome span:last-child {
+    display: block;
+  }
+  .error {
+    color: var(--nr-color-gold);
+  }
+  #mode-1:checked ~ .pair .old,
+  #mode-2:checked ~ .pair .new {
+    color: transparent;
+    background: var(--bar, var(--green-bright));
+    line-height: 0.66;
+    user-select: none;
+  }
+  figcaption {
+    padding-top: 1rem;
+    border-top: 1px solid #456459;
+    color: var(--nr-color-silk);
+    font-size: 0.7rem;
+  }
+  @media (max-width: 520px) {
+    .sample {
+      padding-right: 0.6rem;
+    }
+    .sample + .sample {
+      padding-left: 0.7rem;
+    }
+    .specimen {
+      height: 5.8rem;
+      font-size: 8vw;
+    }
+    .context {
+      font-size: 0.9rem;
+    }
+    .outcome,
+    .key {
+      font-size: 0.66rem;
+    }
+    .pair {
+      margin: 1rem 0;
+    }
+  }
+</style>

@@ -1,0 +1,14 @@
+{
+  "version": "0.33.0",
+  "python": {
+    "input": "تواصل مع خالد العتيبي عبر khalid@example.org",
+    "masked": "تواصل مع [PERSON] عبر [EMAIL]",
+    "code": "from hami import Hami\n\npii = Hami()\ntext = \"تواصل مع خالد العتيبي عبر khalid@example.org\"\nprint(pii.mask(text))"
+  },
+  "node": {
+    "input": "Email: khalid@example.org",
+    "alias": "Email: alias@example.org",
+    "restored": "Verified Email: khalid@example.org",
+    "code": "import { Hami } from \"@najdresearch/hami\";\n\nconst pii = await Hami.load({\n  spoofConfig: { pools: { EMAIL: [\"alias@example.org\"] } },\n});\nconst text = \"Email: khalid@example.org\";\nconst request = pii.prepare(text, \"spoof\");\ntry {\n  console.log(request.text);\n  const reply = \"Verified \" + request.text;\n  console.log(request.restore(reply));\n} finally {\n  request.close();\n}"
+  }
+}

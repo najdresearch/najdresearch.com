@@ -1,14 +1,15 @@
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type najdresearch.com to authorize deployment. Leave blank for validation only."
+        type: string
+        required: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -21,14 +22,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Install, validate, build, and upload
-        uses: withastro/action@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.0
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
-          package-manager: pnpm@10.11.0
-          build-cmd: pnpm run lint && pnpm run build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint && pnpm run build
+      - run: node ops/static.mjs snapshot dist "$RUNNER_TEMP/releases"
+      - name: Stage validated files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'najdresearch.com'
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:

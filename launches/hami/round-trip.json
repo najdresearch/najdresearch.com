@@ -1,0 +1,55 @@
+{
+  "version": "0.33.0",
+  "examples": [
+    {
+      "lang": "en",
+      "prompt": "I want to send an email to Khalid Alotaibi. Ask him to send the signed contract to hr@company.com by Thursday.",
+      "reply": "Dear Omar Reed,\n\nPlease send the signed contract to sami.fahad05361@example.com by Thursday.\n\nBest regards,\n[Your Name]",
+      "values": [
+        [
+          "PERSON",
+          "Khalid Alotaibi",
+          "Omar Reed"
+        ],
+        [
+          "EMAIL",
+          "hr@company.com",
+          "sami.fahad05361@example.com"
+        ]
+      ],
+      "steps": {
+        "replace": {
+          "output": "I want to send an email to Omar Reed. Ask him to send the signed contract to sami.fahad05361@example.com by Thursday."
+        },
+        "restore": {
+          "output": "Dear Khalid Alotaibi,\n\nPlease send the signed contract to hr@company.com by Thursday.\n\nBest regards,\n[Your Name]"
+        }
+      }
+    },
+    {
+      "lang": "ar",
+      "prompt": "اكتب رسالة إلى خالد العتيبي ليُرسل العقد الموقّع إلى hr@company.com قبل الخميس.",
+      "reply": "عزيزي عمر الحربي،\n\nيرجى إرسال العقد الموقّع إلى sami.fahad05361@example.com قبل الخميس.",
+      "values": [
+        [
+          "PERSON",
+          "خالد العتيبي",
+          "عمر الحربي"
+        ],
+        [
+          "EMAIL",
+          "hr@company.com",
+          "sami.fahad05361@example.com"
+        ]
+      ],
+      "steps": {
+        "replace": {
+          "output": "اكتب رسالة إلى عمر الحربي ليُرسل العقد الموقّع إلى sami.fahad05361@example.com قبل الخميس."
+        },
+        "restore": {
+          "output": "عزيزي خالد العتيبي،\n\nيرجى إرسال العقد الموقّع إلى hr@company.com قبل الخميس."
+        }
+      }
+    }
+  ]
+}

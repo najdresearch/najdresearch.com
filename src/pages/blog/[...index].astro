@@ -1,0 +1,17 @@
+---
+import Editorial from "@/layouts/Editorial.astro";
+import ReadingList from "@/components/ReadingList.astro";
+import { blog } from "@/editorial";
+export function getStaticPaths() {
+  return blog.length ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<Editorial
+  title="Blog"
+  subtitle="We write about the choices behind our experiments, the mistakes that changed our minds and the questions we’re still working on."
+  ><a
+    style="display:inline-block;margin-bottom:1.5rem;color:var(--green)"
+    href="/rss.xml">Subscribe to lab updates via RSS ↗</a
+  ><ReadingList entries={blog} /></Editorial
+>

@@ -1,29 +1,13 @@
 ---
-import SiteLayout from "@/layouts/SiteLayout.astro";
+import ResearchLayout from "@/layouts/ResearchLayout.astro";
 import { SITE } from "@/config";
 ---
 
-<SiteLayout
+<ResearchLayout
   title="Security — Najd Research"
   description="Security reporting and responsible disclosure for Najd Research."
 >
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="page-shell header-inner">
-      <a class="wordmark" href="/" aria-label="Najd Research home"
-        ><img
-          class="wordmark-logo"
-          src="/logo.webp"
-          alt=""
-          width="96"
-          height="49"
-        /><span>Najd Research</span></a
-      ><nav aria-label="Primary navigation">
-        <a href="/">Home</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="document-shell page-shell">
+  <article class="document-shell page-shell">
     <header class="document-hero">
       <p class="kicker">POLICY / SECURITY</p><h1>
         Report security issues privately.
@@ -51,12 +35,5 @@ import { SITE } from "@/config";
         good faith.
       </p>
     </article>
-  </main>
-  <footer>
-    <div class="page-shell document-footer">
-      <p>Najd Research · Riyadh, Saudi Arabia</p><div>
-        <a href="/">Home</a><a href="/privacy">Privacy</a>
-      </div>
-    </div>
-  </footer>
-</SiteLayout>
+  </article>
+</ResearchLayout>

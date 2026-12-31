@@ -1,0 +1,158 @@
+---
+// Two strands meet at the same point when the test cases travel with the finding.
+const strands = Array.from({ length: 36 }, (_, i) => {
+  const t = i / 35;
+  return `M0 0 C 100 ${-134 * t} 146 ${-174 + 180 * t} 263 -116`;
+});
+---
+
+<figure aria-label="How sharing a finding helps the next team">
+  <svg viewBox="0 0 620 355" aria-hidden="true" fill="none">
+    <defs>
+      <g id="strand"
+        >{
+          strands.map(d => (
+            <path d={d} stroke="currentColor" stroke-width="1.15" />
+          ))
+        }</g
+      >
+      <g id="node"
+        ><circle r="11" stroke="currentColor" fill="var(--ink)"></circle><circle
+          r="4"
+          fill="currentColor"></circle></g
+      >
+    </defs>
+    <g transform="translate(47 293)" color="#eee7d4">
+      <use href="#strand"></use>
+      <use href="#node"></use>
+      <use href="#node" x="263" y="-116"></use>
+    </g>
+    <g class="next" color="var(--green-bright)">
+      <use href="#strand"></use>
+      <use href="#node" x="263" y="-116"></use>
+      <use class="restart" href="#node"></use>
+      <text x="263" y="-145" text-anchor="end" fill="currentColor" class="reuse"
+        >Team 2 tests a fix</text
+      >
+      <text
+        x="263"
+        y="-145"
+        text-anchor="end"
+        fill="currentColor"
+        class="restart">Team 2 starts over</text
+      >
+    </g>
+    <text x="290" y="129" text-anchor="end" fill="#eee7d4"
+      >Team 1 finds a flaw</text
+    >
+    <g class="reuse">
+      <path d="M310 196v32" stroke="var(--nr-color-gold)"></path>
+      <path
+        d="M310 166l11 11 -11 11 -11 -11Z"
+        fill="var(--nr-color-gold)"
+        stroke="var(--ink)"
+        stroke-width="3"></path>
+      <text x="310" y="253" text-anchor="middle" fill="var(--nr-color-gold)"
+        >Shared test cases</text
+      >
+    </g>
+  </svg>
+  <figcaption>
+    <fieldset>
+      <legend class="sr-only">Compare how teams build on a discovery</legend>
+      <label
+        ><input type="radio" name="sharing" checked class="sr-only" />With
+        shared tests</label
+      >
+      <label
+        ><input
+          type="radio"
+          name="sharing"
+          value="restart"
+          class="sr-only"
+        />Starting over</label
+      >
+    </fieldset>
+    <p class="reuse">
+      The next team can start with the cases the model got wrong.
+    </p>
+    <p class="restart">
+      Without the test cases, the next team has to recreate the failure.
+    </p>
+  </figcaption>
+</figure>
+<style>
+  figure {
+    width: 100%;
+    max-width: 42rem;
+    justify-self: center;
+    container-type: inline-size;
+  }
+  svg {
+    width: 100%;
+    display: block;
+  }
+  text {
+    font: 500 18px var(--font-mono);
+    letter-spacing: 0.015em;
+  }
+  .next {
+    transform: translate(310px, 177px);
+  }
+  .restart {
+    display: none;
+  }
+  figure:has([value="restart"]:checked) .reuse {
+    display: none;
+  }
+  figure:has([value="restart"]:checked) .restart {
+    display: block;
+  }
+  figure:has([value="restart"]:checked) .next {
+    transform: translate(310px, 293px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .next {
+      transition: transform 0.55s ease-in-out;
+    }
+  }
+  fieldset {
+    display: flex;
+    justify-content: center;
+    gap: 1.15rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  label {
+    font: 500 clamp(0.69rem, 2.7cqw, 0.83rem) var(--font-mono);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    color: #ced6d0;
+  }
+  label:has(:checked) {
+    color: var(--green-bright);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  label:has(:focus-visible) {
+    outline: 1px solid var(--green-bright);
+    outline-offset: 2px;
+  }
+  p {
+    text-align: center;
+    font: 400 clamp(1rem, 3.6cqw, 1.22rem)/1.3 var(--font-serif);
+    color: #e0e8e1;
+    min-height: 2.6em;
+    text-wrap: balance;
+    max-width: 39ch;
+    margin: 0.5rem auto 0;
+  }
+  @container (max-width:410px) {
+    text {
+      font-size: 20px;
+    }
+  }
+</style>

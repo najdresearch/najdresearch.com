@@ -1,0 +1,100 @@
+---
+import Editorial from "@/layouts/Editorial.astro";
+import ReadingList from "@/components/ReadingList.astro";
+import { research, blog, projects, resources } from "@/editorial";
+
+const dataset = "https://huggingface.co/datasets/najdresearch/";
+---
+
+<Editorial
+  title="Research library"
+  subtitle="Explore the datasets and benchmarks behind our evaluations."
+>
+  <div class="jump">
+    {
+      [
+        ...(research.length ? [["problems", "Open problems"]] : []),
+        ...(blog.length ? [["notes", "Research notes"]] : []),
+        ["datasets", "Datasets"],
+        ["benchmarks", "Benchmarks"],
+      ].map(([id, label]) => <a href={"#" + id}>{label} ↓</a>)
+    }
+  </div>
+  {
+    research.length > 0 && (
+      <section id="problems">
+        <>
+          <h2>Open problems</h2>
+          <ReadingList entries={research} />
+        </>
+      </section>
+    )
+  }
+  {
+    blog.length > 0 && (
+      <section id="notes">
+        <>
+          <h2>Research notes</h2>
+          <ReadingList entries={blog} />
+        </>
+      </section>
+    )
+  }
+  <section id="datasets">
+    <h2>Datasets</h2><ReadingList
+      entries={[
+        {
+          category: "Hugging Face",
+          title: "Arabic Riddles",
+          summary:
+            "Explore the clues that make an Arabic riddle easy for a person and difficult for a model.",
+          href: dataset + "arabic-riddles",
+        },
+        {
+          category: "Hugging Face",
+          title: "Najd Legacy 31",
+          summary:
+            "Inspect the source collection and its dataset card before reusing examples.",
+          href: dataset + "najd-legacy-31",
+        },
+        ...resources.filter(p => p.id === "datasets"),
+      ]}
+    />
+  </section>
+  <section id="benchmarks">
+    <h2>Benchmarks</h2><ReadingList
+      entries={[
+        {
+          category: "Test data",
+          title: "Najd Benchmark",
+          summary: "Read the questions behind the evaluation on Hugging Face.",
+          href: dataset + "najd-benchmark",
+        },
+        ...resources.filter(p => p.id === "evals"),
+        ...projects.filter(p => p.id === "arena"),
+      ]}
+    />
+  </section>
+  <div class="jump">
+    <a href="/join/">Work with us →</a><a href="/updates/">Research updates →</a
+    >
+  </div>
+</Editorial>
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    color: var(--green);
+    font: 500 0.88rem var(--font-mono);
+  }
+  section {
+    scroll-margin-top: 6rem;
+    margin: 4rem 0;
+  }
+  h2 {
+    font: 460 clamp(2.2rem, 4vw, 3.6rem)/1.1 var(--font-serif);
+    letter-spacing: -0.05em;
+    margin-bottom: 1.6rem;
+  }
+</style>

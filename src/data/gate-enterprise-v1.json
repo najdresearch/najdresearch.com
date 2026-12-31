@@ -1,0 +1,272 @@
+{
+  "id": "gate-enterprise-v1",
+  "ranked": false,
+  "source": "Hami Gate enterprise workflows",
+  "sourceSha256": "9507f1fe0b0c0ba2971052bd956c10d3d0a5e9039abb91e8d825a959b953e245",
+  "rows": [
+    {
+      "scope": "All",
+      "mode": "numbered",
+      "answers": {
+        "hits": 1,
+        "total": 24
+      },
+      "values": {
+        "hits": 1,
+        "total": 32
+      }
+    },
+    {
+      "scope": "All",
+      "mode": "semantic",
+      "answers": {
+        "hits": 7,
+        "total": 24
+      },
+      "values": {
+        "hits": 29,
+        "total": 32
+      }
+    },
+    {
+      "scope": "ar",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 12
+      },
+      "values": {
+        "hits": 0,
+        "total": 16
+      }
+    },
+    {
+      "scope": "ar",
+      "mode": "semantic",
+      "answers": {
+        "hits": 3,
+        "total": 12
+      },
+      "values": {
+        "hits": 14,
+        "total": 16
+      }
+    },
+    {
+      "scope": "en",
+      "mode": "numbered",
+      "answers": {
+        "hits": 1,
+        "total": 12
+      },
+      "values": {
+        "hits": 1,
+        "total": 16
+      }
+    },
+    {
+      "scope": "en",
+      "mode": "semantic",
+      "answers": {
+        "hits": 4,
+        "total": 12
+      },
+      "values": {
+        "hits": 15,
+        "total": 16
+      }
+    },
+    {
+      "scope": "jevk5",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 12
+      },
+      "values": {
+        "hits": 0,
+        "total": 16
+      }
+    },
+    {
+      "scope": "jevk5",
+      "mode": "semantic",
+      "answers": {
+        "hits": 0,
+        "total": 12
+      },
+      "values": {
+        "hits": 14,
+        "total": 16
+      }
+    },
+    {
+      "scope": "qwen",
+      "mode": "numbered",
+      "answers": {
+        "hits": 1,
+        "total": 12
+      },
+      "values": {
+        "hits": 1,
+        "total": 16
+      }
+    },
+    {
+      "scope": "qwen",
+      "mode": "semantic",
+      "answers": {
+        "hits": 7,
+        "total": 12
+      },
+      "values": {
+        "hits": 15,
+        "total": 16
+      }
+    },
+    {
+      "scope": "hr",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 0,
+        "total": 8
+      }
+    },
+    {
+      "scope": "hr",
+      "mode": "semantic",
+      "answers": {
+        "hits": 2,
+        "total": 4
+      },
+      "values": {
+        "hits": 8,
+        "total": 8
+      }
+    },
+    {
+      "scope": "support",
+      "mode": "numbered",
+      "answers": {
+        "hits": 1,
+        "total": 4
+      },
+      "values": {
+        "hits": 1,
+        "total": 4
+      }
+    },
+    {
+      "scope": "support",
+      "mode": "semantic",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 1,
+        "total": 4
+      }
+    },
+    {
+      "scope": "clinic",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 0,
+        "total": 4
+      }
+    },
+    {
+      "scope": "clinic",
+      "mode": "semantic",
+      "answers": {
+        "hits": 2,
+        "total": 4
+      },
+      "values": {
+        "hits": 4,
+        "total": 4
+      }
+    },
+    {
+      "scope": "procurement",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 0,
+        "total": 4
+      }
+    },
+    {
+      "scope": "procurement",
+      "mode": "semantic",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 4,
+        "total": 4
+      }
+    },
+    {
+      "scope": "service",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 0,
+        "total": 4
+      }
+    },
+    {
+      "scope": "service",
+      "mode": "semantic",
+      "answers": {
+        "hits": 1,
+        "total": 4
+      },
+      "values": {
+        "hits": 4,
+        "total": 4
+      }
+    },
+    {
+      "scope": "security",
+      "mode": "numbered",
+      "answers": {
+        "hits": 0,
+        "total": 4
+      },
+      "values": {
+        "hits": 0,
+        "total": 8
+      }
+    },
+    {
+      "scope": "security",
+      "mode": "semantic",
+      "answers": {
+        "hits": 2,
+        "total": 4
+      },
+      "values": {
+        "hits": 8,
+        "total": 8
+      }
+    }
+  ]
+}

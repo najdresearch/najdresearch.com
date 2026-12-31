@@ -1,0 +1,125 @@
+---
+import { arenaRoot } from "@/editorial";
+import { measures } from "@/gate-study";
+---
+
+<section class="block" id="results" aria-labelledby="gate-results">
+  <small class="section-number">Najd Arena · Unranked study</small>
+  <h2 id="gate-results">Benchmark results</h2>
+  <p>
+    Hami Gate restored most required details. The assistant sometimes used the
+    right name but gave the wrong instructions.
+  </p>
+  <p><a href={arenaRoot + "benchmarks/pii"}>Explore the study on Najd Arena ↗</a></p>
+  <div class="measures">
+    {
+      measures.map(({ label, hits, total }) => (
+        <div class="measure">
+          <h3>{label}</h3>
+          <div class="score">
+            <>
+              <strong>{((100 * hits) / total).toFixed(1)}%</strong>
+              <span>
+                {hits} of {total}
+              </span>
+            </>
+          </div>
+          <div class="strip" aria-hidden="true">
+            {Array.from({ length: total }, (_, i) => (
+              <i class:list={{ hit: i < hits }} />
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="study">
+    <p>
+      Najd Arena tested realistic aliases in six fictional Arabic and English
+      workflows with two local Qwen models. The study covered Hami Gate only and
+      excluded the Chrome extension.
+    </p>
+    <a href="/hami/gate-enterprise-v1.json" download
+      >Download results (JSON) ↓</a
+    >
+  </div>
+</section>
+<style>
+  #results h2 {
+    margin: 1.1rem 0 1rem;
+  }
+  #results > p {
+    max-width: 68ch;
+  }
+  .measures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 6rem);
+    margin-block: 2rem;
+  }
+  .measure {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    --series: var(--green);
+  }
+  .measure:last-child {
+    --series: var(--nr-color-clay);
+  }
+  #results h3 {
+    font-size: clamp(1.45rem, 2vw, 1.9rem);
+  }
+  .score {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 1rem 0 0.65rem;
+  }
+  strong {
+    font: 450 clamp(3.2rem, 5vw, 5rem)/1 var(--font-serif);
+    letter-spacing: -0.045em;
+    color: var(--series);
+  }
+  span,
+  a {
+    font: 500 0.85rem/1.5 var(--font-mono);
+  }
+  .strip {
+    display: flex;
+    gap: clamp(2px, 0.26vw, 5px);
+  }
+  i {
+    height: 1.7rem;
+    flex: 1;
+    border: 1px solid var(--nr-color-silk);
+  }
+  .hit {
+    background: var(--series);
+    border-color: var(--series);
+  }
+  .study {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+  #results .study p {
+    margin: 0;
+    max-width: 76ch;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  a {
+    flex-shrink: 0;
+  }
+  @media (max-width: 760px) {
+    .measures {
+      grid-template-columns: 1fr;
+    }
+    .study {
+      align-items: start;
+      flex-direction: column;
+    }
+  }
+</style>

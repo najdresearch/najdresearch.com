@@ -1,0 +1,184 @@
+---
+const samples = [
+  [
+    "Mixed",
+    "تواصل مع خالد العتيبي عبر khalid@example.org\nPhone: +966 55 123 4567",
+  ],
+  [
+    "العربية",
+    "تواصل العميل مازن العتيبي من الرياض لطلب كشف الحساب.\nرقم الجوال: ٠٥٥١٢٣٤٥٦٧",
+  ],
+  [
+    "English",
+    "Email: sara@example.org\nClient 203.0.113.42 reported a timeout.",
+  ],
+];
+---
+
+<section id="live" aria-label="Live PII playground" translate="no">
+  <div class="bar">
+    <label for="live-input">Try your text</label>
+    <button id="erase">Clear</button>
+  </div>
+  <textarea
+    id="live-input"
+    rows="3"
+    dir="auto"
+    autocomplete="off"
+    spellcheck="false"
+    autocorrect="off"
+    autocapitalize="off"
+    aria-describedby="local-note"
+    placeholder="Type in Arabic or English…"
+    disabled>{samples[0][1]}</textarea
+  >
+  <div class="presets bar" role="group" aria-label="Example messages">
+    {
+      samples.map(([label, text]) => (
+        <button data-preset={text}>{label}</button>
+      ))
+    }
+  </div>
+  <div class="views" role="group" aria-label="PII treatment">
+    {
+      ["Detect", "Mask", "Replace"].map((mode, i) => (
+        <button data-treatment={mode} aria-pressed={i === 0}>
+          {mode}
+        </button>
+      ))
+    }
+  </div>
+  <div id="live-result" dir="auto" aria-label="Live result" role="region"></div>
+  <div id="summary" role="status">Loading local engine…</div>
+  <div class="foot">
+    <span id="local-note"
+      >Processed on this device · Check for missed details.</span
+    >
+    <button id="copy-result" hidden>Copy</button>
+  </div>
+</section>
+<script is:inline type="module" src="/hami/live.mjs"></script>
+<style>
+  #live {
+    background: #101713;
+    border: 1px solid #ffffff38;
+    padding: clamp(1rem, 2vw, 2rem);
+    color: #f7f7f2;
+    font: 500 0.8rem/1.5 var(--font-mono);
+  }
+  .bar,
+  .foot,
+  .views {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  label {
+    color: #dfc493;
+    margin-right: auto;
+  }
+  button {
+    cursor: pointer;
+    color: #cbd6ce;
+    font: inherit;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+  }
+  button:hover,
+  button:focus-visible {
+    color: white;
+    border-color: #7cdda4;
+  }
+  textarea,
+  #live-result {
+    font:
+      400 clamp(1rem, 1.45vw, 1.28rem)/1.6 system-ui,
+      sans-serif;
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+    width: 100%;
+    min-height: 5rem;
+    max-height: 15rem;
+    overflow: auto;
+  }
+  textarea {
+    color: inherit;
+    margin: 0.55rem 0 0.75rem;
+    resize: vertical;
+    background: #080e0a;
+    border: 1px solid #465449;
+    border-radius: 5px;
+    padding: 0.7rem;
+    outline-offset: 3px;
+  }
+  textarea:focus {
+    outline: 1px solid #7cdda4;
+  }
+  .presets button {
+    border-color: #36463a;
+    border-radius: 20px;
+    font-size: 0.75rem;
+  }
+  .views {
+    margin: 1.15rem 0 0.8rem;
+    border-bottom: 1px solid #37473c;
+    gap: 0.3rem;
+  }
+  .views button {
+    border-radius: 0;
+    padding: 0.55rem 0.8rem;
+  }
+  .views button[aria-pressed="true"] {
+    color: #8aeab0;
+    border-bottom: 2px solid;
+    background: #193426;
+  }
+  #live-result {
+    color: #8aeab0;
+    min-height: 4.5rem;
+  }
+  #live-result[data-detect] {
+    color: #f7f7f2;
+  }
+  #live-result :global(mark) {
+    background: #205137;
+    color: #adffca;
+    border-bottom: 1px solid #7cdda4;
+    border-radius: 3px;
+  }
+  #summary {
+    color: #dfc493;
+    font-size: 0.74rem;
+    overflow-wrap: anywhere;
+    margin-block: 0.75rem;
+  }
+  .foot {
+    border-top: 1px solid #ffffff29;
+    padding-top: 0.7rem;
+    color: #bdc7bf;
+    font-size: 0.7rem;
+    justify-content: space-between;
+  }
+  .foot span {
+    flex: 1;
+    min-width: 9rem;
+  }
+  #copy-result {
+    color: #8aeab0;
+    border-color: #465449;
+  }
+  @media (max-width: 480px) {
+    .views button,
+    .presets button {
+      font-size: 0.7rem;
+      padding: 0.4rem;
+    }
+    .bar {
+      gap: 0.25rem;
+    }
+  }
+</style>

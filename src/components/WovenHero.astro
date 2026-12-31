@@ -1,0 +1,156 @@
+---
+import trip from "../../launches/hami/round-trip.json";
+const examples = trip.examples[0].values.slice(0, 2);
+const stages = ["YOUR PROMPT", "AI SEES", "RESTORED"];
+type Curve = (t: number) => string;
+const strands = (n: number, curve: Curve) =>
+  Array.from({ length: n }, (_, i) => curve((2 * i) / (n - 1) - 1));
+const sections = [
+  strands(61, t => `M${300 + t * 198} 0 C${300 + t * 198} 98 300 62 300 133`),
+  strands(
+    61,
+    t =>
+      `M300 133 C300 176 ${300 + t * 222} 154 ${300 + t * 222} 220 S300 264 300 307`
+  ),
+  strands(
+    61,
+    t => `M300 307 C300 378 ${300 + t * 198} 342 ${300 + t * 198} 440`
+  ),
+];
+---
+
+<button
+  type="button"
+  class="loom"
+  data-loom
+  aria-label="Switch between name and email examples"
+  aria-describedby="swap-description"
+>
+  <svg viewBox="0 0 600 440" aria-hidden="true">
+    {
+      sections.map((paths, k) => (
+        <g class:list={["threads", { gold: k === 1 }]}>
+          {paths.map(d => (
+            <path d={d} />
+          ))}
+        </g>
+      ))
+    }
+    {
+      [133, 307].map(y => (
+        <g transform={`translate(300 ${y})`}>
+          <circle r="30" fill="#101d19" stroke="#9ebdaf" stroke-width="1" />
+          <image
+            x="-17"
+            y="-16"
+            width="34"
+            height="32"
+            href="/brand/hami-icon-white.svg"
+          />
+        </g>
+      ))
+    }
+    {
+      examples.map(([, original, alias], i) => (
+        <g data-example style={i ? "display:none" : ""}>
+          {[original, alias, original].map((word, j) => {
+            const w = Math.max(172, word.length * 12 + 34);
+            return (
+              <g transform={`translate(300 ${48 + 172 * j})`}>
+                <rect x={-w / 2} y="-34" width={w} height="64" fill="#101d19" />
+                <text class="stage" text-anchor="middle" y="-10">
+                  {stages[j]}
+                </text>
+                <text text-anchor="middle" y="16">
+                  {word}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+  </svg>
+</button>
+<span id="swap-description" class="sr-only">
+  {
+    examples
+      .map(
+        ([, a, b]) =>
+          `Hami replaces ${a} with ${b} and restores it in the reply.`
+      )
+      .join(" ")
+  }
+</span>
+<script>
+  for (const root of document.querySelectorAll<HTMLButtonElement>(
+    "[data-loom]"
+  )) {
+    const examples = root.querySelectorAll<SVGGElement>("[data-example]");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let current = 0;
+    function swap() {
+      examples[current].style.display = "none";
+      current = (current + 1) % examples.length;
+      examples[current].style.display = "";
+      if (motion.matches) return;
+      root.querySelectorAll(".threads").forEach((band, i) => {
+        band.getAnimations().forEach(a => a.cancel());
+        band.animate([{ opacity: 1 }, { opacity: 0.56 }, { opacity: 1 }], {
+          duration: 490,
+          delay: i * 185,
+          easing: "ease-in-out",
+        });
+      });
+      examples[current].animate([{ opacity: 0.65 }, { opacity: 1 }], {
+        duration: 260,
+      });
+    }
+    root.addEventListener("pointerenter", e => {
+      if (e.pointerType === "mouse") swap();
+    });
+    root.addEventListener("click", swap);
+  }
+</script>
+<style>
+  .loom:focus-visible {
+    outline: 3px solid #ffd18e;
+    outline-offset: 5px;
+  }
+  .loom {
+    display: block;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    width: 100%;
+    max-width: 39rem;
+    justify-self: center;
+    min-width: 0;
+    color: #fbf8ef;
+    text-align: center;
+  }
+  .loom svg {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+  .threads {
+    fill: none;
+    stroke: #8eddb6;
+    stroke-width: 1.55;
+  }
+  .threads.gold {
+    stroke: #ffc681;
+  }
+  text {
+    fill: #fff9ea;
+    font: 500 19px var(--nr-font-mono, monospace);
+    letter-spacing: 0.025em;
+  }
+  .stage {
+    font-size: 15px;
+    fill: #b8d7c3;
+    letter-spacing: 0.1em;
+  }
+</style>

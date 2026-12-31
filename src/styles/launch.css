@@ -1,0 +1,278 @@
+/* Shared by research announcements. Global site tokens own colors and type. */
+.launch {
+  --space: clamp(3.5rem, 6vw, 6.5rem);
+  --measure: 58ch;
+  --gutter: clamp(2rem, 6vw, 7rem);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+}
+.launch :is(.split, .chapter) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.launch :is(.split, .block) {
+  padding-block: var(--space);
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 1rem;
+}
+.launch .split {
+  align-items: center;
+}
+.launch .chapter {
+  margin-top: 1.3rem;
+}
+.launch .analysis {
+  margin-top: 3rem;
+}
+.launch h2,
+.launch h3 {
+  font-family: var(--font-serif);
+  font-weight: 470;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.launch h2 {
+  font-size: clamp(2.6rem, 4.4vw, 4.4rem);
+}
+.launch h3 {
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+}
+.launch .metrics h3 {
+  font:
+    500 1.05rem/1.4 Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.launch .split h2 {
+  margin-block: 1.25rem 1.45rem;
+}
+.launch p {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.launch :is(p, h3, summary) + p,
+.launch .note {
+  margin-top: 1.1rem;
+}
+.launch .note,
+.launch figcaption {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.launch a:not(.primary-action) {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+.launch a:not(.primary-action):hover {
+  text-decoration: underline;
+}
+.launch-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  flex-wrap: wrap;
+}
+.launch .launch-actions {
+  margin-block: 1.75rem;
+}
+.launch-actions .primary-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--paper);
+}
+.launch-actions .primary-action:hover {
+  background: var(--paper);
+  color: var(--green);
+}
+.launch :is(summary, small:not(.section-number), code),
+.snippet .row {
+  font: 500 0.78rem/1.6 var(--font-mono);
+}
+.launch details {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+.launch summary {
+  color: var(--green);
+  cursor: pointer;
+  padding: 0.35rem 0;
+}
+.launch summary:hover {
+  text-decoration: underline;
+}
+.launch details code {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 1rem;
+}
+.launch figure {
+  border-block: 1px solid var(--ink);
+  padding-bottom: 1rem;
+}
+.launch figure > div {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.1rem 0;
+}
+.launch figure small,
+.launch .run small {
+  color: var(--ink-soft);
+}
+.launch figcaption {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+.launch table {
+  width: 100%;
+  margin-top: 1rem;
+  text-align: right;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.launch :is(th, td) {
+  padding: 0.85rem 0.7rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.launch tr > :first-child {
+  text-align: left;
+}
+.launch thead th {
+  font: 500 0.78rem/1.4 var(--font-mono);
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+.launch tbody th {
+  font-weight: 500;
+}
+.launch .run {
+  margin-block: 3rem;
+}
+.launch .run h3 {
+  margin-bottom: 0.3rem;
+}
+.launch .public tbody tr:first-child {
+  background: #e1eee4;
+  color: #005329;
+  font-weight: 600;
+}
+.launch .public tbody tr:first-child th {
+  font-weight: 600;
+}
+.launch .snippet {
+  padding: 1rem 1.5rem 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.snippet .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-bottom: 1px solid #ffffff35;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+}
+.snippet button {
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--green-bright);
+}
+.launch pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .launch :is(.chapter, .split) {
+    grid-template-columns: 100%;
+    gap: 1.65rem;
+  }
+  .launch .chapter {
+    gap: 1rem;
+  }
+  .launch .analysis {
+    gap: 1.75rem;
+  }
+  .launch {
+    font-size: 1rem;
+  }
+  .launch .run {
+    margin-block: 2.25rem;
+  }
+  .launch .public thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .launch .public :is(tbody, tr, th) {
+    display: block;
+  }
+  .launch .public tr {
+    padding: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .launch .public tbody th {
+    padding: 0 0 0.45rem;
+    border: 0;
+    font-weight: 650;
+  }
+  .launch .public td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    text-align: right;
+    border: 0;
+    padding: 2px 0;
+    font-size: 0.875rem;
+  }
+  .launch .public td::before {
+    content: attr(data-label);
+    font-weight: 400;
+    text-align: left;
+    color: var(--ink-soft);
+  }
+  .launch :is(th, td) {
+    padding: 0.65rem 0.25rem;
+  }
+  .launch .snippet {
+    padding: 1rem;
+  }
+}
+@media (max-width: 460px) {
+  .launch-actions {
+    gap: 0.85rem;
+  }
+  .launch-actions :is(.primary-action, .text-action) {
+    font-size: 0.66rem;
+  }
+  .launch-actions .primary-action {
+    padding-inline: 0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Highlight at build time. Preserve indentation and wrap long strings on phones. */
+.launch pre.astro-code {
+  font: 400 .89rem/1.7 var(--font-mono);
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  text-align: left;
+  direction: ltr;
+  background: transparent !important;
+}
+.launch pre.astro-code code { font: inherit; color: inherit; }
+.launch details pre.astro-code {
+  padding: 1rem;
+  margin-top: .8rem;
+  background: #101713 !important;
+}

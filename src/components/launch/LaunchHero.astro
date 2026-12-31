@@ -1,0 +1,126 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  description: string;
+  figure: string;
+  caption: string;
+}
+const { label, title, description, figure, caption } = Astro.props;
+---
+
+<section
+  data-nr-theme="ink"
+  class="hero page-shell launch-hero"
+  aria-labelledby="hero-title"
+>
+  <div class="hero-copy">
+    <p class="kicker">{label}</p>
+    <h1 id="hero-title">
+      <slot name="mark">{title}</slot>{
+        Astro.slots.has("accent") && (
+          <Fragment>
+            {" "}
+            <em>
+              <slot name="accent" />
+            </em>
+          </Fragment>
+        )
+      }
+    </h1>
+    <p class="hero-intro">{description}</p>
+    <div class="launch-actions"><slot name="actions" /></div>
+    <slot name="signature" />
+    <div class="caveat"><slot name="limit" /></div>
+  </div>
+  <figure class="landscape-figure">
+    <slot />
+    <figcaption><span>{figure}</span><span>{caption}</span></figcaption>
+  </figure>
+</section>
+<style>
+  .landscape-figure::before {
+    display: none;
+  }
+  .launch-hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+    padding-block: clamp(4rem, 7vw, 7.5rem);
+    gap: clamp(2rem, 5vw, 6rem);
+  }
+  .landscape-figure {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .kicker::before {
+    content: "";
+    width: 1.8rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .hero h1 {
+    font-size: clamp(4.8rem, 8.6vw, 9rem);
+    line-height: 0.95;
+    text-wrap: balance;
+    margin-block: 2.2rem 1.3rem;
+  }
+  .hero-intro {
+    font-size: clamp(1.3rem, 1.86vw, 1.8rem);
+    line-height: 1.32;
+    letter-spacing: -0.016em;
+    max-width: 33ch;
+    color: #e0e4db;
+    margin: 0;
+  }
+  .launch-actions {
+    margin-top: 2rem;
+  }
+  .caveat {
+    font-size: 0.925rem;
+    max-width: 45ch;
+    line-height: 1.55;
+    color: #bbc4bc;
+    margin-top: 1.8rem;
+  }
+  .caveat:empty {
+    display: none;
+  }
+  @media (max-width: 960px) {
+    .launch-hero {
+      grid-template-columns: 100%;
+      gap: 3rem;
+      padding-block: 3rem;
+    }
+    .hero h1 {
+      font-size: clamp(3.25rem, 16.5vw, 6.8rem);
+      margin-block: 1.35rem 0.85rem;
+    }
+    .landscape-figure {
+      max-width: 44rem;
+    }
+    .caveat {
+      margin-top: 1.2rem;
+    }
+    .launch-actions {
+      margin-top: 1.4rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .launch-hero {
+      padding-block: 2.25rem 2rem;
+      gap: 2.1rem;
+    }
+    .hero-intro {
+      font-size: 1.25rem;
+    }
+    .caveat {
+      font-size: 0.85rem;
+    }
+    .kicker {
+      font-size: 0.65rem;
+    }
+    .landscape-figure figcaption {
+      gap: 0.45rem;
+    }
+  }
+</style>

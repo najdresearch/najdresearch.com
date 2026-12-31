@@ -1,0 +1,16 @@
+{
+  "prompt": "I want to send an email to Khalid Alotaibi. Ask him to send the signed contract to hr@company.com by Thursday.",
+  "protectedPrompt": "I want to send an email to Omar Reed. Ask him to send the signed contract to sami.fahad05361@example.com by Thursday.",
+  "changes": [
+    [
+      "Khalid Alotaibi",
+      "Omar Reed"
+    ],
+    [
+      "hr@company.com",
+      "sami.fahad05361@example.com"
+    ]
+  ],
+  "reply": "Dear Omar Reed,\n\nPlease send the signed contract to sami.fahad05361@example.com by Thursday.\n\nBest regards,\n[Your Name]",
+  "restored": "Dear Khalid Alotaibi,\n\nPlease send the signed contract to hr@company.com by Thursday.\n\nBest regards,\n[Your Name]"
+}

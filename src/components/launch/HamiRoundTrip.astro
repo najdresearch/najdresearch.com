@@ -1,0 +1,395 @@
+---
+interface Props {
+  data: {
+    version: string;
+    examples: {
+      lang: string;
+      prompt: string;
+      reply: string;
+      values: string[][];
+      steps: { replace: { output: string }; restore: { output: string } };
+    }[];
+  };
+  logo: string;
+}
+const { data, logo } = Astro.props;
+const labels = [
+  "Your prompt",
+  "AI assistant receives",
+  "AI assistant replies",
+  "Restored on your device",
+];
+function parts(text: string, values: string[][], alias: boolean) {
+  const fields = values.map((row) => row[alias ? 2 : 1]);
+  const pattern = fields
+    .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  return text
+    .split(new RegExp("(" + pattern + ")", "g"))
+    .map((word) => ({ word, field: fields.indexOf(word) }));
+}
+---
+
+<div
+  class="roundtrip"
+  data-trip
+  role="group"
+  aria-label="How Hami protects a contract email"
+>
+  <div class="toolbar">
+    <div class="languages" role="group" aria-label="Example language">
+      {
+        data.examples.map(({ lang }) => (
+          <button data-language={lang} aria-pressed={lang === "en"}>
+            {lang === "en" ? "English" : "Arabic"}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <div aria-live="polite">
+    {
+      data.examples.map((x) => (
+        <div class="flow" data-language-panel={x.lang} hidden={x.lang !== "en"}>
+          {[
+            x.prompt,
+            x.steps.replace.output,
+            x.reply,
+            x.steps.restore.output,
+          ].map((text, i) => {
+            const alias = i === 1 || i === 2;
+            return (
+              <Fragment>
+                <div class:list={["stage", { assistant: alias }]}>
+                  <div class="caption">
+                    <span>0{i + 1}</span>
+                    {labels[i]}
+                  </div>
+                  {/* Keep inline spans adjacent to preserve exact SDK whitespace. */}
+                  <div class="text sample" lang={x.lang} dir="auto">{parts(text, x.values, alias).map(({word, field}) => field < 0 ? word : <mark><bdi>{word}</bdi></mark>)}</div>
+                </div>
+                {(i === 0 || i === 2) && (
+                  <div class:list={["bridge", { back: i === 2 }]}>
+                    <img src={logo} alt="Hami" width="24" height="24" />
+                    {i === 0 ? "Replace" : "Restore"}
+                    <svg viewBox="0 0 180 58" aria-hidden="true" fill="none">
+                      {[0, 1].map((k) =>
+                        Array.from({ length: 12 }, (_, j) => {
+                          const y = 6 + k * 25 + j * 1.9;
+                          return (
+                            <path
+                              d={`M2 ${y} C70 ${y} 95 ${58 - y} 161 ${58 - y}`}
+                              stroke={k ? "#c27234" : "#017658"}
+                              stroke-width=".95"
+                            />
+                          );
+                        }),
+                      )}
+                      <path
+                        d="M163 21L173 29 163 37"
+                        stroke="#163d31"
+                        stroke-width="1.7"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </Fragment>
+            );
+          })}
+          <div class="seal">
+            <img src={logo} alt="Hami" width="30" height="30" />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="legend">
+    Saved AI reply · The mapping stays on your device.
+  </div>
+</div>
+<script>
+  document.querySelectorAll("[data-trip]").forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>("button[data-language]");
+    const panels = root.querySelectorAll<HTMLElement>("[data-language-panel]");
+    for (const button of buttons) {
+      button.onclick = () => {
+        for (const option of buttons)
+          option.setAttribute("aria-pressed", String(option === button));
+        for (const panel of panels)
+          panel.hidden = panel.dataset.languagePanel !== button.dataset.language;
+      };
+    }
+  });
+</script>
+<style>
+  .roundtrip {
+    container-type: inline-size;
+    color: #10261e;
+    line-height: 1.4;
+  }
+  .roundtrip [hidden] {
+    display: none;
+  }
+  .languages,
+  .toolbar,
+  .caption {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .toolbar {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    border-block: 1px solid #c6d0c8;
+    padding: 6px 0;
+  }
+  .legend,
+  .caption,
+  .bridge,
+  .roundtrip button {
+    font: 500 12px/1.5 var(--nr-font-mono);
+  }
+  .legend {
+    color: #476259;
+  }
+  .legend {
+    font-size: 11px;
+    padding: 12px 0;
+    border-top: 1px solid #c6d0c8;
+  }
+  .roundtrip button {
+    border: 0;
+    min-height: 44px;
+    padding: 6px 10px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .roundtrip button:hover {
+    background: #eceee8;
+  }
+  .roundtrip button[aria-pressed="true"] {
+    background: #123b30;
+    color: white;
+  }
+
+  .caption,
+  .bridge {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    gap: 9px;
+  }
+  .bridge img {
+    display: none;
+    filter: invert(1);
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr 20% 1fr;
+    grid-template-areas: "p out a" "r back b";
+    position: relative;
+  }
+  .stage {
+    padding: 32px 0;
+    min-width: 0;
+    --ink: #00634b;
+    --tint: #d2ebde;
+  }
+  .assistant {
+    --ink: #913f1c;
+    --tint: #f7dfc5;
+  }
+  .stage:nth-child(1) {
+    grid-area: p;
+  }
+  .stage:nth-child(3) {
+    grid-area: a;
+  }
+  .stage:nth-child(4) {
+    grid-area: b;
+  }
+  .stage:nth-child(6) {
+    grid-area: r;
+  }
+  .stage:nth-child(1),
+  .stage:nth-child(3) {
+    border-bottom: 1px solid #c6d0c8;
+  }
+  .caption {
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+  .caption span {
+    display: grid;
+    place-items: center;
+    border: 1px solid;
+    border-radius: 50%;
+    width: 29px;
+    height: 29px;
+    font-size: 11px;
+  }
+  .text {
+    font: 430 clamp(17px, 2.1cqw, 23px)/1.48 var(--nr-font-display);
+    letter-spacing: -0.012em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .text[lang="ar"] {
+    font: 21px/1.75 Arial;
+    letter-spacing: 0;
+  }
+  mark {
+    color: var(--ink);
+    background: var(--tint);
+
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  mark {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: bottom;
+  }
+  button:focus-visible {
+    outline: 2px solid #bd682e;
+    outline-offset: 3px;
+  }
+  .bridge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    grid-area: out;
+    color: #23634f;
+    font-size: 11px;
+  }
+  .bridge.back {
+    grid-area: back;
+    color: #95411c;
+  }
+  .bridge svg {
+    width: 82%;
+    overflow: visible;
+  }
+  .back svg {
+    transform: rotate(180deg);
+  }
+  .seal {
+    grid-area: out;
+    place-self: end center;
+    transform: translateY(50%);
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    background: #10281f;
+    border-radius: 50%;
+  }
+  .seal img {
+    width: 30px;
+  }
+  .flow:after {
+    content: "↓";
+    color: #94411c;
+    background: var(--nr-color-paper, #faf9f3);
+    grid-area: a;
+    place-self: end center;
+    transform: translateY(50%);
+    padding: 0 12px;
+    font-size: 20px;
+  }
+  @container (max-width:780px) {
+    .caption {
+      font-size: 10px;
+      gap: 5px;
+    }
+    .caption span {
+      flex-shrink: 0;
+    }
+    .flow {
+      grid-template-columns: 1fr 17% 1fr;
+    }
+    .bridge {
+      font-size: 10px;
+    }
+    .seal {
+      width: 42px;
+      height: 42px;
+    }
+    .seal img {
+      width: 24px;
+    }
+  }
+  @container (max-width:615px) {
+    .flow {
+      display: flex;
+      flex-direction: column;
+    }
+    .seal {
+      display: none;
+    }
+    .bridge img {
+      display: block;
+    }
+    .caption {
+      font-size: 11px;
+    }
+    .stage {
+      padding: 22px 0;
+    }
+    .stage:nth-child(1) {
+      border: 0;
+    }
+    .bridge {
+      flex-direction: row;
+      gap: 12px;
+      justify-content: center;
+    }
+    .bridge svg {
+      width: 100px;
+    }
+    .bridge.back svg {
+      transform: scaleY(-1);
+    }
+    .bridge svg path:last-child {
+      display: none;
+    }
+    .bridge:after {
+      content: "↓";
+      font-size: 18px;
+    }
+    .bridge img {
+      width: 24px;
+    }
+    .flow:after {
+      display: none;
+    }
+    .text {
+      font-size: 20px;
+    }
+    .caption {
+      margin-bottom: 10px;
+    }
+  }
+  @container (max-width:400px) {
+    .toolbar {
+      gap: 0;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+    }
+    .roundtrip button {
+      padding: 5px 9px;
+    }
+    .text {
+      font-size: 18px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    mark {
+      transition: none;
+    }
+  }
+</style>

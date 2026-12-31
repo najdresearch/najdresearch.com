@@ -1,0 +1,23 @@
+---
+import Editorial from "@/layouts/Editorial.astro";
+import ReadingList from "@/components/ReadingList.astro";
+import { updates } from "@/editorial";
+---
+
+<Editorial
+  title="Research updates"
+  subtitle="Project releases and research updates from the lab."
+>
+  <a class="rss" href="/rss.xml">Subscribe via RSS ↗</a>
+  <ReadingList
+    entries={updates.map(e => ({ ...e, title: e.updateTitle ?? e.title }))}
+  />
+</Editorial>
+<style>
+  .rss {
+    display: inline-block;
+    color: var(--green);
+    margin-bottom: 1.6rem;
+    font: 500 0.9rem var(--font-mono);
+  }
+</style>

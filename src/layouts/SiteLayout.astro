@@ -2,18 +2,39 @@
 import { SITE } from "@/config";
 import "@/styles/global.css";
 
+const hami = /^\/(?:blog\/)?hami(?:\/|$)/.test(Astro.url.pathname);
+
 interface Props {
+  article?: {
+    authors?: string[];
+    id: string;
+    title: string;
+    updated?: string;
+    published?: string;
+  };
   title?: string;
   description?: string;
   canonicalURL?: URL;
+  noIndex?: boolean;
+  socialImage?: string;
+  socialAlt?: string;
 }
 
 const {
+  article,
+  socialImage = article
+    ? "/social/" + article.id + ".png"
+    : "/social/research.png",
+  socialAlt = article?.title ??
+    (socialImage.includes("/hami/")
+      ? "Hami by Najd Research"
+      : "Najd Research · Open AI Research in Saudi Arabia"),
   title = SITE.title,
   description = SITE.description,
+  noIndex = false,
   canonicalURL = new URL(Astro.url.pathname, SITE.website),
 } = Astro.props;
-const socialImageURL = new URL("/og.png", SITE.website);
+const socialImageURL = new URL(socialImage, SITE.website);
 const organizationData = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -25,8 +46,27 @@ const organizationData = {
     "@type": "Place",
     name: "Riyadh, Saudi Arabia",
   },
-  sameAs: [SITE.github],
+  "@id": SITE.website + "/#organization",
+  logo: SITE.website + "/brand/najd-avatar-black.png",
+  sameAs: [SITE.github, SITE.x, SITE.huggingFace],
 };
+const org = { "@id": organizationData["@id"] };
+const post = article && {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: article.title,
+  author:
+    article.authors?.map(name =>
+      name === SITE.title ? org : { "@type": "Person", name }
+    ) ?? org,
+  publisher: org,
+  description,
+  image: socialImageURL.href,
+  mainEntityOfPage: canonicalURL.href,
+  datePublished: article.published,
+  dateModified: article.updated,
+};
+const json = (data: unknown) => JSON.stringify(data).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -35,19 +75,53 @@ const organizationData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href={canonicalURL} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={hami ? "/hami/mark.svg" : "/brand/najd-research-icon-black.svg"}
+    />
+    {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Najd Research updates"
+      href="/rss.xml"
+    />
+    {
+      post && (
+        <script is:inline type="application/ld+json" set:html={json(post)} />
+      )
+    }
+    {
+      article?.authors && (
+        <>
+          <meta name="citation_title" content={article.title} />
+          {article.authors.map(name => (
+            <meta name="citation_author" content={name} />
+          ))}
+          {article.published && (
+            <meta
+              name="citation_publication_date"
+              content={article.published.replaceAll("-", "/")}
+            />
+          )}
+          <meta name="citation_public_url" content={canonicalURL} />
+        </>
+      )
+    }
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f7f2" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    {!noIndex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={socialImageURL} />
+    {socialAlt && <meta property="og:image:alt" content={socialAlt} />}
+    {socialAlt && <meta name="twitter:image:alt" content={socialAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -55,7 +129,7 @@ const organizationData = {
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify(organizationData)}
+      set:html={json(organizationData)}
     />
   </head>
   <body>

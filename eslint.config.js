@@ -6,6 +6,15 @@ export default [
   ...tseslint.configs.recommended,
   ...eslintPluginAstro.configs.recommended,
   {
+    files: ["**/*.astro"],
+    languageOptions: {
+      parserOptions: {
+        parser: tseslint.parser,
+        extraFileExtensions: [".astro"],
+      },
+    },
+  },
+  {
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -14,5 +23,12 @@ export default [
     },
   },
   { rules: { "no-console": "error" } },
-  { ignores: ["dist/**", ".astro", "public/pagefind/**"] },
+  { files: ["launches/**/*.mjs"], rules: { "no-console": "off" } },
+  {
+    // The popup loads these classic scripts in sequence. popup.js calls convert.
+    files: ["public/hami/extension/cipher.js"],
+    languageOptions: { sourceType: "script" },
+    rules: { "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^convert$" }] },
+  },
+  { ignores: ["**/.rehearsal/**", "launch-output/**", "public/hami/live.mjs", "**/dist/**", "**/.astro/**", "public/pagefind/**"] },
 ];

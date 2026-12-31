@@ -1,17 +1,18 @@
 @import "tailwindcss";
+@import "./najd-design.css";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/newsreader";
 
 :root {
-  --paper: #f7f7f2;
-  --paper-deep: #e9e9e2;
-  --ink: #0d100e;
-  --ink-soft: #4c534d;
-  --ink-faint: #6f766f;
-  --green: #006c35;
-  --green-bright: #42b978;
+  --paper: var(--nr-color-paper);
+  --paper-deep: var(--nr-color-sand);
+  --ink: var(--nr-color-night);
+  --ink-soft: var(--nr-color-slate);
+  --ink-faint: var(--nr-color-slate);
+  --green: var(--nr-color-palm);
+  --green-bright: var(--nr-color-mint);
   --green-soft: #6b9278;
-  --rule: rgba(13, 16, 14, 0.22);
+  --rule: var(--nr-line);
   --rule-soft: rgba(13, 16, 14, 0.11);
   --page: 88rem;
 }
@@ -20,9 +21,8 @@
   --color-background: var(--paper);
   --color-foreground: var(--ink);
   --color-accent: var(--green);
-  --font-serif: "Newsreader Variable", Newsreader, Georgia, serif;
-  --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: var(--nr-font-display);
+  --font-mono: var(--nr-font-mono);
 }
 
 *,
@@ -43,7 +43,7 @@ body {
   background:
     linear-gradient(rgba(13, 16, 14, 0.025) 1px, transparent 1px), var(--paper);
   background-size: 100% 7rem;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--nr-font-body);
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -71,7 +71,7 @@ a {
 
 a,
 button {
-  outline-color: var(--green-bright);
+  outline-color: var(--nr-focus);
   outline-offset: 4px;
 }
 
@@ -137,7 +137,7 @@ footer {
 
 .header-inner {
   display: flex;
-  min-height: 5.25rem;
+  min-height: var(--nr-nav-height);
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
@@ -145,30 +145,18 @@ footer {
 
 .wordmark {
   display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  font-family: "Newsreader Variable", Newsreader, Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  text-decoration: none;
-}
-
-.wordmark-logo,
-.footer-logo {
-  object-fit: contain;
-  filter: invert(1);
+  flex-shrink: 0;
 }
 
 .wordmark-logo {
-  width: 3.1rem;
-  height: 1.45rem;
+  width: var(--nr-nav-logo);
+  height: auto;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.1rem, 2.5vw, 2.5rem);
+  gap: var(--nr-nav-gap);
 }
 
 nav a {
@@ -198,7 +186,7 @@ nav a::after {
   background: var(--green-bright);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 180ms ease;
+  transition: transform var(--nr-motion-quick) ease;
 }
 
 nav a:hover,
@@ -303,7 +291,8 @@ nav a:focus-visible::after {
 }
 
 .primary-action {
-  padding: 1rem 1.25rem;
+  padding: var(--nr-space-4) 1.25rem;
+  border-radius: var(--nr-radius-control);
   color: var(--paper);
   border: 1px solid var(--green);
   background: var(--green);
@@ -551,20 +540,10 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 1.8rem;
   align-items: start;
   padding-block: 2.8rem 2.2rem;
-}
-
-.footer-logo {
-  width: 4.5rem;
-  height: 2rem;
-}
-
-.footer-name {
-  font-family: "Newsreader Variable", Newsreader, Georgia, serif;
-  font-size: 1.75rem;
 }
 
 .footer-links {
@@ -867,28 +846,6 @@ footer {
     width: min(calc(100% - 2rem), var(--page));
   }
 
-  .header-inner {
-    min-height: auto;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1rem;
-    padding-block: 1.1rem;
-  }
-
-  nav {
-    width: 100%;
-    overflow-x: auto;
-    gap: 1.35rem;
-    padding-bottom: 0.3rem;
-  }
-
-  nav a {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    white-space: nowrap;
-  }
-
   .hero {
     gap: 2.7rem;
     padding-block: 3.5rem 2rem;
@@ -948,7 +905,7 @@ footer {
   }
 
   .footer-grid {
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 1fr;
   }
 
   .footer-links,
@@ -1054,4 +1011,14 @@ footer {
     border-top: 1px solid var(--rule);
     padding-top: 2rem;
   }
+}
+
+.site-header{background:var(--nr-surface)}
+.site-header .nr-nav-link[aria-current]{text-decoration:none}
+.site-header .nr-nav-link[aria-current]::after{transform:scaleX(1);opacity:1}
+@media(max-width:760px){
+  .site-header .header-inner{width:calc(100% - 2 * var(--nr-phone-gutter));min-height:var(--nr-phone-header);gap:0}
+  .site-header .wordmark-logo{width:clamp(144px,43vw,166px)}
+  .site-header .nr-nav-link::after{display:none}
+  .site-header .wordmark{min-height:var(--nr-touch);align-items:center}
 }

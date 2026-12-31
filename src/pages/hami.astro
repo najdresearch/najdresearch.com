@@ -1,0 +1,149 @@
+---
+import { docsUrl, local, storeUrl, liveDemo } from "@/hami-links";
+import ResearchLayout from "@/layouts/ResearchLayout.astro";
+import ContractDemo from "@/components/launch/ContractDemo.astro";
+import WovenHero from "@/components/WovenHero.astro";
+import LaunchHero from "@/components/launch/LaunchHero.astro";
+import HamiFlow from "@/components/launch/HamiFlow.astro";
+import HamiComponents from "@/components/launch/HamiComponents.astro";
+import GateResults from "@/components/launch/GateResults.astro";
+import "@/styles/launch.css";
+const storeLabel = local
+  ? "Preview for Chrome →"
+  : "View in Chrome Web Store ↗";
+---
+
+<ResearchLayout
+  navigation={[
+    ["/hami/", "Overview", "01"],
+    [docsUrl, "Developers", "02"],
+    ["#chrome", "How it works", ""],
+    ["#results", "Benchmarks", ""],
+    ["#roadmap", "What’s next", ""],
+  ]}
+  socialImage="/hami/preview.png"
+  title="Hami · Najd Research"
+  description="Replace personal details before you send a prompt to ChatGPT or Gemini. Restore them locally in the reply."
+>
+  <LaunchHero
+    label="PII protection for AI chat"
+    title="Hami"
+    description="Hami replaces names and contact details before you send a prompt, then restores them in the reply."
+    figure="IDENTITY SWAP"
+    caption="ON DEVICE"
+  >
+    <img
+      slot="mark"
+      src="/brand/hami-lockup-white.svg"
+      alt="Hami"
+      style="display:block;height:1.2em;width:auto;max-width:100%;object-fit:contain;object-position:left"
+    />
+    <Fragment slot="actions">
+      {
+        storeUrl ? (
+          <a class="nr-action" href={storeUrl}>
+            {storeLabel}
+          </a>
+        ) : (
+          <a class="nr-action" href="#email-demo">
+            {liveDemo ? "Try the demo ↓" : "Explore the example ↓"}
+          </a>
+        )
+      }
+      {
+        storeUrl ? (
+          <a class="text-action" href="#email-demo">
+            {liveDemo ? "Try the demo ↓" : "Explore the example ↓"}
+          </a>
+        ) : (
+          <a class="text-action" href={liveDemo ? "#chrome" : docsUrl}>
+            {liveDemo ? "How it works" : "Developer guide ↗"}
+          </a>
+        )
+      }
+    </Fragment>
+    <Fragment slot="limit"
+      >Use fictional data. Detection can miss details.</Fragment
+    >
+    <WovenHero />
+  </LaunchHero>
+  <div class="page-shell launch">
+    {liveDemo ? <section class="chat-block block" aria-label="Interactive demo">
+      <h2>Try Hami</h2>
+      <p>Edit the prompt to see what the AI assistant receives.</p>
+      <ContractDemo />
+    </section> : <div id="email-demo"></div>}
+    <section id="chrome" class="block">
+      <small class="section-number"
+        >Chrome 116+ · {
+          local
+            ? "Local preview"
+            : storeUrl
+              ? "Available in the Chrome Web Store"
+              : "Chrome extension coming soon"
+        }</small
+      >
+      <h2>How it works</h2>
+      <HamiFlow />
+      <div class="links">
+        <a href="/hami/privacy/">Privacy</a><a href="/hami/support/">Support</a
+        ><a href={docsUrl}>Developer guide ↗</a>
+      </div>
+    </section>
+    <HamiComponents />
+    <GateResults />
+    <section class="split" id="roadmap" aria-labelledby="roadmap-title">
+      <div>
+        <small class="section-number">What’s next</small>
+        <h2 id="roadmap-title">Before you hit send</h2>
+        <p>
+          Today, Hami for Chrome helps you keep personal information out of AI
+          prompts. We want to give you the same control when you write to
+          another person.
+        </p>
+      </div>
+      <div class="plans">
+        <small class="section-number">Proposed for the browser</small>
+        <h3>Catch a secret</h3>
+        <p>
+          Pause before sharing a log with an assistant or colleague so you can
+          remove an exposed API key.
+        </p>
+        <h3>Rethink a reply</h3>
+        <p>
+          Flag hurtful wording in a draft and let you decide what to change
+          before a customer sees it.
+        </p>
+        <a href={docsUrl + "packs/"}>Explore optional SDK filters →</a>
+      </div>
+    </section>
+  </div>
+</ResearchLayout>
+<style>
+  .plans h3 {
+    margin-top: 1.6rem;
+  }
+  .plans a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--green);
+  }
+  #chrome h2 {
+    margin: 1rem 0 2rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin-top: 1.25rem;
+  }
+</style>
+
+<style>
+  .chat-block > p {
+    margin: 0.8rem 0 1.6rem;
+  }
+  .chat-block :global(#email-demo) {
+    scroll-margin-top: 6rem;
+  }
+</style>

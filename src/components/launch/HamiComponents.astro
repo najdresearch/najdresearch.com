@@ -1,0 +1,123 @@
+---
+import { docsUrl, storeUrl, local } from "@/hami-links";
+const routes = [
+  [
+    "Browser",
+    "Hami Chrome",
+    "Review personal details before sending a prompt.",
+    local ? "/hami/chrome/" : storeUrl || "#chrome",
+    "M3 5h26v22H3zM3 11h26M7 8h1m3 0h1M10 18h12m-12 4h8",
+  ],
+  [
+    "Developers",
+    "Hami SDK",
+    "Detect and replace personal details in Python or JavaScript.",
+    docsUrl + "#quickstart",
+    "M10 8l-8 8 8 8M22 8l8 8-8 8M19 4l-6 24",
+  ],
+  [
+    "AI applications",
+    "Hami Gate",
+    "Route an OpenAI-compatible client through a local gateway.",
+    docsUrl + "gate/",
+    "M2 10h25l-5-5m5 5-5 5M30 22H5l5-5m-5 5 5 5",
+  ],
+  [
+    "Customization",
+    "Hami Packs",
+    "Block known secret patterns or mask internal terms.",
+    docsUrl + "packs/",
+    "M3 7h7m5 0h14M3 16h16m5 0h5M3 25h4m5 0h17M10 4h5v6h-5zM19 13h5v6h-5zM7 22h5v6H7z",
+  ],
+];
+---
+
+<section class="block" id="components">
+  <h2>Where can you use Hami?</h2>
+  <div class="routes">
+    {
+      routes.map(([use, name, description, href, path]) => (
+        <a href={href}>
+          <div class="context">
+            <svg
+              viewBox="0 0 32 32"
+              aria-hidden="true"
+              stroke="currentColor"
+              stroke-width="1.7"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d={path} />
+            </svg>
+            {use}
+          </div>
+          <h3>
+            {name} <span aria-hidden="true">↗</span>
+          </h3>
+          <p>{description}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>
+<style>
+  .routes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.5vw, 3rem);
+    margin-top: 2rem;
+  }
+  #components a {
+    display: block;
+    text-decoration: none;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.35rem;
+    color: var(--ink);
+  }
+  .context {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font: 500 0.76rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green);
+  }
+  svg {
+    width: 1.55rem;
+  }
+  #components h3 {
+    margin: 1.2rem 0 0.65rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(1.55rem, 2.15vw, 2.1rem);
+  }
+  #components p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  span {
+    font: 400 1rem var(--font-mono);
+    color: var(--green);
+  }
+  #components a:is(:hover, :focus-visible) {
+    color: var(--green);
+    border-color: currentColor;
+  }
+  @media (max-width: 980px) {
+    .routes {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .routes {
+      grid-template-columns: 1fr;
+    }
+    #components h3 {
+      margin: 0.65rem 0 0.3rem;
+    }
+  }
+</style>

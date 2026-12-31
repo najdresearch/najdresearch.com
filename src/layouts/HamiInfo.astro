@@ -1,0 +1,45 @@
+---
+import ResearchLayout from "./ResearchLayout.astro";
+import { docsUrl } from "@/hami-links";
+const { title, description } = Astro.props;
+---
+
+<ResearchLayout
+  title={title + " · Najd Research"}
+  description={description}
+  navigation={[
+    ["/hami/", "Hami", ""],
+    [docsUrl, "Developers", ""],
+    ["/hami/privacy/", "Privacy", ""],
+    ["/hami/support/", "Support", ""],
+  ]}
+>
+  <article class="page-shell">
+    <a href="/hami/">← Hami for Chrome</a>
+    <h1>{title}</h1><p>{description}</p><slot />
+  </article>
+</ResearchLayout>
+<style>
+  article {
+    max-width: 790px;
+    padding-block: clamp(2rem, 6vw, 5rem);
+    line-height: 1.75;
+    font-size: 1.08rem;
+  }
+  h1,
+  article :global(h2) {
+    font: 470 clamp(3rem, 6vw, 5rem)/1.05 var(--font-serif);
+    letter-spacing: -0.04em;
+    margin: 2rem 0 1rem;
+  }
+  article :global(h2) {
+    font-size: 2rem;
+  }
+  article :global(a) {
+    color: var(--green);
+    text-decoration: underline;
+  }
+  article :global(p) {
+    margin: 1rem 0;
+  }
+</style>

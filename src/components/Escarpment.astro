@@ -1,0 +1,89 @@
+---
+import { escarpment } from "./escarpment.mjs";
+---
+
+<figure class="terrain">
+  <button
+    type="button"
+    data-training
+    aria-label="Follow the research paths"
+    aria-describedby="training-context"
+  >
+    <svg viewBox="0 90 572 570" aria-hidden="true" set:html={escarpment()} />
+  </button>
+  <figcaption class="sr-only" id="training-context">
+    One research path reaches a shared contribution. Three new paths branch from
+    it, illustrating how others can build on the discovery.
+  </figcaption>
+</figure>
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-training]");
+  if (button) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const paths = button.querySelectorAll<SVGPathElement>(
+      "[data-branch] path[pathLength]"
+    );
+    function follow() {
+      if (reduced.matches || button?.querySelector("[data-highlight]")) return;
+      for (const path of paths) {
+        const highlight = path.cloneNode(false) as SVGPathElement;
+        highlight.dataset.highlight = "";
+        highlight.setAttribute("stroke", "#fff9db");
+        highlight.setAttribute("stroke-width", "2.6");
+        highlight.setAttribute("stroke-linecap", "round");
+        highlight.setAttribute("stroke-dasharray", "0.28 1");
+        path.after(highlight);
+        const motion = highlight.animate(
+          [{ strokeDashoffset: "0.28" }, { strokeDashoffset: "-1" }],
+          { duration: 1050, easing: "ease-in-out" }
+        );
+        motion.onfinish = motion.oncancel = () => highlight.remove();
+      }
+    }
+    button.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") follow();
+    });
+    button.addEventListener("focus", () => {
+      if (button.matches(":focus-visible")) follow();
+    });
+    button.addEventListener("click", follow);
+  }
+</script>
+<style>
+  .terrain {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 34rem;
+    justify-self: center;
+  }
+  button {
+    display: block;
+    position: relative;
+    padding: 0;
+    background: transparent;
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    color: #102f26;
+  }
+  button:focus-visible {
+    outline: 3px solid #ffd18e;
+    outline-offset: 5px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    font-family: var(--font-serif);
+  }
+  svg :global(path[fill="none"]:not(g path)) {
+    opacity: 0.8;
+  }
+  svg :global(text:first-of-type) {
+    font-family: var(--nr-font-mono, monospace);
+  }
+  svg :global(text:last-of-type) {
+    font-family: var(--font-serif);
+    font-size: 20px;
+  }
+</style>

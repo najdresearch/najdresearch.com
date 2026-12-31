@@ -1,0 +1,45 @@
+---
+import type { blog } from "@/editorial";
+const { entry } = Astro.props as { entry: (typeof blog)[number] };
+---
+
+<section aria-label="Research record" class="record">
+  {
+    [
+      ["Finding", entry.learned],
+      ["Limitation", entry.limits],
+      ["Try next", entry.reuse],
+    ].map(([label, text]) => (
+      <div>
+        <strong>{label}</strong>
+        {text}
+      </div>
+    ))
+  }
+  <a href="/join/">Share a result or a correction →</a>
+</section>
+<style>
+  .record {
+    max-width: 720px;
+    margin: 3rem 0 1rem;
+    font: 400 1rem/1.55 var(--font-sans, sans-serif);
+    color: var(--ink);
+  }
+  .record div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 0.45rem;
+    border-top: 1px solid var(--rule);
+    padding: 1rem 0;
+  }
+  .record strong,
+  .record a {
+    color: var(--green);
+    font: 500 0.8rem/1.7 var(--font-mono);
+  }
+  @media (max-width: 550px) {
+    .record div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

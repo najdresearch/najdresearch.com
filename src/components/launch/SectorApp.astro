@@ -1,0 +1,369 @@
+---
+interface Props {
+  sector: string;
+  input: string;
+  method: string;
+  result: string;
+}
+const { sector, input, method, result } = Astro.props;
+const screens: Record<string, string[]> = {
+  Healthcare: [
+    "Clinic schedule",
+    "Outpatient care",
+    "Follow-up visit",
+    "Patient note|Mobile",
+    "Scheduler handoff",
+    "M12 3v18M3 12h18",
+  ],
+  Telecom: [
+    "Network operations",
+    "Gateway 03",
+    "Request trace",
+    "Log stream",
+    "Incident report",
+    "M2 12h5l3-8 4 16 3-8h5",
+  ],
+  Government: [
+    "Resident services",
+    "Permits",
+    "Renewal request",
+    "Resident ID|Callback",
+    "Routing queue",
+    "M3 9l9-6 9 6zM5 12v6m7-6v6m7-6v6M3 21h18",
+  ],
+  Education: [
+    "Admissions inbox",
+    "Student services",
+    "Scholarship inquiry",
+    "Message",
+    "Training copy",
+    "M2 9l10-5 10 5-10 5zM6 12v5l6 3 6-3v-5m4-3v8",
+  ],
+  Tourism: [
+    "Front desk",
+    "Reservations",
+    "Guest registration",
+    "Property|Guest|Email",
+    "Registration copy",
+    "M3 5v15m0-4h18v4m0-4v-6H10v6M5 10h3v3H5z",
+  ],
+  Retail: [
+    "Returns desk",
+    "Online store",
+    "Refund request",
+    "Contact",
+    "Assistant request",
+    "M4 8h16l1 13H3zM8 10V6a4 4 0 018 0v4",
+  ],
+  Logistics: [
+    "Dispatch board",
+    "Last mile",
+    "Delivery note",
+    "Driver instructions",
+    "Next shift",
+    "M2 6h12v11H2zM14 10h5l3 4v3h-8M8 18a2 2 0 11-4 0m16 0a2 2 0 11-4 0",
+  ],
+  Energy: [
+    "Field operations",
+    "Solar array 04",
+    "Inverter alert",
+    "Crew|Contact",
+    "Contractor ticket",
+    "M14 2L4 14h7l-1 8 10-13h-7z",
+  ],
+  Utilities: [
+    "Service desk",
+    "Water network",
+    "Repair request",
+    "Work order|Phone",
+    "Analytics feed",
+    "M12 2C10 6 5 10 5 15a7 7 0 0014 0C19 10 14 6 12 2Z",
+  ],
+  Banking: [
+    "Payments",
+    "Domestic transfer",
+    "Beneficiary details",
+    "Destination account",
+    "Support ticket",
+    "M2 6h20v13H2zM2 10h20M6 15h4",
+  ],
+  Insurance: [
+    "Claims review",
+    "Medical benefits",
+    "Reimbursement",
+    "Settlement account",
+    "Reviewer copy",
+    "M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6",
+  ],
+  Transport: [
+    "Rail bookings",
+    "Reservations",
+    "Journey details",
+    "Itinerary|Passenger phone",
+    "Route summary",
+    "M5 17V6q0-3 7-3t7 3v11H5zM5 11h14M8 17l-3 4m11-4 3 4M9 14h.1m6 0h.1",
+  ],
+};
+const [name, group, heading, labels, , path] = screens[sector];
+const lines = sector === "Telecom" ? [input] : input.split("\n");
+const fields = lines.map(line => {
+  const prefix =
+    sector === "Telecom" ? "" : (line.match(/^[^:\n]{1,20}: /)?.[0] ?? "");
+  return { prefix, value: line.slice(prefix.length) };
+});
+const action = (
+  {
+    mask: "Mask",
+    spoof: "Replace",
+    prepare: "Alias",
+    remove: "Remove",
+    redact: "Redact",
+  } as Record<string, string>
+)[method];
+const modes = [
+  ["result", action],
+  ["detect", "Detect"],
+  ...(method === "mask" ? [] : [["mask", "Mask"]]),
+  ...(["prepare", "spoof"].includes(method) ? [] : [["replace", "Replace"]]),
+  ["font", "Hami Sans"],
+  ["source", "Original"],
+];
+---
+
+<div class="workbench" data-sector={sector} translate="no" data-method={method} data-source={input} data-result={result}>
+  <div class="protection">
+    <strong><img src="/hami/mark-white.svg" alt="" style="display:inline-block;width:1em;height:1em;vertical-align:-.2em;margin-inline-end:.45em" />Hami</strong>
+    <div class="controls" role="group" aria-label="Protection mode">
+      {modes.map(([id, label], i) => (
+        <button data-display={id} aria-pressed={i === 0}>{label}</button>
+      ))}
+    </div>
+    <span class="local">● On device</span>
+  </div>
+  <div class="application">
+    <div class="appbar">
+      <svg
+        viewBox="0 0 24 24"
+        width="25"
+        height="25"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        aria-hidden="true"><path d={path}></path></svg
+      >
+      <strong>{name}</strong><span>{group}</span>
+    </div>
+    <div class="sheet">
+      <div class="context">
+        {
+          sector === "Healthcare" && (
+            <div class="calendar">
+              {["Sun", "Mon", "Tue", "Wed", "Thu"].map((day, i) => (
+                <span class:list={{ today: i === 2 }}>
+                  {day}
+                  <b>{12 + i}</b>
+                </span>
+              ))}
+            </div>
+          )
+        }
+        {
+          sector === "Telecom" && (
+            <div class="trace">
+              <>
+                <span>Latency · ms</span>
+                <svg viewBox="0 0 300 50" preserveAspectRatio="none">
+                  <path
+                    d="M0 44L16 40 31 44 49 38 60 42 83 40 102 6 112 42 119 30 126 42 156 36 167 41 197 40 211 30 220 41 250 38 266 44 300 39"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                </svg>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Government" && (
+            <div class="steps">
+              <>
+                <b>✓ Submitted</b>
+                <b>02 Review</b>
+                <span>03 Assign</span>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Education" && (
+            <div class="mail">
+              <>
+                <b>RE</b>
+                <div>
+                  Prospective student
+                  <>
+                    <br />
+                    <small>To Admissions · 09:42</small>
+                  </>
+                </div>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Tourism" && (
+            <div class="duo">
+              <>
+                <span>
+                  Arrival<b>14 Mar</b>
+                </span>
+                <span>
+                  Departure<b>16 Mar</b>
+                </span>
+                <span>
+                  Room<b>208</b>
+                </span>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Retail" && (
+            <div class="mail">
+              <>
+                <svg width="44" height="46" viewBox="0 0 48 48">
+                  <>
+                    <path fill="#b98e5e" d="M4 12L24 3l20 9v24L24 45 4 36z" />
+                    <path fill="#e8c89f" d="M4 12l20 9 20-9-20-9z" />
+                    <path fill="#906943" d="M24 21v24l20-9V12z" />
+                  </>
+                </svg>
+                <div>
+                  Canvas tote · Sand
+                  <>
+                    <br />
+                    <small>Order #4721 · SAR 85</small>
+                  </>
+                </div>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Logistics" && (
+            <div class="route">
+              <>
+                <b>Sorting hub</b>
+                <i />
+                <b>Stop 08</b>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Energy" && (
+            <div class="meters">
+              {[68, 78, 84, 32, 74, 79, 87].map((v, i) => (
+                <span>
+                  <i style={"height:" + v + "%"} />
+                  {i + 1}
+                </span>
+              ))}
+            </div>
+          )
+        }
+        {
+          sector === "Utilities" && (
+            <div class="duo">
+              <>
+                <span>
+                  Zone<b>North 04</b>
+                </span>
+                <span>
+                  Priority<b>Urgent</b>
+                </span>
+                <span>
+                  Status<b>Open</b>
+                </span>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Banking" && (
+            <div class="balance">
+              Transfer amount
+              <>
+                <strong>
+                  1,250.00 <small>SAR</small>
+                </strong>
+                <span>•••• 0248 · Pending</span>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Insurance" && (
+            <div class="claim">
+              <>
+                <span>
+                  Visit<b>SAR 400</b>
+                </span>
+                <span>
+                  Co-pay<b>− SAR 80</b>
+                </span>
+                <span>
+                  Eligible<b>SAR 320</b>
+                </span>
+              </>
+            </div>
+          )
+        }
+        {
+          sector === "Transport" && (
+            <div class="ticket">
+              <>
+                <b>07:35</b>
+                <i />
+                <b>11:20</b>
+                <small>Train 104 · Coach 2 · Seat 14A</small>
+              </>
+            </div>
+          )
+        }
+      </div>
+      <div class="record">
+        <strong>{heading}</strong><button data-reset>Reset ↺</button>
+      </div>
+      {
+        fields.map(({ value, prefix }, i) => (
+          <div class="inline-field">
+            <div class="field-title"><span id={sector+i}>{labels.split("|")[i]}</span>
+              <button data-edit aria-expanded="false" aria-controls={sector+"-input-"+i}>Edit original</button>
+            </div>
+            <output dir="auto" aria-labelledby={sector+i} aria-live="off"></output>
+            <textarea hidden id={sector+"-input-"+i} aria-label={"Original "+labels.split("|")[i]}
+              data-prefix={prefix}
+              rows={sector === "Telecom" ? 5 : value.length > 38 ? 2 : 1}
+              dir="auto"
+              spellcheck="false"
+              autocapitalize="off"
+              autocorrect="off"
+              autocomplete="off"
+              disabled
+              set:text={value}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="boundary">
+    <div class="counts" role="status">Starting Hami…</div>
+    <span data-caption></span><button data-copy-result hidden>Copy record</button>
+  </div>
+  {method==="prepare" && <details class="reply" hidden><summary>Show restored reply locally</summary><div dir="auto"></div></details>}
+</div>

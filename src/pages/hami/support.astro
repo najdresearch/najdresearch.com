@@ -1,0 +1,21 @@
+---
+import HamiInfo from "@/layouts/HamiInfo.astro";
+import { SITE } from "@/config";
+---
+
+<HamiInfo
+  title="Hami support"
+  description="Try Hami Extension with fictional plain text before using it for work."
+>
+  <h2>Check the composer</h2>
+  <p>Use Chrome 116 or later. Allow Hami on chatgpt.com or gemini.google.com and reload the page. If the Hami composer is missing, stop before entering sensitive details.</p>
+  <h2>Try a fictional message</h2>
+  <p>In the Hami composer, type “Write a reminder for ada@example.org.” Check the outgoing alias before pressing Enter. Automatic replacement is limited to the Hami composer on these two sites.</p>
+  <h2>An alias stayed in a reply</h2>
+  <p>Hami can only restore aliases it recognizes. Check for spelling changes and verify the recipient before using the reply.</p>
+  <h2>Report an issue</h2><p>
+    Email <a href={"mailto:" + SITE.email}>{SITE.email}</a> with your Chrome version,
+    Hami version and steps using fictional text. Leave out real conversations, account
+    information, keys and network exports.
+  </p>
+</HamiInfo>

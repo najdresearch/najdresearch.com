@@ -1,18 +1,23 @@
-# Najd Research logo pack
+# Najd Research • visual assets
 
-All files use the same refined Jabal Tuwaiq silhouette.
+Use najd-lockup-black-transparent.svg for a light slide and najd-lockup-white-transparent.svg for a dark slide. The Tuwaiq silhouette and outlined Newsreader lettering form a single unit. Both versions are transparent. SVG needs no installed font. For applications without SVG support use the matching 2400 × 324 PNG.
 
-- `najd-avatar-black.png` — primary social avatar on black, 1024×1024
-- `najd-avatar-white.png` — social avatar on white, 1024×1024
-- `najd-avatar-green.png` — Saudi-green social avatar, 1024×1024
-- `najd-email-profile.png` — Gmail profile image, 512×512
-- `najd-x-header.png` — X profile header, 1500×500
-- `najd-mark-black-transparent.png` — black standalone mark, transparent, 2048×2048
-- `najd-mark-white-transparent.png` — white standalone mark, transparent, 2048×2048
-- `najd-lockup-black-transparent.png` — horizontal black wordmark, transparent, 2400×800
-- `najd-lockup-white-transparent.png` — horizontal white wordmark, transparent, 2400×800
-- `najd-research-logo-pack.zip` — ready-to-share bundle
+## Placement
 
-Use the black avatar for X, the white avatar for Gmail, and the transparent
-versions when placing the identity into layouts. The green avatar is an accent
-option rather than the default.
+On a 1920 × 1080 slide, start with a 300 px wide header or a 230 px wide footer. Place it at least 64 px from the nearest edge. Leave at least the height of the cliff clear around it. Keep the proportions locked and use one placement per slide. Choose a solid background with strong contrast. Use the mark alone if the name would be hard to read.
+
+For the website use the full logo at 196 CSS pixels wide, reducing to 170 on narrow screens. Do not retype the name beside the silhouette.
+
+## Files
+
+- najd-lockup-* combines the mark and the name.
+- najd-wordmark-* contains just the outlined name.
+- najd-mark-* contains just the Tuwaiq silhouette.
+- najd-avatar-* and najd-email-profile use the mark alone for circular crops.
+- najd-x-header uses the white logo on ink.
+
+Lettering is derived from Newsreader at weight 560. The silhouette is a simplified vector drawing of the Najd Research header mark.
+
+## Slide master overlays
+
+Place one najd-slide-header or najd-slide-footer file over a full 16:9 slide with no cropping. Position it at the top left of the canvas and size it to the entire slide. Send it behind the text on the slide master. The transparent canvas includes the margins. The color in the filename describes the lettering. Choose black on light slides and white on dark slides. Use the tightly cropped lockup for other aspect ratios.

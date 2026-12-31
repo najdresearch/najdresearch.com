@@ -1,0 +1,84 @@
+---
+import ResearchLayout from "./ResearchLayout.astro";
+const {
+  article,
+  title,
+  subtitle,
+  section = "Najd Research",
+  back = "",
+} = Astro.props;
+---
+
+<ResearchLayout
+  article={article}
+  title={title + " · Najd Research"}
+  description={subtitle}
+>
+  <div class="page-shell editorial">
+    <header>
+      <p class="section-number">
+        {back ? <a href={back}>← {section}</a> : section}
+      </p>
+      <h1 class="nr-display">{title}</h1><p class="deck">{subtitle}</p>
+      {
+        article && (
+          <p class="section-number" style="margin-top:1.5rem">
+            Najd Research · {article.updated ? "Updated " : ""}
+            {article.updated ?? article.published}
+          </p>
+        )
+      }
+    </header>
+    <slot />
+  </div>
+</ResearchLayout>
+<style>
+  .editorial {
+    overflow-wrap: anywhere;
+    max-width: 1180px;
+    padding-block: clamp(3rem, 6vw, 6.6rem) clamp(5rem, 9vw, 10rem);
+  }
+  header {
+    max-width: 970px;
+    margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+  h1 {
+    font: 450 var(--nr-type-display)/0.99 var(--font-serif);
+    letter-spacing: -0.055em;
+    margin: 1.2rem 0;
+    text-wrap: balance;
+  }
+  .deck {
+    font: 440 clamp(1.32rem, 2.1vw, 1.85rem)/1.35 var(--font-serif);
+    color: var(--ink-soft);
+    max-width: 54ch;
+  }
+  .editorial :global(a) {
+    text-underline-offset: 4px;
+  }
+  .editorial :global(.prose) {
+    max-width: 720px;
+    font: 420 1.33rem/1.58 var(--font-serif);
+  }
+  .editorial :global(.prose p) {
+    margin: 1.2rem 0;
+  }
+  .editorial :global(.prose h2) {
+    font: 480 2.15rem/1.09 var(--font-serif);
+    margin: 2.8rem 0 1rem;
+    letter-spacing: -0.035em;
+  }
+  .editorial :global(.prose a),
+  .section-number a {
+    color: var(--green);
+  }
+  .editorial :global(.prose ul) {
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+  .editorial :global(.prose blockquote) {
+    padding: 0.1rem 1.6rem;
+    border-left: 2px solid var(--green);
+    background: #eaf0e6;
+  }
+</style>

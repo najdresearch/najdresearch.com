@@ -1,0 +1,31 @@
+{
+  "title": "Hami",
+  "previousVersion": "0.280",
+  "font": "HamiSans.woff2",
+  "assets": ["HamiSans.woff2", "OFL.txt", "mark.svg", "mark-white.svg", "mark-512.png"],
+  "bundles": ["github", "huggingface"],
+  "seconds": 45,
+  "stills": [3, 10, 18, 23, 28, 34, 39, 44],
+  "version": "0.290",
+  "bytes": 197308,
+  "hash": "6bb04d38bbceaa01345b9ebafd76fe81b9399dfff13ad9857f478821270331e1",
+  "before": 32,
+  "after": 78,
+  "total": 100,
+  "falseBefore": 29,
+  "falseAfter": 9,
+  "clean": 100,
+  "url": "https://najdresearch.com/hami/",
+  "exactBefore": 99,
+  "exactAfter": 168,
+  "groups": [
+    ["Diacritized names", 0, 24],
+    ["Attached prepositions", 4, 19],
+    ["Family name variants", 6, 13],
+    ["Ambiguous names", 22, 22]
+  ],
+  "libraryVersion": "0.33.0",
+  "historyUrl": "https://saudipedia.com/سور-الرياض-القديم",
+  "history": "In 1902, after regaining Riyadh, King Abdulaziz built a wall around the city. One of its names was Al-Hami, “the protector.”",
+  "examplesFile": "examples.json"
+}

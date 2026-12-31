@@ -1,7 +1,7 @@
 export const SITE = {
   title: "Najd Research",
   description:
-    "An independent research lab in Riyadh building open systems and publishing work others can inspect, challenge, and extend.",
+    "An independent AI lab in Riyadh. We share original research, models, datasets and benchmarks so others can build on our work anywhere.",
   website: "https://najdresearch.com",
   email: "salam@najdresearch.com",
   github: "https://github.com/najdresearch",

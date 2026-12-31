@@ -1,35 +1,19 @@
 ---
-import SiteLayout from "@/layouts/SiteLayout.astro";
+import { liveDemo } from "@/hami-links";
+import ResearchLayout from "@/layouts/ResearchLayout.astro";
 import { SITE } from "@/config";
 ---
 
-<SiteLayout
+<ResearchLayout
   title="Privacy — Najd Research"
   description="Privacy information for the Najd Research website and correspondence."
 >
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="page-shell header-inner">
-      <a class="wordmark" href="/" aria-label="Najd Research home"
-        ><img
-          class="wordmark-logo"
-          src="/logo.webp"
-          alt=""
-          width="96"
-          height="49"
-        /><span>Najd Research</span></a
-      ><nav aria-label="Primary navigation">
-        <a href="/">Home</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="document-shell page-shell">
+  <article class="document-shell page-shell">
     <header class="document-hero">
       <p class="kicker">POLICY / PRIVACY</p><h1>Privacy, kept simple.</h1><p
         class="document-lede"
       >
-        This is a public research website. It has no user accounts and does not
-        accept prompts, source code, or other product data.
+        You can read our research and explore Hami without an account.
       </p>
     </header>
     <article class="policy-copy">
@@ -38,6 +22,20 @@ import { SITE } from "@/config";
         infrastructure that serves the website may process standard request
         information, such as network address, browser type, requested page, and
         time of access, as needed to operate and protect the service.
+      </p>
+      <h2>Hami in your browser</h2>
+      {liveDemo ? <p>
+        Replay uses a saved response. When you select Send, your browser
+        downloads the Qwen3 0.6B model and runtime from this site and generates the
+        reply on your device. Your browser may cache those files. These requests
+        carry standard network information. The demo sends neither your prompt
+        nor the reply to a model provider or to our servers.
+      </p> : <p>The Hami example shows a recorded exchange using fictional details.</p>}
+      <p>
+        Use fictional details. Review replacements before sharing any text. The <a
+          href="/hami/privacy/">Hami Chrome extension</a
+        > works separately. When you submit a message to an external AI service, that
+        service receives the submitted text, including anything Hami missed.
       </p>
       <h2>Correspondence</h2><p>
         If you contact Najd Research by email, we receive the address and
@@ -54,12 +52,5 @@ import { SITE } from "@/config";
         >.
       </p>
     </article>
-  </main>
-  <footer>
-    <div class="page-shell document-footer">
-      <p>Najd Research · Riyadh, Saudi Arabia</p><div>
-        <a href="/">Home</a><a href="/security">Security</a>
-      </div>
-    </div>
-  </footer>
-</SiteLayout>
+  </article>
+</ResearchLayout>

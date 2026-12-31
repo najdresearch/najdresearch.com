@@ -1,0 +1,97 @@
+---
+import { formatDate } from "@/editorial";
+interface Props {
+  entries: {
+    updated?: string;
+    published?: string;
+    category: string;
+    title: string;
+    summary: string;
+    href: string;
+  }[];
+}
+const { entries } = Astro.props;
+---
+
+<div class="reading">
+  {
+    entries.map(item => (
+      <a href={item.href}>
+        <>
+          <small>
+            {item.category}
+            {(item.updated || item.published) && (
+              <time datetime={item.updated || item.published}>
+                {item.updated ? "Updated " : ""}
+                {formatDate((item.updated || item.published)!)}
+              </time>
+            )}
+          </small>
+          <div>
+            <>
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+            </>
+          </div>
+          <span aria-hidden="true">
+            {item.href.startsWith("/") ? "→" : "↗"}
+          </span>
+        </>
+      </a>
+    ))
+  }
+</div>
+<style>
+  time {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    text-transform: none;
+  }
+  .reading a {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 4fr 2rem;
+    align-items: baseline;
+    gap: 1.3rem;
+    border-top: 1px solid var(--rule);
+    padding: 1.9rem 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .reading a:hover h3,
+  .reading span,
+  small {
+    color: var(--green);
+  }
+  small {
+    font: 500 0.76rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+  }
+  h3 {
+    font: 470 clamp(1.65rem, 2.5vw, 2.45rem)/1.08 var(--font-serif);
+    letter-spacing: -0.037em;
+    text-wrap: balance;
+  }
+  p {
+    color: var(--ink-soft);
+    margin-top: 0.65rem;
+    line-height: 1.55;
+    max-width: 66ch;
+  }
+  span {
+    font-size: 1.35rem;
+    text-align: right;
+  }
+  @media (max-width: 700px) {
+    .reading a {
+      grid-template-columns: 1fr 1rem;
+      gap: 0.8rem;
+      padding: 1.35rem 0;
+    }
+    .reading small {
+      grid-column: 1/-1;
+    }
+  }
+</style>

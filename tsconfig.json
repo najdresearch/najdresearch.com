@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "public/pagefind"],
+  "exclude": [".rehearsal", "docs/dist", "docs/.astro", "dist", "public/pagefind", "public/hami/live.mjs", "launch-output"],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
