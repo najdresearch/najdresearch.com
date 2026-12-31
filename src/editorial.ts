@@ -10,6 +10,7 @@ type Meta = {
   reuse?: string;
   published?: string; // Quoted ISO date in Markdown frontmatter
   updateTitle?: string;
+  homepage?: { title?: string; category?: string; summary: string };
   featured?: number; // Homepage order for undated work
   link?: string;
   action?: string;

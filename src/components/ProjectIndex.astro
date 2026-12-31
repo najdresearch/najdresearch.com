@@ -1,15 +1,27 @@
 ---
 import { projects, docsRoot } from "@/editorial";
+import HamiWeave from "./HamiWeave.astro";
 import ProjectArt from "./ProjectArt.astro";
 const { compact = false } = Astro.props;
 const Heading = compact ? "h3" : "h2";
 ---
 
-<div class="systems">
+<div class:list={["systems", { compact }]}>
   {
     projects.map(p => (
       <article>
-        {(p.id === "hami" || p.id === "arena") && <ProjectArt project={p.id} />}
+        {compact && p.id === "hami" ? (
+          <HamiWeave />
+        ) : (
+          (p.id === "hami" || p.id === "arena") &&
+          (compact ? (
+            <a class="illustration" href={p.href} aria-label={p.title}>
+              <ProjectArt project={p.id} />
+            </a>
+          ) : (
+            <ProjectArt project={p.id} />
+          ))
+        )}
         <>
           <small class="nr-label">{p.category}</small>
           <Heading>
@@ -101,9 +113,56 @@ const Heading = compact ? "h3" : "h2";
     font: 500 0.83rem var(--font-mono);
     color: var(--green);
   }
+  .compact {
+    gap: var(--gap);
+  }
+  .illustration {
+    width: 100%;
+  }
+  .illustration :global(figure) {
+    margin-bottom: clamp(18px, 2.16vw, 32px);
+  }
+  .compact small {
+    font-size: var(--label);
+  }
+  .compact h3 {
+    max-width: 100%;
+    font-size: clamp(29px, 3.23vw, 46px);
+    margin: clamp(10px, 1.35vw, 19px) 0 clamp(10px, 1.25vw, 16px);
+  }
+  .compact p {
+    font-size: clamp(14px, 1.44vw, 17px);
+    color: #415449;
+    margin-bottom: clamp(8px, 1.22vw, 18px);
+    text-wrap: pretty;
+  }
+  .compact .routes {
+    gap: 2px clamp(18px, 2.6vw, 38px);
+    font-size: var(--link);
+  }
+  .compact .routes a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  @media (pointer: coarse) {
+    .compact .routes a {
+      min-height: var(--nr-touch);
+    }
+  }
   @media (max-width: 760px) {
-    .systems {
+    .systems:not(.compact) {
       grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 690px) {
+    .compact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .compact article + article {
+      border-top: 1px solid var(--rule);
+      padding-top: 32px;
     }
   }
 </style>

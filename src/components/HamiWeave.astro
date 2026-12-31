@@ -1,0 +1,428 @@
+---
+// Transpose the vertical weave. Only the paths turn, keeping both scripts upright.
+const strands = Array.from({ length: 41 }, (_, i) => {
+  const t = i / 20 - 1;
+  const edge = 200 + 165 * t;
+  const middle = (200 - 177 * t).toFixed(2);
+  const bend = (200 + 37 * Math.sin(t * Math.PI)).toFixed(2);
+  return `M-3 ${edge} C97 ${edge} 107 ${bend} 158 200 S212 ${middle} 270 ${middle} S331 200 382 200 C433 ${bend} 443 ${edge} 543 ${edge}`;
+});
+const original = { ar: "خالد العتيبي", en: "Khaled Alotaibi" };
+const placeholder = "[PERSON]";
+const steps = [
+  { stage: "draft", label: "Detected name" },
+  { stage: "assistant", label: "AI receives" },
+  { stage: "reply", label: "Restored on your device" },
+];
+// Each crossing starts and ends with the same text as its fixed stations.
+const travellers = [steps[0], steps[1], steps[1], steps[2]];
+---
+
+<figure
+  data-hami-weave
+  data-language="ar"
+  translate="no"
+  aria-label="Hami masks a name before sending it to AI. Only your device restores the name in the reply."
+>
+  <div class="weave" aria-hidden="true">
+    <svg viewBox="0 0 540 400" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient
+          id="mask-color"
+          x2="540"
+          y2="0"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="29.26%" stop-color="var(--nr-original)"></stop>
+          <stop offset="29.26%" stop-color="var(--nr-alias)"></stop>
+          <stop offset="70.74%" stop-color="var(--nr-alias)"></stop>
+          <stop offset="70.74%" stop-color="var(--nr-original)"></stop>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#mask-color)" stroke-width="1.38">
+        {strands.map(d => <path d={d} />)}
+      </g>
+    </svg>
+    {
+      [...steps, ...travellers].map(({ stage, label }, i) => (
+        <div
+          class:list={[
+            i < 3 ? "station" : "traveller",
+            { masked: stage === "assistant" },
+          ]}
+          style={`--position:${stage === "draft" ? 14.63 : stage === "assistant" ? 50 : 85.37}%`}
+        >
+          {i < 3 && (
+            <span class="label">
+              <span>{label}</span>
+              {stage === "assistant" && <span class="reply">AI replies</span>}
+            </span>
+          )}
+          {stage === "assistant" ? (
+            <bdi dir="ltr">{placeholder}</bdi>
+          ) : (
+            <>
+              <bdi lang="ar" dir="rtl">
+                {original.ar}
+              </bdi>
+              <bdi lang="en" dir="ltr">
+                {original.en}
+              </bdi>
+            </>
+          )}
+        </div>
+      ))
+    }
+    <img
+      class="gate"
+      style="left:29.26%"
+      src="/hami/mark-white.svg"
+      alt=""
+      width="40"
+      height="40"
+    />
+    <img
+      class="gate"
+      style="left:70.74%"
+      src="/hami/mark-white.svg"
+      alt=""
+      width="40"
+      height="40"
+    />
+  </div>
+  <figcaption>
+    <div class="sample">
+      <span class="label">Mask → Restore</span>
+      <div class="messages" aria-hidden="true">
+        {
+          travellers.map(({ stage }, i) => (
+            <div class:list={["message", { masked: stage === "assistant" }]}>
+              {/* prettier-ignore */}
+              <p lang="ar" dir="rtl">{i >= 2 ? "عزيزي " : "اكتب رسالة إلى "}<bdi dir={stage === "assistant" ? "ltr" : "rtl"}>{stage === "assistant" ? placeholder : original.ar}</bdi>{i >= 2 ? "،" : ""}</p>
+              {/* prettier-ignore */}
+              <p lang="en" dir="ltr">{i >= 2 ? "Dear " : "Write to "}<bdi dir="ltr">{stage === "assistant" ? placeholder : original.en}</bdi>{i >= 2 ? "," : "."}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <button type="button" data-language-switch lang="en" hidden>English</button>
+    <button type="button" data-motion aria-label="Play Hami animation" hidden>
+      <svg
+        viewBox="0 0 20 20"
+        width="17"
+        height="17"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path class="play" d="M5 3 17 10 5 17Z"></path>
+        <path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"></path>
+      </svg>
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  function mount(root: HTMLElement) {
+    const language = root.querySelector<HTMLButtonElement>(
+      "[data-language-switch]"
+    )!;
+    const motion = root.querySelector<HTMLButtonElement>("[data-motion]")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const tracks: Animation[] = [];
+    const cycle = 12000;
+    let paused = reduced.matches;
+    let visible = false;
+
+    function animate(node: Element, frames: [number, Keyframe][]) {
+      const track = node.animate(
+        frames.map(([time, frame]) => ({
+          ...frame,
+          offset: time / cycle,
+          easing: "ease-in-out",
+        })),
+        { duration: cycle, iterations: Infinity }
+      );
+      tracks.push(track);
+    }
+
+    function start() {
+      const stops = root.querySelectorAll(".station");
+      const labels = root.querySelectorAll(".traveller");
+      const gates = root.querySelectorAll(".gate");
+      const messages = root.querySelectorAll(".message");
+      function fade(node: Element, shown: boolean, ...times: number[]) {
+        let opacity = Number(shown);
+        const frames: [number, Keyframe][] = [[0, { opacity }]];
+        for (const time of times) {
+          frames.push([time, { opacity }]);
+          opacity = 1 - opacity;
+          frames.push([time + 150, { opacity }]);
+        }
+        // Hold the reset frame instead of interpolating to the static fallback.
+        frames.push([cycle, { opacity }]);
+        animate(node, frames);
+      }
+      fade(stops[0], true, 950, 2180);
+      fade(stops[1], false, 3300, 5900, 7070, 10950);
+      fade(stops[2], false, 8200, 10950);
+      fade(messages[0], true, 3230, 11200);
+      fade(messages[1], false, 3380, 5020);
+      fade(messages[2], false, 5170, 8100);
+      fade(messages[3], false, 8250, 11050);
+      const [receives, replies] = stops[1].querySelectorAll(".label span");
+      fade(receives, true, 5020, 11200);
+      fade(replies, false, 5170, 11050);
+
+      // The text shrinks behind each gate and emerges as the next value.
+      function cross(
+        i: number,
+        begin: number,
+        mid: number,
+        end: number,
+        gate: number
+      ) {
+        const behind = { left: gate + "%", scale: 0.12 };
+        animate(labels[2 * i], [
+          [0, { opacity: 0 }],
+          [begin, { opacity: 0 }],
+          [begin + 150, { opacity: 1, scale: 1, left: i ? "50%" : "14.63%" }],
+          [mid - 60, { opacity: 1, ...behind }],
+          [mid, { opacity: 0, ...behind }],
+          [cycle, { opacity: 0, ...behind }],
+        ]);
+        animate(labels[2 * i + 1], [
+          [0, { opacity: 0, ...behind }],
+          [mid, { opacity: 0, ...behind }],
+          [mid + 60, { opacity: 1, ...behind }],
+          [end - 150, { opacity: 1, scale: 1, left: i ? "85.37%" : "50%" }],
+          [end, { opacity: 0 }],
+          [cycle, { opacity: 0 }],
+        ]);
+        animate(gates[i], [
+          [mid - 340, { scale: 1 }],
+          [mid, { scale: 1.09 }],
+          [mid + 410, { scale: 1 }],
+        ]);
+      }
+      cross(0, 950, 2180, 3450, 29.26);
+      cross(1, 5900, 7070, 8350, 70.74);
+    }
+
+    function sync() {
+      const running = !paused && visible && !document.hidden;
+      if (running && tracks.length === 0) start();
+      for (const track of tracks) {
+        if (running) track.play();
+        else track.pause();
+      }
+      motion.setAttribute(
+        "aria-label",
+        paused ? "Play Hami animation" : "Pause Hami animation"
+      );
+      motion.toggleAttribute("data-playing", !paused);
+    }
+    language.addEventListener("click", () => {
+      const english = root.dataset.language === "ar";
+      root.dataset.language = english ? "en" : "ar";
+      language.textContent = english ? "العربية" : "English";
+      language.lang = english ? "ar" : "en";
+    });
+    motion.addEventListener("click", () => {
+      paused = !paused;
+      sync();
+    });
+    reduced.addEventListener("change", () => {
+      paused = reduced.matches;
+      tracks.splice(0).forEach(track => track.cancel());
+      sync();
+    });
+    document.addEventListener("visibilitychange", sync);
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.25;
+        sync();
+      },
+      { threshold: 0.25 }
+    ).observe(root);
+    language.hidden = motion.hidden = false;
+    sync();
+  }
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-hami-weave]"
+  )) {
+    mount(root);
+  }
+</script>
+
+<style>
+  figure {
+    container-type: inline-size;
+    width: 100%;
+    background: var(--paper-deep);
+    margin: 0 0 clamp(18px, 2.16vw, 32px);
+    color: var(--ink);
+  }
+  .weave {
+    position: relative;
+    height: max(122px, calc(44cqw - max(46px, 9cqw)));
+    overflow: hidden;
+  }
+  .weave svg {
+    width: 100%;
+    height: 100%;
+  }
+  .station,
+  .traveller,
+  .gate {
+    position: absolute;
+    left: var(--position);
+    top: 50%;
+    translate: -50% -50%;
+  }
+  .station,
+  .traveller {
+    color: var(--nr-original);
+    background: var(--paper-deep);
+    border-radius: 2px;
+    text-align: center;
+    padding: 1.35cqw 0;
+    width: max(60px, 21cqw);
+    font: 540 clamp(13px, 3.4cqw, 22px)/1.13 var(--nr-font-display);
+  }
+  .label {
+    display: block;
+    font: 510 clamp(10px, 2.12cqw, 12.5px)/1.25 var(--nr-font-mono);
+    margin-bottom: 0.38em;
+  }
+  .station .label {
+    display: grid;
+    text-wrap: balance;
+  }
+  .station .label span {
+    grid-area: 1/1;
+  }
+  .reply {
+    opacity: 0;
+  }
+  .station bdi,
+  .traveller bdi {
+    display: block;
+    text-wrap: balance;
+  }
+  .masked bdi {
+    font: 550 clamp(11px, 3.08cqw, 20px)/1.22 var(--nr-font-mono);
+  }
+  bdi[lang="ar"] {
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+  }
+  .masked,
+  .masked bdi {
+    color: var(--nr-alias);
+  }
+  .traveller {
+    opacity: 0;
+  }
+  .gate {
+    border-radius: 50%;
+    border: max(1.5px, 0.42cqw) solid var(--paper-deep);
+    background: var(--ink);
+    padding: 1.45cqw;
+    width: 7.7cqw;
+    height: auto;
+    box-shadow: 0 2px 7px rgb(14 28 23 / 10%);
+  }
+  figcaption {
+    border-top: 1px solid rgb(14 28 23 / 15%);
+    height: max(46px, 9cqw);
+    padding-inline: 3cqw 1.5cqw;
+    display: flex;
+    align-items: center;
+    gap: 0.6cqw;
+  }
+  .sample {
+    margin-right: auto;
+  }
+  .sample .label {
+    color: var(--ink-soft);
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .messages {
+    display: grid;
+    font: 430 clamp(13px, 3.42cqw, 21px)/1.23 var(--nr-font-display);
+  }
+  .message {
+    grid-area: 1/1;
+    color: var(--ink);
+  }
+  .message:not(:last-child) {
+    opacity: 0;
+  }
+  .message p {
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+  }
+  .message bdi {
+    color: var(--nr-original);
+    font-weight: 600;
+  }
+  .message.masked bdi {
+    color: var(--nr-alias);
+    font: 550 0.89em var(--nr-font-mono);
+  }
+  .message p[lang="ar"] {
+    font-family: Arial, sans-serif;
+  }
+  [data-language="ar"] [lang="en"]:not(button),
+  [data-language="en"] [lang="ar"]:not(button) {
+    display: none;
+  }
+  button {
+    color: var(--green);
+    height: 44px;
+    min-width: 44px;
+    font-size: clamp(12px, 2.4cqw, 14px);
+    cursor: pointer;
+  }
+  button:hover {
+    text-decoration: underline;
+  }
+  button svg {
+    margin: auto;
+  }
+  [data-motion] {
+    display: grid;
+    place-items: center;
+  }
+  [data-motion][hidden] {
+    display: none;
+  }
+  [data-motion] svg {
+    width: clamp(30px, 6cqw, 38px);
+    height: auto;
+    padding: 6px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  [data-playing] .play,
+  button:not([data-playing]) .pause {
+    display: none;
+  }
+  @container (max-width:510px) {
+    .sample .label {
+      display: none;
+    }
+  }
+  @container (max-width:385px) {
+    .station,
+    .traveller {
+      font-size: 14px;
+    }
+    .messages {
+      font-size: 13px;
+    }
+  }
+</style>

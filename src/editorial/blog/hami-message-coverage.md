@@ -1,6 +1,10 @@
 ---
 title: "What does a PII detector miss?"
 category: Evaluation
+homepage:
+  title: "What slips past a privacy filter?"
+  category: Privacy
+  summary: "Hami Model caught every labeled detail in 926 of 1,152 sensitive messages. In a separate test, it also flagged 93 of 216 clean Arabic messages."
 published: "2026-12-31"
 order: 1
 summary: "Across 1,152 messages, Hami Model covered every labeled detail in 926. The aggregate hides two different stories in Arabic and English."
