@@ -2,7 +2,7 @@
 import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 import report from "@/data/hami-detector-results.json";
 
-const columns = [
+const detectors = [
   [report.source.candidate, "Hami Model"],
   ["sans", "Hami Sans"],
   ["cloaked", "Cloaked"],
@@ -14,6 +14,26 @@ const columns = [
   ["bayanat-ner", "Bayanat NER"],
   ["bayanat", "Bayanat"],
 ] as const;
+const detectorMetadata: Record<string, { approach: string; artifact: string; bytes: number }> = report.detectors;
+const approaches = [
+  {
+    label: "Hybrid",
+    detail: "Combines explicit rules with a trained model. Rules can handle structured patterns such as phone numbers, while the model uses context.",
+  },
+  {
+    label: "Rule-based",
+    detail: "Matches predefined patterns. The Hami Sans and Cloaked font scores measure visual masking of rendered text. The source text stays intact.",
+  },
+  {
+    label: "Neural",
+    detail: "Uses a trained model to label text from context. Coverage can vary across languages, datasets, and types of personal information.",
+  },
+].map(approach => ({
+  ...approach,
+  detectors: detectors.filter(([id]) => detectorMetadata[id]?.approach === approach.label),
+}));
+const columns = approaches.flatMap(approach => approach.detectors);
+if (columns.length !== detectors.length) throw Error("Missing detector approach");
 
 const groups = [
   ["test", "Fresh public tests"],
@@ -26,22 +46,52 @@ const percentage = new Intl.NumberFormat("en", {
   style: "percent",
   maximumFractionDigits: 1,
 });
+const decimal = new Intl.NumberFormat("en", { maximumSignificantDigits: 3 });
+const sizeLabel = (bytes: number) =>
+  bytes >= 1_000_000 ? `${decimal.format(bytes / 1_000_000)} MB` : `${decimal.format(bytes / 1_000)} kB`;
 ---
 
 <p id="slice-method">
   The top three ranks are colored in each row. Ties share a rank. A dash means
-  the detector was not evaluated on that slice. Hami Sans scores measure
-  visual masking in an experimental font build. Supporting slices include
+  the detector was not evaluated on that slice. Supporting slices include
   development data and can overlap.
+</p>
+<p id="detector-artifacts">
+  Sizes refer to the tested files on disk. These include native code, fonts,
+  rules packages, or model files with their tokenizer where applicable.
 </p>
   <section class="breakdown" aria-labelledby="detector-comparison">
     <PermalinkHeading level={3} id="detector-comparison">Benchmark comparison</PermalinkHeading>
+    <dl id="detector-approaches" class="approaches">
+      {approaches.map(({ label, detail }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
     <div class="matrix-scroll" role="region" aria-labelledby="detector-comparison" tabindex="0">
-      <table aria-labelledby="detector-comparison" aria-describedby="detector-metric slice-method">
+      <table aria-labelledby="detector-comparison" aria-describedby="detector-metric slice-method detector-artifacts detector-approaches">
+        <colgroup span="1"></colgroup>
+        {approaches.map(approach => <colgroup span={approach.detectors.length}></colgroup>)}
         <thead>
           <tr>
-            <th scope="col">Benchmark</th>
-            {columns.map(([, label]) => <th scope="col">{label}</th>)}
+            <th class="benchmark-head" scope="col" rowspan="2">Benchmark</th>
+            {approaches.map(approach => (
+              <th class="approach-head" scope="colgroup" colspan={approach.detectors.length}>{approach.label}</th>
+            ))}
+          </tr>
+          <tr>
+            {columns.map(([system, label]) => {
+              const metadata = detectorMetadata[system];
+              if (!metadata) throw Error(`Missing benchmark metadata for ${system}`);
+              return (
+                <th scope="col">
+                  {label}
+                  <span class="column-detail" title={metadata.artifact}>{sizeLabel(metadata.bytes)}</span>
+                </th>
+              );
+            })}
           </tr>
         </thead>
         {groups.map(([group, label]) => (
@@ -83,7 +133,7 @@ const percentage = new Intl.NumberFormat("en", {
   </section>
 
 <style>
-  #slice-method {
+  #slice-method, #detector-artifacts {
     max-width: 68ch;
     font-size: 0.93rem;
   }
@@ -92,6 +142,30 @@ const percentage = new Intl.NumberFormat("en", {
   }
   .breakdown h3 {
     margin: 0 0 0.75rem;
+  }
+  .approaches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+  }
+  .approaches div {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.6rem;
+  }
+  .approaches dt {
+    font-weight: 650;
+  }
+  .approaches dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  @media (max-width: 640px) {
+    .approaches {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
   }
   .matrix-scroll {
     overflow: auto;
@@ -128,7 +202,17 @@ const percentage = new Intl.NumberFormat("en", {
     background: #eeede7;
     text-align: center;
   }
-  tr > :first-child {
+  .column-detail {
+    display: block;
+    margin-top: 0.22rem;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .approach-head {
+    border-right: 1px solid var(--rule);
+    letter-spacing: 0.03em;
+  }
+  .benchmark-head, tbody tr > th:first-child {
     position: sticky;
     left: 0;
     z-index: 1;

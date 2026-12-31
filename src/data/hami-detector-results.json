@@ -1979,5 +1979,97 @@
         }
       ]
     }
-  ]
+  ],
+  "detectors": {
+    "rc93": {
+      "approach": "Hybrid",
+      "artifact": "Native detector library",
+      "bytes": 3670480,
+      "sizeSource": {
+        "revision": "465c23de2106a734998c5a3862b338b0a93dd866",
+        "path": "examples/pii/hami_v1/rc93/freeze.json"
+      }
+    },
+    "sans": {
+      "approach": "Rule-based",
+      "artifact": "WOFF2 font",
+      "bytes": 198288,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "cloaked": {
+      "approach": "Rule-based",
+      "artifact": "Tested WOFF2 font",
+      "bytes": 184496,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "bayanat": {
+      "approach": "Rule-based",
+      "artifact": "Python rules package source",
+      "bytes": 76036,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "bayanat-ner": {
+      "approach": "Hybrid",
+      "artifact": "Local NER model directory",
+      "bytes": 436713364,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "gravitee": {
+      "approach": "Neural",
+      "artifact": "Quantized ONNX and tokenizer",
+      "bytes": 29444106,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "opf": {
+      "approach": "Neural",
+      "artifact": "Quantized ONNX and tokenizer",
+      "bytes": 945148537,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "pii-redactor-base": {
+      "approach": "Neural",
+      "artifact": "Quantized ONNX and tokenizer",
+      "bytes": 675663523,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "pii-redactor-small": {
+      "approach": "Neural",
+      "artifact": "Quantized ONNX and tokenizer",
+      "bytes": 302859294,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    },
+    "pii-filter-small": {
+      "approach": "Neural",
+      "artifact": "Quantized ONNX and tokenizer",
+      "bytes": 302546585,
+      "sizeSource": {
+        "revision": "1fd78c3ba5dd94e4adf78aa6d9931ca87c3340d5",
+        "path": "examples/pii/hami_v1/rc83/results.json"
+      }
+    }
+  }
 }
