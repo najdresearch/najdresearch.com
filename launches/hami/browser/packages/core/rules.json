@@ -1,0 +1,24 @@
+{
+  "types": [
+    "ACCOUNT", "ADDRESS", "AGE", "API_KEY", "BLOOD_TYPE", "BUILDING", "CARD",
+    "COOKIE", "CVV", "DATE", "DB_CONNECTION", "DEVICE_ID", "EDUCATION", "EMAIL",
+    "EMPLOYEE_ID", "EMPLOYMENT", "ETHNICITY", "GENDER", "IBAN", "ID", "IP",
+    "IQAMA", "LANGUAGE", "LOCATION", "MEDICAL_RECORD", "NATIONALID", "OCCUPATION", "ORG",
+    "ORIENTATION", "OTP", "PASSWORD", "PERSON", "PHONE", "PII", "PIN",
+    "PLATE", "POLICY", "POLITICAL_VIEW", "POSTCODE", "RECORD", "REGISTRATION", "RELIGION",
+    "SECRET", "SPOKEN_ID", "SWIFT", "TIME", "TITLE", "TOKEN", "USERNAME"
+  ],
+  "formatted": ["IBAN", "DATE", "PHONE", "CARD", "ACCOUNT", "NATIONALID", "IQAMA"],
+  "names": [null, "PII", "PERSON", null, "LOCATION", "EMAIL", "IP", "IBAN", "DATE", "ACCOUNT", "PHONE", "NATIONALID", "IQAMA", "CARD"],
+  "iban": "^[A-Z]{2}[0-9]{2}[A-Z0-9]+$",
+  "tests": [
+    ["value", "^[^@\\s]+@[^@\\s.]+(?:\\.[^@\\s.]+)+$"],
+    ["value", "^(?:[0-9]{4}[-/][0-9]{2}[-/][0-9]{2}|[0-9]{2}[-/][0-9]{2}[-/][0-9]{4})$"],
+    ["value", "^[+0-9() .\\t-]+$"],
+    ["digits", "^(?:0|(?:00966|966)0?)[15][0-9]{8}$"],
+    ["value", "^(?:\\+|00)"],
+    ["value", "^\\(?[2-9][0-9]{2}\\)?[ .-]?[2-9][0-9]{2}[ .-][0-9]{4}$"],
+    ["prefix", "(?:\\baccount(?: number| no\\.?)?|\\bacct|الحساب|حساب)\\s*[:#=-]?\\s*$"],
+    ["prefix", "(?:\\bphone|\\btel|\\bmobile|جوال|هاتف)\\s*:?\\s*$"]
+  ]
+}

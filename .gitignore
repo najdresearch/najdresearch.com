@@ -62,3 +62,4 @@ dev-debug.log
 # Generated Markdown staging and local release rehearsal
 /docs/.guides/
 /.rehearsal/
+/.chat-assets/

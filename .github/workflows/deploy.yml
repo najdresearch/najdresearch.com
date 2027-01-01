@@ -29,7 +29,19 @@ jobs:
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run lint && pnpm run build
+      - name: Build the on-device chat and download pinned Qwen weights
+        run: |
+          npm ci --prefix launches/hami/browser --ignore-scripts --no-fund --no-audit
+          mkdir -p .chat-assets/local-qwen3
+          node launches/hami/browser/build.mjs
+          curl --proto '=https' --proto-redir '=https' -fLsS --retry 4 \
+            'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf' \
+            -o .chat-assets/local-qwen3/model.gguf
+      - name: Verify all six asset hashes and build the live page
+        run: |
+          pnpm run lint
+          HAMI_ASSETS_DIR=.chat-assets pnpm run build
+          grep -q contract-send dist/hami/index.html
       - run: node ops/static.mjs snapshot dist "$RUNNER_TEMP/releases"
       - name: Stage validated files
         uses: actions/upload-pages-artifact@v3

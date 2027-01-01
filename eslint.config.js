@@ -30,5 +30,5 @@ export default [
     languageOptions: { sourceType: "script" },
     rules: { "@typescript-eslint/no-unused-vars": ["error", { varsIgnorePattern: "^convert$" }] },
   },
-  { ignores: ["**/.rehearsal/**", "launch-output/**", "public/hami/live.mjs", "**/dist/**", "**/.astro/**", "public/pagefind/**"] },
+  { ignores: [".chat-assets/**", "**/.rehearsal/**", "launch-output/**", "public/hami/live.mjs", "**/dist/**", "**/.astro/**", "public/pagefind/**"] },
 ];

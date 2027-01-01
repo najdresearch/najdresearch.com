@@ -1,0 +1,1 @@
+{"name":"hami-page-runtime","private":true,"type":"module","dependencies":{"@noble/hashes":"1.8.0","@wllama/wllama":"4.1.0","esbuild":"0.25.12","harfbuzzjs":"1.6.4","wawoff2":"2.0.1"}}
