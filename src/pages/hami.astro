@@ -7,7 +7,6 @@ import WovenHero from "@/components/WovenHero.astro";
 import LaunchHero from "@/components/launch/LaunchHero.astro";
 import HamiFlow from "@/components/launch/HamiFlow.astro";
 import HamiComponents from "@/components/launch/HamiComponents.astro";
-import HamiInstall from "@/components/launch/HamiInstall.astro";
 import ModelQuickstart from "@/components/launch/ModelQuickstart.astro";
 import GateResults from "@/components/launch/GateResults.astro";
 import "@/styles/launch.css";
@@ -21,7 +20,7 @@ const storeLabel = local
     ["/hami/", "Overview", "01"],
     [docsUrl, "Developers", "02"],
     ["#chrome", "How it works", ""],
-    ["#model", "Model", ""],
+    ["#model", "SDK", ""],
     ["#results", "Benchmarks", ""],
     ["#roadmap", "What’s next", ""],
   ]}
@@ -98,7 +97,6 @@ const storeLabel = local
       <HamiComponents />
       <ModelQuickstart />
       <GateResults />
-      <HamiInstall />
     </div>
     <section id="roadmap" aria-labelledby="roadmap-title">
       <div class="page-shell split">

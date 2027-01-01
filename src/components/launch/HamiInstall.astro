@@ -1,19 +1,41 @@
 ---
+import { docsUrl } from "@/hami-links";
 import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
 ---
 <section id="install" class="block" aria-labelledby="install-heading">
   <PermalinkHeading level={2} id="install-heading" target="install">Install Hami</PermalinkHeading>
   <p>These packages include their own detectors. To use the published research preview, follow the <a href="#model">Python example above</a>.</p>
+  <fieldset hidden data-protections>
+    <legend>Choose what to check</legend>
+    <div class="choices">
+      {[
+        ["pii", "Personal information"],
+        ["secrets", "Secrets"],
+        ["profanity", "Profanity"],
+        ["toxicity", "Toxicity · bring a model"],
+      ].map(([value, label]) =>
+        <label><input type="checkbox" value={value} checked={value === "pii"} />{label}</label>
+      )}
+    </div>
+    <p aria-live="polite" data-summary></p>
+    <label hidden data-threshold>Block at a toxicity score of
+      <input type="range" min="0" max="1" step="0.05" value="0.8" />
+      <output>0.8</output>
+    </label>
+  </fieldset>
+  <p><a href={docsUrl + "packs/#combine-protections"}>Configure protections ↗</a></p>
   <dl>
     <dt>Python</dt>
     <dd>
       <pre><code>python -m pip install najd-hami</code></pre>
-      <p>Import <code>from hami import Hami</code>. Use <code>Hami(model="hami")</code> for the bundled model or <code>Hami(model="sans")</code> for Najd Hami PII Sans. <a href="https://pypi.org/project/najd-hami/">PyPI</a></p>
+      <pre><code data-python>{'from hami import Hami\npii = Hami(model="pii")'}</code></pre>
+      <p>Use <code>Hami(model="sans")</code> for font rules. <a href="https://pypi.org/project/najd-hami/">PyPI</a></p>
     </dd>
     <dt>Node.js</dt>
     <dd>
       <pre><code>npm install @najdresearch/hami</code></pre>
-      <p>Use <code>Hami.load(&#123; model: "hami" &#125;)</code> for the bundled model or <code>Hami.load(&#123; model: "sans" &#125;)</code> for Najd Hami PII Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
+      <pre><code data-node>{'import { Hami } from "@najdresearch/hami";\nconst pii = await Hami.load({ model: "pii" });'}</code></pre>
+      <p>Use <code>Hami.load(&#123; model: "sans" &#125;)</code> for Najd Hami PII Sans. <a href="https://www.npmjs.com/package/@najdresearch/hami">npm</a></p>
     </dd>
     <dt>Hami Gate</dt>
     <dd>
@@ -25,7 +47,18 @@ import PermalinkHeading from "@/components/launch/PermalinkHeading.astro";
   <p><a href="https://huggingface.co/najdresearch/hami-sans">Najd Hami PII Sans ↗</a> · Rule-based OpenType font under SIL OFL 1.1.</p>
 </section>
 
+<script>import "./protection-picker";</script>
 <style>
+  [hidden] { display: none !important; }
+  fieldset { padding: 1.25rem 0; min-width: 0; border: 0; margin: 1.4rem 0 0; }
+  legend { font-weight: 600; padding: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+  label { display: inline-flex; flex-wrap: wrap; align-items: center; min-height: 44px; gap: .55rem; cursor: pointer; }
+  input { accent-color: #07654b; }
+  input[type="checkbox"] { width: 1.1rem; height: 1.1rem; }
+  output { font-variant-numeric: tabular-nums; min-width: 4ch; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { white-space: inherit; }
   dl { margin-block: 2rem 0; }
   dt { font-weight: 700; }
   dd { margin: 0 0 1.6rem; }

@@ -53,7 +53,7 @@ const arabic = "اكتب تذكيرًا قصيرًا بالموعد.\nالاسم
 
 def draft_reminder(details, generate, approve):
     """generate accepts one prompt and returns the model's text."""
-    with Hami().prepare(details, mode="spoof") as request:
+    with Hami(model="pii").prepare(details, mode="spoof") as request:
         prompt = ("Draft a short appointment reminder. "
                   "Keep the contact details exactly as written.\\n"
                   + request.text)

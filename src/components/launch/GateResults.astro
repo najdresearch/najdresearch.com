@@ -48,7 +48,7 @@ const coverage = (row: { fullyCovered: number; sensitive: number }) =>
 
 <section class="block" id="results" aria-labelledby="gate-results">
   <small class="section-number"
-    >Najd Hami PII · Model {model.build} · Research preview</small
+    >Najd Hami PII · Model {model.build} · Hugging Face</small
   >
   <PermalinkHeading level={2} id="gate-results" target="results"
     >How often did Hami find <em>every detail?</em></PermalinkHeading
@@ -152,7 +152,7 @@ const coverage = (row: { fullyCovered: number; sensitive: number }) =>
   </p>
   <details id="earlier-detector" class="analysis">
     <summary>Earlier experiments · Native RC93 and the context candidate</summary>
-    <p>These experiments predate the Hub preview. Their runtime and coverage figures apply only to the builds identified below.</p>
+    <p>These experiments predate the Hugging Face release. Their runtime and coverage figures apply only to the builds identified below.</p>
     <Candidate />
   <Performance scores={profiles.map(({ id }) => ({
     id, bytes: archive.detectors[id as keyof typeof archive.detectors].bytes,

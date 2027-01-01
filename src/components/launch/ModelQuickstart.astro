@@ -2,142 +2,91 @@
 import { Code } from "astro:components";
 import PermalinkHeading from "./PermalinkHeading.astro";
 import { docsUrl } from "@/hami-links";
-import { model, size, hub } from "@/hami-results";
-
-const start = `from hami_pii import HamiPII
-
-pii = HamiPII()
-draft = "Email Khalid Alotaibi at hr@company.com."`;
-const modes = [
+import steps from "../../../launches/hami/quickstart.json";
+const languages = [
   {
-    label: "Detect",
-    sdk: false,
-    code: start + '\nprint([hit["type"] for hit in pii.detect(draft)])',
-    output: "['PERSON', 'EMAIL']",
-    note: "Detect identifies the types in your draft. The text is still unchanged.",
+    name: "Python", lang: "python" as const,
+    install: "python -m pip install najd-hami",
   },
   {
-    label: "Mask",
-    sdk: false,
-    code: start + "\noutgoing = pii.mask(draft)\nprint(outgoing)",
-    output: "Email [PERSON] at [EMAIL].",
-    note: "Review this text before sending it to AI. This standalone call returns text only. The demo also keeps a local record for the reply.",
-  },
-  {
-    label: "Restore",
-    sdk: true,
-    code:
-      start +
-      `
-
-with pii.prepare(draft, mode="mask") as request:
-    reply = request.text.replace("Email ", "Please contact ")
-    print(request.restore(reply))`,
-    output: "Please contact Khalid Alotaibi at hr@company.com.",
-    note: "The SDK keeps a local mapping for the open request. This simulated reply preserves the placeholders so the originals can be restored.",
+    name: "Node.js", lang: "javascript" as const,
+    install: "npm install @najdresearch/hami",
   },
 ];
+const modes = [
+  ["Detect", steps.detect, "Find the name and email address in the original message."],
+  ["Mask", steps.mask, "Replace each detail with a label."],
+  ["Replace", steps.replace, "Hami generates aliases automatically. Your results may differ."],
+  ["Restore", steps.restore, "Hami restores the original details in this simulated reply."],
+] as const;
 ---
 
 <section id="model" class="split" aria-labelledby="published-model">
+  <span id="install" aria-hidden="true"></span>
   <div>
-    <small class="section-number">Python · Apache 2.0 · Research preview</small>
-    <PermalinkHeading level={2} id="published-model" target="model"
-      >{model.model}</PermalinkHeading
-    >
-    <p>
-      Find personal details in Arabic and English on your own device. Run the {
-        size(model.runtime.pythonWasm.engineBytes)
-      } detector on a CPU. Use Mask to replace each match with a type label.
-    </p>
+    <small class="section-number">For developers</small>
+    <PermalinkHeading level={2} id="published-model" target="model">Hami SDK</PermalinkHeading>
+    <p>Protect personal details in Arabic and English with one package. Everything runs locally.</p>
     <div class="model-links">
-      <a href={hub}>Hugging Face ↗</a>
-      <a href={docsUrl + "model/"}>Python guide ↗</a>
+      <a href={docsUrl}>SDK guide ↗</a>
+      <a href={docsUrl + "configuration/"}>Advanced configuration ↗</a>
     </div>
-    <p class="helper">
-      Download into a new folder. Review the Python helper before running it.
-      All three examples use the same detector. Only Restore needs the SDK.
-    </p>
   </div>
   <div data-model-example>
-    <div class="switch" role="group" aria-label="Python example" hidden>
-      {
-        modes.map(({ label }, i) => (
-          <button
-            type="button"
-            aria-pressed={i === 0 ? "true" : "false"}
-            aria-controls={"model-mode-" + i}
-          >
-            {label}
-          </button>
-        ))
-      }
+    <div class="tools">
+      <div class="switch" role="group" aria-label="SDK language" hidden>
+        {languages.map(({name}) => <button type="button">{name}</button>)}
+      </div>
+      <div class="switch" role="group" aria-label="Operation" hidden>
+        {modes.map(([label]) => <button type="button">{label}</button>)}
+      </div>
     </div>
-    {
-      modes.map(({ label, code, output, note, sdk }, i) => (
-        <div id={"model-mode-" + i} data-mode>
-          <noscript>
-            <strong>{label}</strong>
-          </noscript>
+    {languages.map(({name, lang, install}) =>
+      modes.map(([label, step, note]) => (
+        <div data-mode>
+          <noscript><strong>{name} · {label}</strong></noscript>
           <div class="snippet">
-            <div class="row">
-              {sdk ? "With SDK" : "Without SDK"} · Terminal{" "}
-              <button
-                type="button"
-                hidden
-                data-copy
-                aria-label="Copy install commands"
-              >
-                Copy
-              </button>
+            <div class="row">Terminal
+              <button type="button" hidden data-copy aria-label="Copy install command">Copy</button>
             </div>
-            <Code
-              code={`python -m pip install huggingface_hub wasmtime${sdk ? " najd-hami" : ""}
-hf download najdresearch/hami-pii --local-dir hami-pii
-cd hami-pii`}
-              lang="bash"
-              theme="github-dark"
-            />
-            <div class="row">
-              Python{" "}
-              <button
-                type="button"
-                hidden
-                data-copy
-                aria-label="Copy Python example"
-              >
-                Copy
-              </button>
+            <Code code={install} lang="bash" theme="github-dark" />
+            <div class="row">{name === "Python" ? "demo.py" : "demo.mjs"}
+              <button type="button" hidden data-copy aria-label={"Copy " + name + " example"}>Copy</button>
             </div>
-            <Code code={code} lang="python" theme="github-dark" />
+            <Code code={step[lang]} lang={lang} theme="github-dark" />
             <span class="feedback" role="status" />
           </div>
-          <div class="output">
-            <>
-              <small>Output</small>
-              <code>{output}</code>
-            </>
-          </div>
+          <div class="output"><small>{label === "Replace" ? "Sample output" : "Output"}</small><code>{step.output}</code></div>
           <p class="helper">{note}</p>
         </div>
       ))
-    }
+    )}
   </div>
 </section>
 <script>
   for (const box of document.querySelectorAll("[data-model-example]")) {
-    const controls = box.querySelector<HTMLElement>(".switch")!;
-    const choices = controls.querySelectorAll("button");
+    const groups = box.querySelectorAll<HTMLElement>(".switch");
     const panels = box.querySelectorAll<HTMLElement>("[data-mode]");
-    function select(index: number) {
-      choices.forEach((el, i) =>
-        el.setAttribute("aria-pressed", String(i === index))
-      );
-      panels.forEach((panel, i) => (panel.hidden = i !== index));
+    const selected = [0, 0];
+    function render() {
+      groups.forEach((group, g) => {
+        group.querySelectorAll("button").forEach((button, i) =>
+          button.setAttribute("aria-pressed", String(selected[g] === i))
+        );
+      });
+      const active = selected[0] * groups[1].childElementCount + selected[1];
+      panels.forEach((panel, i) => (panel.hidden = i !== active));
     }
-    choices.forEach((el, i) => el.addEventListener("click", () => select(i)));
-    select(0);
-    controls.hidden = false;
+    groups.forEach((group, g) => {
+      group.hidden = false;
+      group.querySelectorAll("button").forEach((button, i) =>
+        button.addEventListener("click", () => {
+          selected[g] = i;
+          render();
+        })
+      );
+    });
+    render();
     for (const copy of box.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
       copy.hidden = false;
       copy.addEventListener("click", async () => {
@@ -166,6 +115,10 @@ cd hami-pii`}
   [hidden] {
     display: none !important;
   }
+  #model { position: relative; }
+  #install { position: absolute; top: 0; scroll-margin-top: 5rem; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; }
+  #model .switch { gap: 1rem; }
   #model > div {
     min-width: 0;
   }
@@ -197,6 +150,7 @@ cd hami-pii`}
     margin: 0;
     padding: 0.6rem clamp(1rem, 2vw, 1.5rem) 1.3rem;
   }
+  #model .snippet :global(pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
   #model .row {
     margin: 0 0 0.7rem;
     padding: 0;
@@ -209,6 +163,7 @@ cd hami-pii`}
     padding: 1rem 1.4rem;
     overflow-wrap: anywhere;
   }
+  .output code { white-space: pre-wrap; }
   .output small {
     display: block;
     color: var(--green);

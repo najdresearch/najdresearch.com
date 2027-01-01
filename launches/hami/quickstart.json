@@ -1,0 +1,22 @@
+{
+  "detect": {
+    "python": "from hami import Hami\n\nhami = Hami()\ntext = \"Email Khalid Alotaibi at hr@company.com.\"\nfor hit in hami.detect(text):\n    print(hit[\"type\"], hit[\"text\"])",
+    "javascript": "import { Hami } from \"@najdresearch/hami\";\n\nconst hami = await Hami.load();\nconst text = \"Email Khalid Alotaibi at hr@company.com.\";\nfor (const hit of hami.detect(text)) {\n  console.log(hit.type, hit.text);\n}\nhami.close();",
+    "output": "PERSON Khalid Alotaibi\nEMAIL hr@company.com"
+  },
+  "mask": {
+    "python": "from hami import Hami\n\nhami = Hami()\ntext = \"Email Khalid Alotaibi at hr@company.com.\"\nprint(hami.mask(text))",
+    "javascript": "import { Hami } from \"@najdresearch/hami\";\n\nconst hami = await Hami.load();\nconst text = \"Email Khalid Alotaibi at hr@company.com.\";\nconsole.log(hami.mask(text));\nhami.close();",
+    "output": "Email [PERSON] at [EMAIL]."
+  },
+  "replace": {
+    "python": "from hami import Hami\n\nhami = Hami()\ntext = \"Email Khalid Alotaibi at hr@company.com.\"\nwith hami.replace(text) as request:\n    print(request.text)",
+    "javascript": "import { Hami } from \"@najdresearch/hami\";\n\nconst hami = await Hami.load();\nconst text = \"Email Khalid Alotaibi at hr@company.com.\";\nconst request = hami.replace(text);\ntry {\n  console.log(request.text);\n} finally {\n  request.close();\n}\nhami.close();",
+    "output": "Email Alice Collins at omar.rashid18533@example.com."
+  },
+  "restore": {
+    "python": "from hami import Hami\n\nhami = Hami()\ntext = \"Email Khalid Alotaibi at hr@company.com.\"\nwith hami.replace(text) as request:\n    reply = request.text.replace(\"Email \", \"Please contact \")\n    print(request.restore(reply))",
+    "javascript": "import { Hami } from \"@najdresearch/hami\";\n\nconst hami = await Hami.load();\nconst text = \"Email Khalid Alotaibi at hr@company.com.\";\nconst request = hami.replace(text);\ntry {\n  const reply = request.text.replace(\"Email \", \"Please contact \");\n  console.log(request.restore(reply));\n} finally {\n  request.close();\n}\nhami.close();",
+    "output": "Please contact Khalid Alotaibi at hr@company.com."
+  }
+}
